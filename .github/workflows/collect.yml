@@ -41,7 +41,7 @@ jobs:
       WX_PUBLISH_FORECAST_VALUES: ${{ vars.WX_PUBLISH_FORECAST_VALUES || '0' }}
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -91,8 +91,18 @@ jobs:
         if: steps.due.outputs.run == 'true'
         with:
           path: site
+      # GitHub sometimes fails to find the just-uploaded artifact ("Fetching artifact
+      # metadata failed"); data and history are already published by then. Wait a minute
+      # and try once more before failing the run.
       - id: deploy
         if: steps.due.outputs.run == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before retrying the page deploy
+        if: steps.due.outputs.run == 'true' && steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy_retry
+        if: steps.due.outputs.run == 'true' && steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Report source failures after preserving data and publishing health

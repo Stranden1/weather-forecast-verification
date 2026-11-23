@@ -1,5 +1,16 @@
 # Work status
 
+## Retry the Pages deploy once — 2026-11-23 (Claude)
+
+Owner got failure e-mails. 4 collect runs failed (12, 17, 22 and 23 Nov; 3 of 385 since
+15 Nov), all in `actions/deploy-pages@v5` with "Fetching artifact metadata failed … No
+artifacts named github-pages", a transient GitHub error. Collection, history push and the
+page build had all succeeded; the next complete run published the page.
+`collect.yml` now marks the first deploy `continue-on-error`, waits 60 s and runs one more
+deploy (`deploy_retry`) only if the first failed; the environment URL takes whichever
+succeeded. 199 cloud tests pass, YAML parses. **Committed, not pushed**: the owner will say
+when to push. After the push, check that a normal run still deploys once (retry step skipped).
+
 ## Push of review parts A, B and C — 2026-11-15 (Claude)
 
 Owner approved the push. Rebased the 13 commits onto 3 new history-only commits on origin
