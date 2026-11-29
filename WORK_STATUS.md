@@ -1,5 +1,14 @@
 # Work status
 
+## Push of the Pages deploy retry — 2026-11-29 (Claude)
+
+Owner approved. Between 23 and 28 Nov, 19 of 336 collect runs failed, all in the first
+`deploy-pages` step with the same "No artifacts named github-pages" error; collection had
+0 source errors and history/ holds 85 days, 5 Sep–28 Nov, with no gaps. Rebased `ba6650f`
+onto origin (now 74db5af), 199 cloud tests passed, pushed `1b243f1..74db5af`. First collect
+run on the new commit (46279437687, 29 Nov 15:37 UTC): first deploy succeeded, wait and retry
+steps skipped, so a normal run deploys once. Next: confirm the failure e-mails stop.
+
 ## Retry the Pages deploy once — 2026-11-23 (Claude)
 
 Owner got failure e-mails. 4 collect runs failed (12, 17, 22 and 23 Nov; 3 of 385 since
