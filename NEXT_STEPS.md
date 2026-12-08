@@ -1,10 +1,10 @@
 # Next steps
 
-_Open items only. Updated 2026-11-15. Completed work is in CHANGELOG.md._
+_Open items only. Updated 2026-12-08. Completed work is in CHANGELOG.md._
 
 ## Order of work
 
-Review parts A, B and C were pushed and their first runs checked on 15 Nov (WORK_STATUS.md). Keep an eye on the next few runs: a steady 150 min between complete collections, and `health.json.failing` empty.
+Review parts A, B and C and the Pages deploy retry are live and running cleanly (since 29 Nov only 2 of ~488 runs failed). Ormen Lange (`SN76933`) was retired on 8 Dec (`active: 0`, 48 active stations); Ytterøyane Fyr (`SN57770`) recovered on 23 Nov and stays active.
 
 Next, the rest of `docs/reviews/REVIEW_2026-11_fable.md`, one part per session (owner decisions recorded in DECISIONS.md, 13 Nov):
 - Part C follow-ups (not started): translate the detailed cards, build the monthly text in the browser instead of exporting English prose, optional `public_note` per station in `config/stations.json`.
@@ -15,18 +15,16 @@ Next, the rest of `docs/reviews/REVIEW_2026-11_fable.md`, one part per session (
 All five REVIEW_2026-10-14 tasks are done (task 2's first archive windows checked 16 Oct: 49/49, closed manifests, 0 errors). Follow the one-page summary in PLAN_FORECAST_ARCHIVE.md, one task per session. Open owner reviews:
 
 - **ECMWF note (live since 26 Oct):** static and dated (docs/findings/FINDINGS_FOUR_PRODUCT_2026-10-26.md). Rerun `work/four-product-2026-10-26/analyze.py` once winter data exist (about February) and revise or remove the note if the ranking changes (DECISIONS.md, 26 Oct). The blend stays Yr + WeatherNext only; no offshore wording change before winter data.
-- **Winter calm-night reruns:** run `work/winter-inversion/analyze.py <history dir>` about the 1st of Nov, Dec, Jan, Feb and Mar (needs `.env` with `WX_STATE_KEY` and current history from origin/main). Baseline: docs/findings/FINDINGS_WINTER_INVERSION_2026-10-23.md. The owner decides after the January run whether the height-adjusted line changes (DECISIONS.md, 23 Oct).
+- **Winter calm-night reruns:** December rerun done 8 Dec (`work/winter-inversion/results.json`, 83 days through 6 Dec: calm-night gain shrank to −0.10 °C overall / −0.05 °C in Nov–Dec, warm bias +1.14 / +1.42 °C, worst at Grønliheia/Røros/Karasjok). Next reruns: about 1 Jan, 1 Feb and 1 Mar (`work/winter-inversion/analyze.py <history dir>`). The owner decides after the **January** run whether the height-adjusted line changes (DECISIONS.md, 23 Oct).
 - `docs/findings/FINDINGS_PRESSURE_PILOT_2026-10-15.md`: a fair pressure comparison needs an ECMWF ensemble-mean series.
-- Yr archive: occasionally confirm each day has am/pm folders with 49 stations and a manifest, and that `health.json.yr_archive.errors` is 0. A missed window shows as a partial/missing manifest.
+- Yr archive: occasionally confirm each day has am/pm folders with 48 active stations and a manifest, and that `health.json.yr_archive.errors` is 0. A missed window shows as a partial/missing manifest.
 
 ## Operations
 
-1. Ormen Lange (SN76933): temperature has only Frost qualityCode 6 (model-filled) since 15 Oct 10:00 UTC, so no new scored rows. Owner decision 29 Oct: keep active; re-check about 1 Dec and, if still code 6, retire it with `"active": 0` (DECISIONS.md, 29 Oct).
-   Ytterøyane Fyr (SN57770) has the same problem since 1 Nov 17:00 UTC (temperature and wind code 6). Owner to decide whether the same 1 Dec rule applies.
-2. Confirm Revsbotn's resumed reporting in exact-hour cloud observations; keep it active. Fresh 10-minute Frost records were verified at 11:40/11:50 UTC on 12 Oct. Enningdalen and Alvheim recovered. Finalized-score warnings can lag live recovery.
-3. Timer token renewed 26 Oct 2026; it expires **26 Oct 2027**. Renew before then. Enter it directly in cron-job.org job 8590224, never chat/files. Keep the timer and hourly fallback; since 13 Nov (part A, after push) the gate gives a steady 2.5 h and retries at the next tick when Yr or WeatherNext delivered nothing.
-4. Confirm a separate secure copy of `WX_STATE_KEY` and encrypted `history/`, and validate an isolated recovery from that copy. Current history decrypts; independent backup recovery remains unverified. No full project backup is needed.
-5. Old plaintext Git objects/caches: coordinate cleanup only if the publication policy still requires it. Never rewrite current immutable day files or main history as routine maintenance.
+1. Confirm Revsbotn's resumed reporting in exact-hour cloud observations; keep it active. Fresh 10-minute Frost records were verified at 11:40/11:50 UTC on 12 Oct. Enningdalen, Alvheim and Ytterøyane Fyr recovered; Wisting and Ormen Lange are retired (`active: 0`). Finalized-score warnings can lag live recovery.
+2. Timer token renewed 26 Oct 2026; it expires **26 Oct 2027**. Renew before then. Enter it directly in cron-job.org job 8590224, never chat/files. Keep the timer and hourly fallback; since 15 Nov the gate gives a steady 2.5 h and retries at the next tick when Yr or WeatherNext delivered nothing.
+3. Confirm a separate secure copy of `WX_STATE_KEY` and encrypted `history/`, and validate an isolated recovery from that copy. Current history decrypts; independent backup recovery remains unverified. No full project backup is needed.
+4. Old plaintext Git objects/caches: coordinate cleanup only if the publication policy still requires it. Never rewrite current immutable day files or main history as routine maintenance.
 
 ## Next product/data decisions
 

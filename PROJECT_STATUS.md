@@ -1,35 +1,30 @@
 # Project status
 
-_Updated 2026-11-14. Current state only; history is in CHANGELOG.md._
+_Updated 2026-12-08. Current state only; history is in CHANGELOG.md._
 
 ## Summary
 
-The cloud pipeline is the only live collection system. The PC collector was retired on 11 Oct; weather.db and its archive were deleted and are lost. Encrypted history/ is the retained scoring record. Protect it and WX_STATE_KEY independently.
+The cloud pipeline is the only live collection system, comparing **Yr (MET Norway)** and **Google WeatherNext 3** against **MET Frost** observations across **48 active Norwegian stations** (plus ECMWF IFS/AIFS via Open-Meteo for reference). Encrypted `history/` is the sole retained scoring record (the PC collector and its SQLite database were retired/lost on 11 Oct). Protect `history/` and `WX_STATE_KEY` independently.
 
-Simplified M1 Yr archive is deployed and enabled since 14 Oct 21:54 UTC. Its first real windows (15 Oct am and pm) each captured 49/49 stations with closed manifests and 0 errors (checked 16 Oct). It retains full existing Yr responses twice daily in a separate private Git repository, using the existing key, first-published per-station selection, slot-window retries and immutable partial/missing manifests. Raw bytes preserve native fields/intervals and precision. No durable spool, extra normal weather requests or schedule change. The immutable activation cutoff prevents false missing records for earlier windows.
+The pipeline runs unattended on GitHub Actions every ~2.5 hours (30-min external timer + hourly fallback, 145-min complete-run gate) and publishes a bilingual Norwegian/English scorecard at `https://stranden1.github.io/weather-forecast-verification/`. Twice-daily full Yr responses are archived separately in the encrypted private repo `Stranden1/yr-archive` with 0 archive errors.
 
-The private transport checks repository privacy, scopes the new credential, adds only encrypted objects and verifies pushed bytes. Archive failures remain separate from weather-source success/gating and are reported after main publication. Existing history/state/scoring and shared 49-station network are unchanged. Activation run 38643799647: 0 archive errors, policy file written to Stranden1/yr-archive, main health unchanged.
+## Current data and health (checked 8 Dec 2026)
 
-Validation: all 171 cloud tests pass with archive and transport tests using synthetic keys and temporary bare Git remotes. Two read-only acquisition probes each captured 49/49 active stations, with zero errors and exact encrypted readback: ~0.459 MB and 8–11 seconds per batch, suggesting ~0.335 GB/year plus manifests. Real private-GitHub slots are now verified; independent backup recovery remains unverified. Evidence: work/yr-archive-2026-10-14/; existing NumPy/pandas deprecation warnings remain.
-
-## Latest check (12 Nov)
-
-history/ holds 68 scored days, 5 Sep–11 Nov, with no gaps (live meta: 498,754 rows). Collect runs every ~30 min with 0 source errors; Yr archive errors 0; 178 cloud tests pass. Two offshore stations deliver only model-filled (code 6) Frost data: Ormen Lange since 15 Oct, Ytterøyane Fyr since 1 Nov; the page header shows a station history warning. Repository tidied on 12 Nov: the retired PC collector is in `legacy/`, older findings, reviews and finished plans are in `docs/`. The outside review on Claude Fable 5.2 is done (`docs/reviews/REVIEW_2026-11_fable.md`); the owner answered its five decisions on 13 Nov (DECISIONS.md). Part A (robustness) is committed locally, not pushed: the gate retries when Yr or WeatherNext delivered nothing and keeps a steady 2.5 h cadence; CI installs exact versions from `cloud/requirements-lock.txt`; notable days are capped at 3 per type per month; seven unread exports are gone; a failed data download says so. 185 cloud tests pass. Part C is also committed locally: the page opens on a Norwegian simple layer (verdict table, forecast vs measured, calendar, blend tip, frost icons, fairness lines) with an English toggle, a status line that turns amber only for real faults, and every earlier card unchanged behind "Vis detaljer". Part B is committed locally too: the verdict test resamples blocks of 4 consecutive days, because neighbouring days are correlated (lag-1 0.34); 3 of 130 exported verdicts and 2 monthly cells change (DECISIONS.md, 13 Nov). 199 cloud tests pass. None of A, B or C is pushed. Part D (hit rates, dumbbell) is next.
-
-## Local page and data checkpoints
-
-Task 1 scorecard revisions are committed as 944cd2d, with handoffs/reviews in 4e622eb. The journal style covers the whole page, supported blend findings are visible, published horizon values are primary, and station counts/caveats explain the map. The latest sentence shows both land counts and explicit ties; offshore unanimity is stated plainly. Earlier 1280/375/320 light/dark browser checks passed. Latest sentence checks also pass at all three widths in both themes; evidence: work/map-counts-2026-10-14/. Earlier full-page evidence: work/scorecard-revisions-2026-10-14/. Published 14 Oct 21:40 UTC (collect run 38641643498); live files match site/.
-
-Last verified retained data: 37 scored days through 11 Oct, 224,292 rows, 25 paired one-day days. One-day temperature Yr 0.91 vs WeatherNext 0.92 °C, too close to call. Live check 23 Oct 18:10 UTC: the latest collect ran all four sources with 0 errors; 197 of 200 collect runs since 16 Oct passed (the 3 failures were one-off Open-Meteo/Frost network errors); history/ holds 48 scored days, 5 Sep–22 Oct, with no gaps; Yr archive errors 0. The private forecast viewer is in the repo; PRIVATE_FORECAST.md describes launch.
+- **Coverage:** `history/` holds **93 scored days** (5 Sep – 6 Dec 2026, **724,514 rows**, **81 paired 1-day-ahead days**) with no gaps.
+- **Pipeline reliability:** All four sources (`yr`, `wn`, `ecmwf`, `frost`) and `yr_archive` report 0 errors; `health.json.failing` is empty. After the 29 Nov Pages deploy retry fix (`74db5af`), only 2 of ~488 collect runs failed (down from ~20/week).
+- **Stations:** **48 active** stations (`config/stations.json`). **Ormen Lange (`SN76933`)** was retired on 8 Dec (`active: 0`) after 51 straight days without valid observations since 16 Oct (its past rows stay in scores). **Ytterøyane Fyr (`SN57770`)** recovered on 23 Nov after a 21-day gap and remains active. **Wisting (`SN20925`)** was retired on 12 Oct.
+- **Current headline findings (all-time vs last 30 days, 4-day block bootstrap):**
+  - **6 h:** Yr leads temperature (`0.97` vs `1.07 °C`), wind (`1.49` vs `1.57 m/s`), and rain.
+  - **1–7 days temperature:** WeatherNext 3 now leads from 1 to 7 days (`1.09` vs `1.14 °C` at 1 d all-time; `1.31` vs `1.43 °C` over the last 30 winter days, where Yr's warm bias rose to `+0.79 °C` vs WeatherNext `−0.26 °C`).
+  - **2 days:** WeatherNext 3 leads all three variables all-time (temperature, wind, rain); 1-day wind and rain are tied.
+  - **Blend:** Averaging Yr + WeatherNext at 1 day reduces MAE by ~11% on temperature (`0.97 °C`) and ~9% on wind (`1.46 m/s`) vs the better single model.
+  - **Frost (< 0 °C, 1 d, 14,277 hours):** WeatherNext MAE `2.03 °C` vs Yr `2.36 °C`; WeatherNext catches 90% of frost hours (17% false alarms) vs Yr 78% (7% false alarms).
+- **December winter-inversion check (8 Dec, 83 days):** Height adjustment (`6.5 °C/km`) still helps strongly overall (`−0.45 °C` MAE at 12 stations with cell ≥ 100 m above station), but calm-night gain shrank to `−0.10 °C` (`−0.05 °C` in Nov–Dec alone) with warm bias `+1.14 °C` (`+1.42 °C` in Nov–Dec), hurting inland cold-air-pool sites (Grønliheia, Røros, Karasjok). Keep as-is until the January rerun.
 
 ## Next and operations
 
-- Archive: first two real slots verified 16 Oct (49/49, closed manifests, 0 errors). Four-product comparison rerun on 26 Oct at 29 paired days (docs/findings/FINDINGS_FOUR_PRODUCT_2026-10-26.md) confirms the 15 Oct ranking with tighter intervals: at 6–48 h Yr and WeatherNext are too close to call, IFS is clearly worst, AIFS beats IFS but trails Yr, and the Yr+WeatherNext average beats all four. The page now carries a static, dated ECMWF note with the run-age caveat (DECISIONS.md, 26 Oct); ECMWF stays out of the blend. Task 4 (pressure pilot, docs/findings/FINDINGS_PRESSURE_PILOT_2026-10-15.md): WeatherNext and IFS/AIFS pressure backfill completely for the eight pilot stations; WeatherNext's ensemble mean has the lowest error, which is not a fair test against single ECMWF runs. Task 5 done: PLAN_FORECAST_ARCHIVE.md opens with a one-page summary and is the only forecast plan (docs/plans/FORECAST_PLAN.md replaced).
-- Winter readiness is live (pushed 23 Oct, 463ef25): rain/mixed/snow wet-hour rows with a snow-undercatch caveat, and the height-adjusted WeatherNext column on the freezing card. Calm-night baseline (docs/findings/FINDINGS_WINTER_INVERSION_2026-10-23.md): the height adjustment helps overall but turns warm-biased on calm nights at inland valley stations; monthly reruns to March, owner decision after January.
-- Independent key/history backup and recovery remain owner actions. Older plaintext Git objects remain a separate cleanup decision.
-- Timer/fallback unchanged; last cadence audit found 2.5–3.0-hour gaps. After the part A push the gate (145 min) gives a steady 2.5 h. Wisting inactive; 49 active stations share the network. Revsbotn resumed reports on 12 Oct; finalized warnings can lag recovery.
-- Ubuntu runner migration done: collect runs pass on Ubuntu 24.04.5 since 19 Oct, and the first `tests.yml` run on the new runner passed on 23 Oct (463ef25).
-- Failure alerts: since 23 Oct the collect workflow turns red only when the same source errs in 2 runs in a row, and Open-Meteo requests retry on timeouts and truncated replies (DECISIONS.md, 23 Oct).
-- Timer token renewed 26 Oct 2026; next expiry 26 Oct 2027 (SETUP_CLOUD.md).
+- **Code & UI:** Review parts A (robustness/lockfile/gate), B (4-day block bootstrap), and C (Norwegian simple front page) are live; 199 cloud tests pass. Part D (hit rates within 1 °C / 2 m/s, dumbbell chart) and detailed-card Norwegian translation remain open.
+- **Scheduled reviews:** Rerun winter-inversion analysis around 1 Jan (owner decision after January); rerun four-product ECMWF comparison in February with winter data.
+- **Operations:** Independent recovery test of `WX_STATE_KEY` + encrypted `history/` remains an owner action. External timer token (`cron-job.org` job 8590224) expires **26 Oct 2027**. Private future-forecast viewer lives in `private_forecast/` (`PRIVATE_FORECAST.md`).
 
-NEXT_STEPS.md holds open work; WORK_STATUS.md holds the latest checkpoint.
+`NEXT_STEPS.md` holds open work; `WORK_STATUS.md` holds the latest checkpoint.

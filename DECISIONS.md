@@ -811,3 +811,15 @@ Each part is implemented in its own session and noted below when done.
   - September, temperature 3 days (10 days of data): too close (−0.136 … +0.017) →
     WeatherNext ahead (−0.121 … −0.000).
   The other 127 exported verdicts and all other monthly cells are unchanged.
+
+## Retire Ormen Lange (SN76933); keep Ytterøyane Fyr (SN57770) — 2026-12-08 (owner)
+
+Following the 29 Oct check-back rule, both stations were checked against all 93 scored days
+(through 6 Dec 2026) and the owner approved retiring Ormen Lange:
+
+- **Ormen Lange (`SN76933`):** zero valid observations since 16 Oct 08:00 UTC (51 consecutive
+  missing days). Set `"active": 0` in `config/stations.json` under the 12 Oct retirement rule
+  (48 active stations remain). Its historical rows stay in `history/` and aggregate scores.
+- **Ytterøyane Fyr (`SN57770`):** silent 2–22 Nov (21 days), recovered on 23 Nov and reporting
+  temperature and wind continuously through 6 Dec. Kept `"active": 1`.
+
