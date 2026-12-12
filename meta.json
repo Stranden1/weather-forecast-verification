@@ -1,0 +1,9984 @@
+{
+ "finalized_days": [
+  "2026-09-05",
+  "2026-09-06",
+  "2026-09-07",
+  "2026-09-08",
+  "2026-09-09",
+  "2026-09-10",
+  "2026-09-11",
+  "2026-09-12",
+  "2026-09-13",
+  "2026-09-14",
+  "2026-09-15",
+  "2026-09-16",
+  "2026-09-17",
+  "2026-09-18",
+  "2026-09-19",
+  "2026-09-20",
+  "2026-09-21",
+  "2026-09-22",
+  "2026-09-23",
+  "2026-09-24",
+  "2026-09-25",
+  "2026-09-26",
+  "2026-09-27",
+  "2026-09-28",
+  "2026-09-29",
+  "2026-09-30",
+  "2026-10-01",
+  "2026-10-02",
+  "2026-10-03",
+  "2026-10-04",
+  "2026-10-05",
+  "2026-10-06",
+  "2026-10-07",
+  "2026-10-08",
+  "2026-10-09",
+  "2026-10-10",
+  "2026-10-11",
+  "2026-10-12",
+  "2026-10-13",
+  "2026-10-14",
+  "2026-10-15",
+  "2026-10-16",
+  "2026-10-17",
+  "2026-10-18",
+  "2026-10-19",
+  "2026-10-20",
+  "2026-10-21",
+  "2026-10-22",
+  "2026-10-23",
+  "2026-10-24",
+  "2026-10-25",
+  "2026-10-26",
+  "2026-10-27",
+  "2026-10-28",
+  "2026-10-29",
+  "2026-10-30",
+  "2026-10-31",
+  "2026-11-01",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-07",
+  "2026-11-08",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
+ ],
+ "first_fetch": "2026-09-23T20:30:02Z",
+ "runs": [
+  {
+   "fetched_at": "2026-11-30T04:07:41Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4822,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4822,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-11-30T06:37:41Z",
+   "yr_rows": 1354,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4928,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1354,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4928,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-11-30T09:07:43Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5070,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5070,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-11-30T11:37:39Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5170,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5170,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-11-30T14:07:41Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5307,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5307,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-11-30T16:37:55Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5410,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5410,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-11-30T19:07:42Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5551,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5551,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-11-30T21:37:45Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4606,
+   "obs_rows": 5650,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4606,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5650,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T00:07:40Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4645,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4645,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T02:37:45Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4743,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4743,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T05:07:54Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4886,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4886,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T07:37:36Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 0,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+    "Frost SN10380..SN76922 sum(precipitation_amount PT1H): HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+    "Frost SN76929..SN99540 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+    "Frost SN76929..SN99540 sum(precipitation_amount PT1H): HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 0,
+     "errors": 4,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T10:07:39Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5126,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5126,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T12:37:47Z",
+   "yr_rows": 1341,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5224,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1341,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5224,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T15:07:47Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5363,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5363,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T17:37:41Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 0,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN10380..SN76922 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 0,
+     "errors": 4,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T20:07:43Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5599,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5599,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-01T22:37:40Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4508,
+   "obs_rows": 5703,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4508,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5703,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T01:07:41Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4690,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4690,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T03:37:45Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4789,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4789,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T06:07:44Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4932,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4932,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T08:37:42Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5031,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5031,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T11:07:44Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5171,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5171,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T13:37:56Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5270,
+   "errors": [
+    "WeatherNext 2026-12-02T06:00:00Z _0p1deg h125-178: Too many concurrent aggregations."
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 1,
+     "error": "WeatherNext 2026-12-02T06:00:00Z _0p1deg h125-178: Too many concurrent aggregations.",
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5270,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T16:07:48Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5412,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5412,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T18:37:45Z",
+   "yr_rows": 1352,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5509,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5509,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T21:07:39Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4606,
+   "obs_rows": 5648,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4606,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5648,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-02T23:37:42Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4410,
+   "obs_rows": 5748,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4410,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5748,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T02:07:40Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4734,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4734,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T04:37:42Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4834,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4834,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T07:07:45Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4977,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4977,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T09:37:42Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5076,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5076,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T12:07:39Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5216,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5216,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T14:37:43Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5315,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5315,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T17:07:50Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5437,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5437,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T19:37:39Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5555,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5555,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-03T22:07:55Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4508,
+   "obs_rows": 5690,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4508,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5690,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T00:37:52Z",
+   "yr_rows": 1367,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4640,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1367,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4640,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T03:07:50Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4773,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4773,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T05:37:40Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4880,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4880,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T08:07:52Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5019,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5019,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T10:37:42Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5121,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5121,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T13:07:45Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5255,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5255,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T15:37:47Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5360,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5360,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T18:05:56Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5490,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5490,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T20:37:38Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5600,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5600,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-04T23:07:46Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4410,
+   "obs_rows": 5741,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4410,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5741,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T01:37:39Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4686,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4686,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T04:07:51Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4827,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4827,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T06:37:46Z",
+   "yr_rows": 1366,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4925,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1366,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4925,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T09:07:40Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5068,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5068,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T11:37:49Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5167,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5167,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T14:07:41Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5308,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5308,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T17:07:50Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5452,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5452,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T19:37:50Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5551,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5551,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-05T22:07:47Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 0,
+   "obs_rows": 5693,
+   "errors": [
+    "ECMWF (Open-Meteo) stations 1-25: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=62.5773%2C58.9073%2C61.2177%2C60.9282%2C61.3892%2C59.9423%2C58.5722%2C59.5722%2C60.5299%2C60.2525%2C59.5315%2C58.8565%2C58.1340%2C59.0705%2C60.3830%2C61.1724%2C61.5717%2C62.5082%2C62.6785%2C63.8429%2C63.4107%2C64.1587%2C65.2702%2C72.4840%2C61.2553&longitude=11.3518%2C11.5209%2C12.6982%2C10.6702%2C8.8103%2C10.7200%2C1.6968%2C1.9917%2C8.1951%2C12.4562%2C8.1075%2C9.5745%2C7.0452%2C5.4122%2C5.3327%2C6.6452%2C4.6817%2C6.0762%2C8.5473%2C8.4543%2C10.4538%2C12.4692%2C12.1457%2C20.2339%2C1.8522&elevation=625%2C49%2C580%2C128%2C1390%2C94%2C65%2C40%2C772%2C273%2C692%2C3%2C6%2C21%2C12%2C49%2C26%2C17%2C6%2C5%2C127%2C195%2C18%2C53%2C71&hourly=temperature_2m%2Cwind_speed_10m%2Cprecipitation&models=ecmwf_ifs%2Cecmwf_aifs025_single&wind_speed_unit=ms&forecast_days=11&timezone=GMT",
+    "ECMWF (Open-Meteo) stations 26-49: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=57.8188%2C66.0256%2C63.4900%2C57.4080%2C56.2781%2C71.3112%2C60.7735%2C64.9940%2C67.0672%2C66.3705%2C66.5779%2C68.1905%2C67.5267%2C68.6072%2C69.3073%2C68.7817%2C69.6537%2C70.0398%2C68.9964%2C70.6706%2C71.0330%2C69.4635%2C70.3707%2C69.1476&longitude=4.5345%2C8.0850%2C5.0150%2C2.8458%2C3.3928%2C22.2500%2C3.5010%2C6.5513%2C7.0947%2C12.6110%2C15.3507%2C17.7905%2C12.1038%2C14.4347%2C16.1312%2C19.7017%2C18.9368%2C22.2573%2C23.0349%2C24.4836%2C27.8298%2C25.5023%2C31.0962%2C29.2427&elevation=50%2C33%2C0%2C111%2C95%2C46%2Cnan%2C45%2C64%2C10%2C690%2C740%2C4%2C8%2C10%2C204%2C100%2C40%2C307%2C12%2C13%2C131%2C10%2C56&hourly=temperature_2m%2Cwind_speed_10m%2Cprecipitation&models=ecmwf_ifs%2Cecmwf_aifs025_single&wind_speed_unit=ms&forecast_days=11&timezone=GMT"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 0,
+     "errors": 2,
+     "error": "ECMWF (Open-Meteo) stations 1-25: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=62.5773%2C58.9073%2C61.2177%2C60.9282%2C61.3892%2C59.9423%2C58.5722%2C59.5722%2C60.5299%2C60.2525%2C59.5315%2C58.8565%2C58.1340%2C59.0705%2C60.3830%2C61.1724%2C61.5717%2C62.508",
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5693,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T00:37:39Z",
+   "yr_rows": 1364,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4639,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1364,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4639,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T03:07:41Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4776,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4776,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T05:37:39Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4876,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4876,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T08:07:49Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5016,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5016,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T10:37:41Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5113,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5113,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T13:07:48Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5252,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5252,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T15:37:38Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5352,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T18:07:41Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5485,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5485,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T20:37:46Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 0,
+   "obs_rows": 5592,
+   "errors": [
+    "ECMWF (Open-Meteo) stations 1-25: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=62.5773%2C58.9073%2C61.2177%2C60.9282%2C61.3892%2C59.9423%2C58.5722%2C59.5722%2C60.5299%2C60.2525%2C59.5315%2C58.8565%2C58.1340%2C59.0705%2C60.3830%2C61.1724%2C61.5717%2C62.5082%2C62.6785%2C63.8429%2C63.4107%2C64.1587%2C65.2702%2C72.4840%2C61.2553&longitude=11.3518%2C11.5209%2C12.6982%2C10.6702%2C8.8103%2C10.7200%2C1.6968%2C1.9917%2C8.1951%2C12.4562%2C8.1075%2C9.5745%2C7.0452%2C5.4122%2C5.3327%2C6.6452%2C4.6817%2C6.0762%2C8.5473%2C8.4543%2C10.4538%2C12.4692%2C12.1457%2C20.2339%2C1.8522&elevation=625%2C49%2C580%2C128%2C1390%2C94%2C65%2C40%2C772%2C273%2C692%2C3%2C6%2C21%2C12%2C49%2C26%2C17%2C6%2C5%2C127%2C195%2C18%2C53%2C71&hourly=temperature_2m%2Cwind_speed_10m%2Cprecipitation&models=ecmwf_ifs%2Cecmwf_aifs025_single&wind_speed_unit=ms&forecast_days=11&timezone=GMT",
+    "ECMWF (Open-Meteo) stations 26-49: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=57.8188%2C66.0256%2C63.4900%2C57.4080%2C56.2781%2C71.3112%2C60.7735%2C64.9940%2C67.0672%2C66.3705%2C66.5779%2C68.1905%2C67.5267%2C68.6072%2C69.3073%2C68.7817%2C69.6537%2C70.0398%2C68.9964%2C70.6706%2C71.0330%2C69.4635%2C70.3707%2C69.1476&longitude=4.5345%2C8.0850%2C5.0150%2C2.8458%2C3.3928%2C22.2500%2C3.5010%2C6.5513%2C7.0947%2C12.6110%2C15.3507%2C17.7905%2C12.1038%2C14.4347%2C16.1312%2C19.7017%2C18.9368%2C22.2573%2C23.0349%2C24.4836%2C27.8298%2C25.5023%2C31.0962%2C29.2427&elevation=50%2C33%2C0%2C111%2C95%2C46%2Cnan%2C45%2C64%2C10%2C690%2C740%2C4%2C8%2C10%2C204%2C100%2C40%2C307%2C12%2C13%2C131%2C10%2C56&hourly=temperature_2m%2Cwind_speed_10m%2Cprecipitation&models=ecmwf_ifs%2Cecmwf_aifs025_single&wind_speed_unit=ms&forecast_days=11&timezone=GMT"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 0,
+     "errors": 2,
+     "error": "ECMWF (Open-Meteo) stations 1-25: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=62.5773%2C58.9073%2C61.2177%2C60.9282%2C61.3892%2C59.9423%2C58.5722%2C59.5722%2C60.5299%2C60.2525%2C59.5315%2C58.8565%2C58.1340%2C59.0705%2C60.3830%2C61.1724%2C61.5717%2C62.508",
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5592,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-06T23:07:39Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4410,
+   "obs_rows": 5725,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4410,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5725,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T01:37:40Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4679,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4679,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T04:07:46Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 1208,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+    "Frost SN10380..SN76922 sum(precipitation_amount PT1H): HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+    "Frost SN76929..SN99540 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 1208,
+     "errors": 3,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T06:37:47Z",
+   "yr_rows": 1363,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 3997,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1363,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 3997,
+     "errors": 1,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: HTTPSConnectionPool(host='frost.met.no', port=443): Read timed out. (read timeout=90)",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T09:07:43Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5045,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5045,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T11:37:45Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 0,
+   "obs_rows": 5153,
+   "errors": [
+    "ECMWF (Open-Meteo) stations 1-25: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=62.5773%2C58.9073%2C61.2177%2C60.9282%2C61.3892%2C59.9423%2C58.5722%2C59.5722%2C60.5299%2C60.2525%2C59.5315%2C58.8565%2C58.1340%2C59.0705%2C60.3830%2C61.1724%2C61.5717%2C62.5082%2C62.6785%2C63.8429%2C63.4107%2C64.1587%2C65.2702%2C72.4840%2C61.2553&longitude=11.3518%2C11.5209%2C12.6982%2C10.6702%2C8.8103%2C10.7200%2C1.6968%2C1.9917%2C8.1951%2C12.4562%2C8.1075%2C9.5745%2C7.0452%2C5.4122%2C5.3327%2C6.6452%2C4.6817%2C6.0762%2C8.5473%2C8.4543%2C10.4538%2C12.4692%2C12.1457%2C20.2339%2C1.8522&elevation=625%2C49%2C580%2C128%2C1390%2C94%2C65%2C40%2C772%2C273%2C692%2C3%2C6%2C21%2C12%2C49%2C26%2C17%2C6%2C5%2C127%2C195%2C18%2C53%2C71&hourly=temperature_2m%2Cwind_speed_10m%2Cprecipitation&models=ecmwf_ifs%2Cecmwf_aifs025_single&wind_speed_unit=ms&forecast_days=11&timezone=GMT",
+    "ECMWF (Open-Meteo) stations 26-49: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=57.8188%2C66.0256%2C63.4900%2C57.4080%2C56.2781%2C71.3112%2C60.7735%2C64.9940%2C67.0672%2C66.3705%2C66.5779%2C68.1905%2C67.5267%2C68.6072%2C69.3073%2C68.7817%2C69.6537%2C70.0398%2C68.9964%2C70.6706%2C71.0330%2C69.4635%2C70.3707%2C69.1476&longitude=4.5345%2C8.0850%2C5.0150%2C2.8458%2C3.3928%2C22.2500%2C3.5010%2C6.5513%2C7.0947%2C12.6110%2C15.3507%2C17.7905%2C12.1038%2C14.4347%2C16.1312%2C19.7017%2C18.9368%2C22.2573%2C23.0349%2C24.4836%2C27.8298%2C25.5023%2C31.0962%2C29.2427&elevation=50%2C33%2C0%2C111%2C95%2C46%2Cnan%2C45%2C64%2C10%2C690%2C740%2C4%2C8%2C10%2C204%2C100%2C40%2C307%2C12%2C13%2C131%2C10%2C56&hourly=temperature_2m%2Cwind_speed_10m%2Cprecipitation&models=ecmwf_ifs%2Cecmwf_aifs025_single&wind_speed_unit=ms&forecast_days=11&timezone=GMT"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 0,
+     "errors": 2,
+     "error": "ECMWF (Open-Meteo) stations 1-25: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/ecmwf?latitude=62.5773%2C58.9073%2C61.2177%2C60.9282%2C61.3892%2C59.9423%2C58.5722%2C59.5722%2C60.5299%2C60.2525%2C59.5315%2C58.8565%2C58.1340%2C59.0705%2C60.3830%2C61.1724%2C61.5717%2C62.508",
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5153,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T14:07:42Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5277,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5277,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T16:37:41Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5388,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5388,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T19:07:41Z",
+   "yr_rows": 1372,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 5520,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5520,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-07T21:37:40Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4606,
+   "obs_rows": 5623,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4606,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5623,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 49,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T00:07:41Z",
+   "yr_rows": 1323,
+   "wn_rows": 2352,
+   "ecmwf_rows": 4704,
+   "obs_rows": 4600,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1323,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2352,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4704,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4600,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T02:37:41Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4706,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4706,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T05:07:44Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4837,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4837,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T07:37:39Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4943,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4943,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T10:07:41Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5083,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5083,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T12:37:41Z",
+   "yr_rows": 1338,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5182,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1338,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5182,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T15:07:38Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5320,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5320,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T17:37:41Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5422,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5422,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T20:07:42Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5562,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5562,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-08T22:37:45Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4416,
+   "obs_rows": 5662,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4416,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5662,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T01:07:51Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4646,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4646,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T03:37:40Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4750,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4750,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T06:07:48Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4889,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4889,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T08:37:46Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4992,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4992,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T11:07:43Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5116,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5116,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T13:37:46Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5232,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5232,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T16:07:42Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5370,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5370,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T18:37:40Z",
+   "yr_rows": 1339,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5472,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1339,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5472,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T21:07:41Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4512,
+   "obs_rows": 5612,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4512,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5612,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-09T23:37:51Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4320,
+   "obs_rows": 5712,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4320,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5712,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T02:07:50Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4694,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4694,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T04:37:37Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4798,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4798,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T07:07:49Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4935,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4935,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T09:37:52Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5038,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5038,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T12:07:44Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5173,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5173,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T14:37:37Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5276,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5276,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T17:18:34Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5419,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5419,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T20:07:46Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5556,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5556,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-10T22:37:40Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4416,
+   "obs_rows": 5660,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4416,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5660,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T01:07:49Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4649,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4649,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T03:35:08Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4753,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4753,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T06:07:48Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4890,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4890,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T08:37:41Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 4996,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 4996,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T11:07:48Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5132,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5132,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T13:37:46Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5236,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5236,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T16:07:49Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5372,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5372,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T18:37:49Z",
+   "yr_rows": 1338,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5476,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1338,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5476,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T21:07:40Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4512,
+   "obs_rows": 5617,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4512,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5617,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-11T23:37:47Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4320,
+   "obs_rows": 0,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN10380..SN76922 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4320,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 0,
+     "errors": 4,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-12T02:07:42Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 0,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN10380..SN76922 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 0,
+     "errors": 4,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-12T04:37:43Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 0,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN10380..SN76922 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 0,
+     "errors": 4,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-12T07:07:45Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 0,
+   "errors": [
+    "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN10380..SN76922 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "Frost SN76929..SN99540 sum(precipitation_amount PT1H): Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure"
+   ],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 0,
+     "errors": 4,
+     "error": "Frost SN10380..SN76922 air_temperature,wind_speed: Frost 503: upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-12T09:37:44Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5068,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5068,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 48,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-12T12:07:47Z",
+   "yr_rows": 1296,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5209,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1296,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5209,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "idle",
+    "captured_stations": 0,
+    "closed_slots": 0,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  },
+  {
+   "fetched_at": "2026-12-12T14:37:43Z",
+   "yr_rows": 1344,
+   "wn_rows": 2304,
+   "ecmwf_rows": 4608,
+   "obs_rows": 5308,
+   "errors": [],
+   "sources": {
+    "yr": {
+     "rows": 1344,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "wn": {
+     "rows": 2304,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "ecmwf": {
+     "rows": 4608,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    },
+    "frost": {
+     "rows": 5308,
+     "errors": 0,
+     "error": null,
+     "enabled": true
+    }
+   },
+   "yr_archive": {
+    "enabled": true,
+    "status": "ok",
+    "captured_stations": 0,
+    "closed_slots": 1,
+    "incomplete_slots": 0,
+    "errors": 0,
+    "published": true
+   }
+  }
+ ],
+ "days": {
+  "2026-09-05": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "08d51685418a62763640ee44010792c3160d2dcbbe0be709b79f8322e5611b2c",
+   "status": "finalized"
+  },
+  "2026-09-06": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "2f230a050f67c299931b94f556ab5cacb132408b9b3714fc461b05247de9880b",
+   "status": "finalized"
+  },
+  "2026-09-07": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "7e6a7d0d07b1f4a47a110190617ca2ec931e0c27e9f255547be15234e80c6511",
+   "status": "finalized"
+  },
+  "2026-09-08": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "b476cc5a631076391be6fb80817bb17544430628ded8658451c7bde775c799f3",
+   "status": "finalized"
+  },
+  "2026-09-09": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "2469c1527b324be1c68c0e0cbbf0624b222fa87b6a9b6d38b6d6906b6d68a5c7",
+   "status": "finalized"
+  },
+  "2026-09-10": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "289112359c9b7dd0c094f53a686e3808c9d03d0a4c5135b6bc336da8ef3a61c5",
+   "status": "finalized"
+  },
+  "2026-09-11": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "28a99fa405a9e3ff9ab57aac8551b054ca79c6cbdb566233fe76e3d91f495ffd",
+   "status": "finalized"
+  },
+  "2026-09-12": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "06c096859a680e98e953f50cb064e4d560854178a26fd92799aa0e7a7efaa0c2",
+   "status": "finalized"
+  },
+  "2026-09-13": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "29ad86c9c1d2b60a3e999359e20972c261f364dca9268f6bf982188e5838c410",
+   "status": "finalized"
+  },
+  "2026-09-14": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "aa5fff075e2a1ff09d0ba98bf273eb69cce0d17be60463e21d3c065620671ddc",
+   "status": "finalized"
+  },
+  "2026-09-15": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "09a2a2acc48932fca5ce9cb84302e75222936605e41830a3a186b4f9ec48f621",
+   "status": "finalized"
+  },
+  "2026-09-16": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "63fae377dd61086ea78d3d37f4526a175fa0aa478c1b5e84cec5d9721a046674",
+   "status": "finalized"
+  },
+  "2026-09-17": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "d8c17d0661e4904a68259f08566dbd41c7dd581acaca7a182ff9cdded45b59f7",
+   "status": "finalized"
+  },
+  "2026-09-18": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "1181b424debe2ed35ac4370cbfea5660269874a229b432a7b294d2dc2acb5795",
+   "status": "finalized"
+  },
+  "2026-09-19": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "05967231bf46e638b3e9811a76f9caab5eae67e873a2dc09fe3413fa5a2f07bc",
+   "status": "finalized"
+  },
+  "2026-09-20": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "3724fb8f504fe88e57c339dcaac26828a78b5dad7b2a177546e6c8c204b66b04",
+   "status": "finalized"
+  },
+  "2026-09-21": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "6143ae515dd99191385b9b961d0bf62724e1e78e61fb387695992df1a7649939",
+   "status": "finalized"
+  },
+  "2026-09-22": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "45d156d4115eed085657ed77e5a3122442b84d36b5d7862f13b426942e2acd66",
+   "status": "finalized"
+  },
+  "2026-09-23": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "e184f379dcd1cad6cc36ec7f9a6cec92dbf5e122699114074e281823745862e0",
+   "status": "finalized"
+  },
+  "2026-09-24": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "2785054a8447fb536d603b2fd695b20b10927527d50f148f4a2fd0db2c134a6a",
+   "status": "finalized"
+  },
+  "2026-09-25": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "dafccd4726229ea49165455db3127caa360e5287f565abac4d3216c2bfb3d185",
+   "status": "finalized"
+  },
+  "2026-09-26": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "43a1bfe25efe7c7d71b92aeef52b4aa93ac7eafed8632c011f222b26b424521c",
+   "status": "finalized"
+  },
+  "2026-09-27": {
+   "coverage": null,
+   "late_finalized": null,
+   "legacy": true,
+   "sha256": "614b64b0ffda4ef590fa477f68730324eec1a618aeb613860a614eca7e0906fa",
+   "status": "finalized"
+  },
+  "2026-09-28": {
+   "coverage": 0.9958333333333333,
+   "observed_station_hours": 1195,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-09-29T12:56:52.150452+00:00",
+   "sha256": "94aa9292cada90047f23bf02e7ba560030f0b0f10a241de1d7730f4c518d3702",
+   "status": "finalized"
+  },
+  "2026-09-29": {
+   "coverage": 0.9941666666666666,
+   "observed_station_hours": 1193,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-09-30T12:36:48.365251+00:00",
+   "sha256": "b2dc8d7744427507e5e79782bb1e914fd8d379c188e8dd02e1d9435c5bbd9fac",
+   "status": "finalized"
+  },
+  "2026-09-30": {
+   "coverage": 0.9775,
+   "observed_station_hours": 1173,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-01T13:16:43.883870+00:00",
+   "sha256": "52cc7e6224df1808d27f9c036f4b0240875da4851abcde485663714c99c29b51",
+   "status": "finalized"
+  },
+  "2026-10-01": {
+   "coverage": 0.9466666666666667,
+   "observed_station_hours": 1136,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-02T12:36:33.041510+00:00",
+   "sha256": "906b146c2fea22a3f7dd772faeb1bde747bb84a685a6ef068de71b72341a941d",
+   "status": "finalized"
+  },
+  "2026-10-02": {
+   "coverage": 0.9491666666666667,
+   "observed_station_hours": 1139,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-03T09:11:01.480267+00:00",
+   "sha256": "fe51c9e9e48fea7409b0196671299e5fa0a1b58080def26a5d82dfc9365abc94",
+   "status": "finalized"
+  },
+  "2026-10-03": {
+   "coverage": 0.9466666666666667,
+   "observed_station_hours": 1136,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-04T12:24:57.062866+00:00",
+   "sha256": "74908728798c56f67ad77848f9cd7949c13058086265ac60b51b07c8cd2f4708",
+   "status": "finalized"
+  },
+  "2026-10-04": {
+   "coverage": 0.9391666666666667,
+   "observed_station_hours": 1127,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-05T09:13:16.310643+00:00",
+   "sha256": "dda7e98793391e595bbddbdaf5ea24ae13457734659ca7a2be13b4045f54efaf",
+   "status": "finalized"
+  },
+  "2026-10-05": {
+   "coverage": 0.9508333333333333,
+   "observed_station_hours": 1141,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-06T07:39:04.729126+00:00",
+   "sha256": "e218d7a8fefc94b4529e0dc9636258cc3316677f0011e57a44660d2e8dd850b1",
+   "status": "finalized"
+  },
+  "2026-10-06": {
+   "coverage": 0.9433333333333334,
+   "observed_station_hours": 1132,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-07T08:40:29.587491+00:00",
+   "sha256": "7ebb58d78790eb59d2abf341bc6e70aed725e8560977bc2d66800564935aae58",
+   "status": "finalized"
+  },
+  "2026-10-07": {
+   "coverage": 0.9433333333333334,
+   "observed_station_hours": 1132,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-08T06:08:59.330426+00:00",
+   "sha256": "dd2769ab618490f6fe93fd6ad743e2745c064ef5c8abf6fa405583a6a4cce5d8",
+   "status": "finalized"
+  },
+  "2026-10-08": {
+   "coverage": 0.9433333333333334,
+   "observed_station_hours": 1132,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-09T07:08:57.407043+00:00",
+   "sha256": "2e5eb1bda3a736006571919d7dd61ad63ee511397e8ebcab63ae0e6aa29aa497",
+   "status": "finalized"
+  },
+  "2026-10-09": {
+   "coverage": 0.9525,
+   "observed_station_hours": 1143,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-10T08:09:11.199342+00:00",
+   "sha256": "55266d512eb6aa966c068aec2adf92702f30b6c413da7d4278a534c6ad8daffb",
+   "status": "finalized"
+  },
+  "2026-10-10": {
+   "coverage": 0.9325,
+   "observed_station_hours": 1119,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-11T07:09:04.433095+00:00",
+   "sha256": "f7b380c2a9713344fcb52749e0db824c93ae666625bfd8260dc10982024a7405",
+   "status": "finalized"
+  },
+  "2026-10-11": {
+   "coverage": 0.9341666666666667,
+   "observed_station_hours": 1121,
+   "expected_station_hours": 1200,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20925",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-12T08:08:50.446580+00:00",
+   "sha256": "4aca5fe55a4f032e2857c5d09408b66cd448af68d1f566b8fe2b47d7c55b4acc",
+   "status": "finalized"
+  },
+  "2026-10-12": {
+   "coverage": 0.9821428571428571,
+   "observed_station_hours": 1155,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-13T06:09:13.305462+00:00",
+   "sha256": "402e1d99a63882fcbbcbb37aa3fcb6394725f771baac078b2579b40a44817827",
+   "status": "finalized"
+  },
+  "2026-10-13": {
+   "coverage": 0.983843537414966,
+   "observed_station_hours": 1157,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-14T07:39:12.333012+00:00",
+   "sha256": "704f4ca5469fdedc22a6eab2bd849829ea5727b9ba619a409a437e92aab87671",
+   "status": "finalized"
+  },
+  "2026-10-14": {
+   "coverage": 0.9668367346938775,
+   "observed_station_hours": 1137,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-15T08:39:08.239439+00:00",
+   "sha256": "c26ca4a9c6fbd97f4605eb954617ed3b421f1cc0ad24fac17dc4fea81f0033a8",
+   "status": "finalized"
+  },
+  "2026-10-15": {
+   "coverage": 0.9472789115646258,
+   "observed_station_hours": 1114,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-16T06:09:02.747979+00:00",
+   "sha256": "ab5edbefdb573894449c143240e776961e4bd4369bb51c5e8e208f5a3f832bb4",
+   "status": "finalized"
+  },
+  "2026-10-16": {
+   "coverage": 0.9549319727891157,
+   "observed_station_hours": 1123,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-17T07:10:01.663160+00:00",
+   "sha256": "47c03f19b7d027e5f2649ff56a536e1f2463581c18c8e2a97a2be2f4a45e9292",
+   "status": "finalized"
+  },
+  "2026-10-17": {
+   "coverage": 0.951530612244898,
+   "observed_station_hours": 1119,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-18T08:10:12.166692+00:00",
+   "sha256": "9b9c6246663446e255fea168ce0ab0fc4329f3d1aced3693e49290e1705e353d",
+   "status": "finalized"
+  },
+  "2026-10-18": {
+   "coverage": 0.9379251700680272,
+   "observed_station_hours": 1103,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-19T06:40:12.805035+00:00",
+   "sha256": "c10fa4c2c39eaa09a5633f66948e79018572a7e84671ca776f0b678c359129f3",
+   "status": "finalized"
+  },
+  "2026-10-19": {
+   "coverage": 0.9175170068027211,
+   "observed_station_hours": 1079,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-20T07:09:20.127786+00:00",
+   "sha256": "0ea382ba737e286c9710960e2a556cf842468b85a5baccbc244f31da9efda8b6",
+   "status": "finalized"
+  },
+  "2026-10-20": {
+   "coverage": 0.9285714285714286,
+   "observed_station_hours": 1092,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-21T07:39:14.009493+00:00",
+   "sha256": "9f5f81675044e78562053e0e622e26cd38e7d9ba745e2b38e3dd42e39a2c8043",
+   "status": "finalized"
+  },
+  "2026-10-21": {
+   "coverage": 0.935374149659864,
+   "observed_station_hours": 1100,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-22T06:09:09.545772+00:00",
+   "sha256": "8f01b53996e2def71588328870df31ad3774d40e252b586d2f0a604a594f3195",
+   "status": "finalized"
+  },
+  "2026-10-22": {
+   "coverage": 0.9489795918367347,
+   "observed_station_hours": 1116,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-23T06:39:01.240850+00:00",
+   "sha256": "24a50f2e89ce20de014109ce8f23b3de2767f91fdd3fc18f8bee4e4200e6ccce",
+   "status": "finalized"
+  },
+  "2026-10-23": {
+   "coverage": 0.9421768707482994,
+   "observed_station_hours": 1108,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-24T08:08:58.140503+00:00",
+   "sha256": "3078e8fddb58d0e46e436d43cf645082599561cad868b5e43234b7e62d61ddaa",
+   "status": "finalized"
+  },
+  "2026-10-24": {
+   "coverage": 0.95578231292517,
+   "observed_station_hours": 1124,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-25T08:38:57.708027+00:00",
+   "sha256": "4c04f7281312002c5e49f37079b54560cf5152637052aedb215c712363bb9dfb",
+   "status": "finalized"
+  },
+  "2026-10-25": {
+   "coverage": 0.9319727891156463,
+   "observed_station_hours": 1096,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-26T06:39:09.858800+00:00",
+   "sha256": "1f41c7bae2f04f7111cedde2566a5e914f264a247921e2623dc70a19840a24f1",
+   "status": "finalized"
+  },
+  "2026-10-26": {
+   "coverage": 0.9617346938775511,
+   "observed_station_hours": 1131,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-27T07:59:53.708883+00:00",
+   "sha256": "98f926f65241323de67c4397366dabf472f83e4b93623f61144fdcae3c2be9a2",
+   "status": "finalized"
+  },
+  "2026-10-27": {
+   "coverage": 0.9710884353741497,
+   "observed_station_hours": 1142,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-28T13:07:37.609799+00:00",
+   "sha256": "af2317457a82b1da3491322ccf9f20cfcfbb5f936684ce5b22cb34d077e39419",
+   "status": "finalized"
+  },
+  "2026-10-28": {
+   "coverage": 0.9651360544217688,
+   "observed_station_hours": 1135,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-29T10:08:26.841269+00:00",
+   "sha256": "5ad23e63decc6236edefff29bb183599962435ed86aea216afbebc00d9e8508c",
+   "status": "finalized"
+  },
+  "2026-10-29": {
+   "coverage": 0.9532312925170068,
+   "observed_station_hours": 1121,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-30T06:08:51.184234+00:00",
+   "sha256": "f80fecefe23cbb03e869c86546577f67c471af02fc3976e9716864e151c68f56",
+   "status": "finalized"
+  },
+  "2026-10-30": {
+   "coverage": 0.9438775510204082,
+   "observed_station_hours": 1110,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-10-31T06:39:10.970664+00:00",
+   "sha256": "55c87714e2c7d6b7bac7d512ea2a6cc23a48879c312f503ef6dc93ffdc29f826",
+   "status": "finalized"
+  },
+  "2026-10-31": {
+   "coverage": 0.9311224489795918,
+   "observed_station_hours": 1095,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-01T08:08:53.381763+00:00",
+   "sha256": "b2790e5c05479dba49d7aae2257aaa697a567d6ebfcae1d60123a08863be9526",
+   "status": "finalized"
+  },
+  "2026-11-01": {
+   "coverage": 0.935374149659864,
+   "observed_station_hours": 1100,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-02T06:39:07.667590+00:00",
+   "sha256": "c0762a5f241176fadeb39c0815ff721f1a251217187c898e4875e50e4c4a7363",
+   "status": "finalized"
+  },
+  "2026-11-02": {
+   "coverage": 0.9421768707482994,
+   "observed_station_hours": 1108,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-03T07:39:05.217208+00:00",
+   "sha256": "12cc38b9f24c5be0c3b14f6b85107f94bfb4c36d163d79e70eb0dc36a6fc16bb",
+   "status": "finalized"
+  },
+  "2026-11-03": {
+   "coverage": 0.9387755102040817,
+   "observed_station_hours": 1104,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-04T06:09:01.277329+00:00",
+   "sha256": "3a2d0205ba599228dfc6eb649ced8b7d5e13495df34aa66fe9ff3aca80bc8454",
+   "status": "finalized"
+  },
+  "2026-11-04": {
+   "coverage": 0.9549319727891157,
+   "observed_station_hours": 1123,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-05T07:39:23.411441+00:00",
+   "sha256": "e53a2e9bd93704479fdebfd0cad0df1a69d9502e85e6c893d63c74ce95b68ada",
+   "status": "finalized"
+  },
+  "2026-11-05": {
+   "coverage": 0.9549319727891157,
+   "observed_station_hours": 1123,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-06T06:08:54.714364+00:00",
+   "sha256": "f55cf6a9bd7cbc82313b2f0d8068e63025e15ec55ee218a9f3a552160c51f311",
+   "status": "finalized"
+  },
+  "2026-11-06": {
+   "coverage": 0.9498299319727891,
+   "observed_station_hours": 1117,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-07T08:09:19.045743+00:00",
+   "sha256": "2c33db28f29499100c32de58a2aec299bf8d8995093a7c946717559ce82c667e",
+   "status": "finalized"
+  },
+  "2026-11-07": {
+   "coverage": 0.9574829931972789,
+   "observed_station_hours": 1126,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-08T08:38:54.882300+00:00",
+   "sha256": "5a6585c2b5251b7ec488e8d3e50fd499424eafe4531688e5a9693d3d6bf06d10",
+   "status": "finalized"
+  },
+  "2026-11-08": {
+   "coverage": 0.9566326530612245,
+   "observed_station_hours": 1125,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-09T06:39:06.875040+00:00",
+   "sha256": "ce5cc8426935e4fe483acfcc3790422c4f91042b2d85325771b6c37125a52685",
+   "status": "finalized"
+  },
+  "2026-11-09": {
+   "coverage": 0.9574829931972789,
+   "observed_station_hours": 1126,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-10T07:39:23.905796+00:00",
+   "sha256": "cfa8124256f734c2362617f32df039bcaf7c760c59557158e0e30e96305eb517",
+   "status": "finalized"
+  },
+  "2026-11-10": {
+   "coverage": 0.9549319727891157,
+   "observed_station_hours": 1123,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-11T08:39:19.423075+00:00",
+   "sha256": "78a86d25cb08491a74cce46fa5954ed11ebb50e9c81093a038c85b2ba5f3100b",
+   "status": "finalized"
+  },
+  "2026-11-11": {
+   "coverage": 0.9549319727891157,
+   "observed_station_hours": 1123,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-12T06:08:55.130860+00:00",
+   "sha256": "01f54cef245a37b20c3b970c59a5ca9dfbbcdbaec0d5e794e3c2074ef1e25247",
+   "status": "finalized"
+  },
+  "2026-11-12": {
+   "coverage": 0.9549319727891157,
+   "observed_station_hours": 1123,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-13T06:10:10.741674+00:00",
+   "sha256": "1083e5dc7b8dbf9feabc1aa318e023206c4f31a78ce6793d94312ec1b678a307",
+   "status": "finalized"
+  },
+  "2026-11-13": {
+   "coverage": 0.9566326530612245,
+   "observed_station_hours": 1125,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-14T07:39:01.435084+00:00",
+   "sha256": "b1439f56c1cc26ffc033e99dde7a0ef1edd47da6c5235304a58b5dec9c167c43",
+   "status": "finalized"
+  },
+  "2026-11-14": {
+   "coverage": 0.95578231292517,
+   "observed_station_hours": 1124,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-15T08:09:05.039465+00:00",
+   "sha256": "f6fa26911263d1b73ea0c92a1d6f83055e2ade1b69632b55ae42ce1f707e9b8c",
+   "status": "finalized"
+  },
+  "2026-11-15": {
+   "coverage": 0.9583333333333334,
+   "observed_station_hours": 1127,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-16T07:39:08.661560+00:00",
+   "sha256": "f6251d0d68f8b745b141fd0ee3cb0ff6a7199ec5c58dac7c3fbdf6a5b87fd211",
+   "status": "finalized"
+  },
+  "2026-11-16": {
+   "coverage": 0.9472789115646258,
+   "observed_station_hours": 1114,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-17T06:08:51.812068+00:00",
+   "sha256": "d79cb3e44efd8fa733d2d99c0166f6663e6b1d9a50c464c530baa881f3c0bf29",
+   "status": "finalized"
+  },
+  "2026-11-17": {
+   "coverage": 0.9523809523809523,
+   "observed_station_hours": 1120,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-18T07:08:53.985648+00:00",
+   "sha256": "8bea5d8afd4978606fc0c760b8d7e0e3521d5a0ff9c8a831e8f80cc0d32bb523",
+   "status": "finalized"
+  },
+  "2026-11-18": {
+   "coverage": 0.9472789115646258,
+   "observed_station_hours": 1114,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-19T08:09:27.564213+00:00",
+   "sha256": "5084e8ef28e6dcc7af353c0113741bdd3bcd1c717017b9d7fcfc9eb99eb3da98",
+   "status": "finalized"
+  },
+  "2026-11-19": {
+   "coverage": 0.9285714285714286,
+   "observed_station_hours": 1092,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-20T06:42:36.845765+00:00",
+   "sha256": "ed3a9d4c7aba4dd7a02f95886b8a0b3250b5f6eff58fd82bd3ed2fc5ad74f6ce",
+   "status": "finalized"
+  },
+  "2026-11-20": {
+   "coverage": 0.935374149659864,
+   "observed_station_hours": 1100,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-21T07:39:49.984176+00:00",
+   "sha256": "1564e1beab9f6c4046c59459d2294cf9b16dccff0b4f5d083ec816e1f9c82582",
+   "status": "finalized"
+  },
+  "2026-11-21": {
+   "coverage": 0.9362244897959183,
+   "observed_station_hours": 1101,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-22T06:08:45.700324+00:00",
+   "sha256": "a994c632c3a1f27544ac497fc3fd5eebe92dda628461ad4d96e3158b0d840ba8",
+   "status": "finalized"
+  },
+  "2026-11-22": {
+   "coverage": 0.923469387755102,
+   "observed_station_hours": 1086,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-23T07:10:05.763565+00:00",
+   "sha256": "04c90f033939d69718e9aef9092ca5ac397179ada25afea3d08e043a6f8d6fb6",
+   "status": "finalized"
+  },
+  "2026-11-23": {
+   "coverage": 0.9251700680272109,
+   "observed_station_hours": 1088,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-24T08:09:30.799579+00:00",
+   "sha256": "6ceed3d6fad4d8c2b77e8df9fce5eb976a98ad406d1b0184d5c99ae34ca57f8b",
+   "status": "finalized"
+  },
+  "2026-11-24": {
+   "coverage": 0.9625850340136054,
+   "observed_station_hours": 1132,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-25T06:44:32.244923+00:00",
+   "sha256": "b05a7721c34419176ea9c84da9f5c728cac199657263208ca701d336cfcb029d",
+   "status": "finalized"
+  },
+  "2026-11-25": {
+   "coverage": 0.9787414965986394,
+   "observed_station_hours": 1151,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-26T07:39:00.503308+00:00",
+   "sha256": "bba42cc06fbf809c1174dd5d418e2370a89b7d1144565eb004be04bec419bf5c",
+   "status": "finalized"
+  },
+  "2026-11-26": {
+   "coverage": 0.9710884353741497,
+   "observed_station_hours": 1142,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-27T06:08:46.183150+00:00",
+   "sha256": "64afc09d26bf85a0bea6b80f07f72e48e8eb883f37e127100c289eae6cf24dc3",
+   "status": "finalized"
+  },
+  "2026-11-27": {
+   "coverage": 0.9787414965986394,
+   "observed_station_hours": 1151,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-28T07:08:56.745465+00:00",
+   "sha256": "e2166e0d2c81974049a0cabbf930c33b9b999c4881ef00c0757dee87d01d0bff",
+   "status": "finalized"
+  },
+  "2026-11-28": {
+   "coverage": 0.9787414965986394,
+   "observed_station_hours": 1151,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-29T08:09:10.998666+00:00",
+   "sha256": "ad350e9c66282cba90d2582d1b66c07ebca8ee828369a8a8c2726b48d64d9046",
+   "status": "finalized"
+  },
+  "2026-11-29": {
+   "coverage": 0.9770408163265306,
+   "observed_station_hours": 1149,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-11-30T06:38:59.744067+00:00",
+   "sha256": "3e055a24f8a55722e18cf33198858af448559f55c4c3b25564eb8967cd208806",
+   "status": "finalized"
+  },
+  "2026-11-30": {
+   "coverage": 0.9770408163265306,
+   "observed_station_hours": 1149,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-01T07:44:38.993650+00:00",
+   "sha256": "4a088b132c6d50711e49e6c3f41d8c1113522a3706dba0e5b93de559a6e76ecd",
+   "status": "finalized"
+  },
+  "2026-12-01": {
+   "coverage": 0.9753401360544217,
+   "observed_station_hours": 1147,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-02T06:13:20.393683+00:00",
+   "sha256": "9d241bb0cf86f7d5062a98885fcf58bf53fe763cd9a83f99403bd8bec3608c23",
+   "status": "finalized"
+  },
+  "2026-12-02": {
+   "coverage": 0.9761904761904762,
+   "observed_station_hours": 1148,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-03T07:09:09.323195+00:00",
+   "sha256": "da11c0b1a06113f9cb6442ffae94fb5c5f2677f3ac58214a64ff4b93b668cdab",
+   "status": "finalized"
+  },
+  "2026-12-03": {
+   "coverage": 0.9770408163265306,
+   "observed_station_hours": 1149,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-04T08:10:31.715002+00:00",
+   "sha256": "1de64c67b7b58a1715dfe8d697112286cdac306d94b04517c38418ec8a93c519",
+   "status": "finalized"
+  },
+  "2026-12-04": {
+   "coverage": 0.9753401360544217,
+   "observed_station_hours": 1147,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-05T06:39:12.627981+00:00",
+   "sha256": "e202db94f33e61fedf4e6faa20b81123034cfec19d1d5a028c4174b9b7ea10df",
+   "status": "finalized"
+  },
+  "2026-12-05": {
+   "coverage": 0.9778911564625851,
+   "observed_station_hours": 1150,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-06T08:09:13.649431+00:00",
+   "sha256": "a2541c7872fe68256eb03bba4dde73f9ca7d1f11808681247011915a130698a8",
+   "status": "finalized"
+  },
+  "2026-12-06": {
+   "coverage": 0.9693877551020408,
+   "observed_station_hours": 1140,
+   "expected_station_hours": 1176,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76933",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-07T06:42:05.700728+00:00",
+   "sha256": "21ada8d557f80d464f8d8d58a0a5cd232cdfe05ccf7e71ba7330e75a20cde8ee",
+   "status": "finalized"
+  },
+  "2026-12-07": {
+   "coverage": 0.9782986111111112,
+   "observed_station_hours": 1127,
+   "expected_station_hours": 1152,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-08T07:38:52.815990+00:00",
+   "sha256": "006f31e8455926ab966261fb14e4a4075cd86fa1b4bc35ef48c1a532227601cf",
+   "status": "finalized"
+  },
+  "2026-12-08": {
+   "coverage": 0.9895833333333334,
+   "observed_station_hours": 1140,
+   "expected_station_hours": 1152,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-09T06:09:18.950661+00:00",
+   "sha256": "bd2febaf111b5df52ba08c1fd86b3e978914ff0df43f9b694b11bddaf4a29c00",
+   "status": "finalized"
+  },
+  "2026-12-09": {
+   "coverage": 0.9991319444444444,
+   "observed_station_hours": 1151,
+   "expected_station_hours": 1152,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-10T07:09:15.010954+00:00",
+   "sha256": "6dadf007a16aa984702480d00411214c219533cb12ace4db140ab93fe6ca3f72",
+   "status": "finalized"
+  },
+  "2026-12-10": {
+   "coverage": 0.9930555555555556,
+   "observed_station_hours": 1144,
+   "expected_station_hours": 1152,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-11T06:09:21.884997+00:00",
+   "sha256": "5e5b54321f2e50d3d2052eb9b5f09bcd420de527e741c84e4fad6124e90c3ee7",
+   "status": "finalized"
+  },
+  "2026-12-11": {
+   "coverage": 0.9114583333333334,
+   "observed_station_hours": 1050,
+   "expected_station_hours": 1152,
+   "late_finalized": false,
+   "expected_stations": [
+    "SN10380",
+    "SN1120",
+    "SN120",
+    "SN12590",
+    "SN13760",
+    "SN18700",
+    "SN20949",
+    "SN20961",
+    "SN25630",
+    "SN2970",
+    "SN33430",
+    "SN34130",
+    "SN41825",
+    "SN44610",
+    "SN50540",
+    "SN53101",
+    "SN57770",
+    "SN60980",
+    "SN63420",
+    "SN65940",
+    "SN68860",
+    "SN70850",
+    "SN76245",
+    "SN76909",
+    "SN76922",
+    "SN76929",
+    "SN76930",
+    "SN76938",
+    "SN76939",
+    "SN76956",
+    "SN76957",
+    "SN76963",
+    "SN77040",
+    "SN80102",
+    "SN81790",
+    "SN84210",
+    "SN85890",
+    "SN86740",
+    "SN87110",
+    "SN89940",
+    "SN90450",
+    "SN92895",
+    "SN93700",
+    "SN94190",
+    "SN96310",
+    "SN97251",
+    "SN98550",
+    "SN99540"
+   ],
+   "prepared_at": "2026-12-12T07:08:52.279050+00:00",
+   "sha256": "ad2af741c4c16a49b7fe187e5f710ea61ed824d57548869e6432bf6dfeb5599f",
+   "status": "finalized"
+  }
+ }
+}
