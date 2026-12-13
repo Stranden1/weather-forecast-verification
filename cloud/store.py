@@ -113,14 +113,26 @@ class State:
         _write(df, self.pending_path, secret=True)
         return len(new)
 
-    def add_obs(self, rows: list[dict]) -> int:
-        if not rows:
+    def add_obs(self, rows: list[dict],
+                replace_window: tuple[str, str, set[str]] | None = None) -> int:
+        if not rows and replace_window is None:
             return 0
-        new = pd.DataFrame(rows).reindex(columns=OBS_COLUMNS)
-        df = pd.concat([self.obs(), new], ignore_index=True)
-        # Newest delivery wins for the same station/hour, but never erase a value.
-        df = df.groupby(["station", "time"], as_index=False).agg(
-            {c: "last" for c in ("t", "w", "p")})
+        existing = self.obs()
+        if replace_window is not None and not existing.empty:
+            start_iso, end_iso, active_ids = replace_window
+            t = existing["time"].astype(str)
+            in_win = existing["station"].isin(active_ids) & (t >= start_iso) & (t <= end_iso)
+            existing = existing[~in_win]
+        new = pd.DataFrame(rows).reindex(columns=OBS_COLUMNS) if rows else pd.DataFrame(columns=OBS_COLUMNS)
+        parts = [p for p in (existing, new) if not p.empty]
+        if not parts:
+            df = pd.DataFrame(columns=OBS_COLUMNS)
+        else:
+            df = pd.concat(parts, ignore_index=True)
+            # Newest delivery wins for the same station/hour; on partial runs (replace_window=None)
+            # keep earlier values rather than erasing them.
+            df = df.groupby(["station", "time"], as_index=False).agg(
+                {c: "last" for c in ("t", "w", "p")})
         _write(df, self.obs_path, secret=True)
         return len(new)
 

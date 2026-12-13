@@ -35,6 +35,13 @@ SCORED_COLUMNS = (["target", "station", "h", "lead_h", "fetched_at", "yr_issued"
 BASELINE_LOOKBACK_DAYS = 11
 
 
+# Minimum per-variable station-hour shares required before early finalization on the
+# full network (now < deadline). Prevents a lagged/failed Frost PRECIP or wind request
+# from sealing a day at end+6h with 0% rain or wind while temperature alone exceeds 80%.
+MIN_VAR_COVERAGE_STATIONS = 20
+MIN_VAR_COVERAGE = {"t": 0.75, "w": 0.60, "p": 0.40}
+
+
 def baseline_offset_hours(lead_h) -> np.ndarray:
     """Naive "same as before": the observation at the same time of day on the
     latest day already observed at fetch time, i.e. target - 24*ceil(lead/24) h.
@@ -103,8 +110,11 @@ def score_targets(pending: pd.DataFrame, obs: pd.DataFrame) -> pd.DataFrame:
             continue
         c["h"] = h
         c["dist"] = (c.lead_h - h).abs()
-        c = c.sort_values(["station", "target", "has_both", "dist", "fetched_at"],
-                          ascending=[True, True, False, True, False])
+        c["has_full"] = c["has_both"] & c["yr_w"].notna() & c["wn_w"].notna()
+        if h in PRECIP_HORIZONS:
+            c["has_full"] = c["has_full"] & c["yr_p"].notna() & c["wn_p"].notna()
+        c = c.sort_values(["station", "target", "has_full", "has_both", "dist", "fetched_at"],
+                          ascending=[True, True, False, False, True, False])
         c = c.drop_duplicates(["station", "target"], keep="first")
         if h not in PRECIP_HORIZONS:
             for col in [f"yr_{x}" for x in YR_COLS if x.startswith("p")] + \
@@ -145,21 +155,39 @@ def day_slice(df: pd.DataFrame, column: str, day: date) -> pd.Series:
 
 
 def observation_coverage(obs: pd.DataFrame, day: date, station_ids: list[str]) -> dict:
-    """Fraction of configured station × UTC-hour slots with any finite Frost value.
+    """Fraction of configured station × UTC-hour slots with finite Frost values.
 
     The denominator never shrinks when a collector fails. Duplicate observations,
     unrelated stations, sub-hourly measurements and baseline hours cannot inflate it.
+    Per-variable station-hour counts (`var_hours`) allow finalize() to wait when a
+    separate Frost request (e.g. hourly precipitation) is lagging.
     """
     stations = set(station_ids)
     expected = 24 * len(stations)
     t = pd.to_datetime(obs.time, utc=True, errors="coerce")
     start = pd.Timestamp(day, tz="UTC")
-    finite = np.isfinite(obs[["t", "w", "p"]].apply(pd.to_numeric, errors="coerce").astype(float)).any(axis=1)
-    mask = obs.station.isin(stations) & (t >= start) & (t < start + pd.Timedelta(days=1))
-    mask &= t.eq(t.dt.floor("h")) & finite
-    observed = len(obs.loc[mask, ["station"]].assign(time=t[mask]).drop_duplicates())
+    vals = obs[["t", "w", "p"]].apply(pd.to_numeric, errors="coerce").astype(float)
+    finite_cols = np.isfinite(vals)
+    base_mask = obs.station.isin(stations) & (t >= start) & (t < start + pd.Timedelta(days=1))
+    base_mask &= t.eq(t.dt.floor("h"))
+    any_mask = base_mask & finite_cols.any(axis=1)
+    observed = len(obs.loc[any_mask, ["station"]].assign(time=t[any_mask]).drop_duplicates())
+    var_hours = {}
+    for col in ("t", "w", "p"):
+        cmask = base_mask & finite_cols[col]
+        var_hours[col] = len(obs.loc[cmask, ["station"]].assign(time=t[cmask]).drop_duplicates())
     return {"coverage": observed / expected if expected else 0.0,
-            "observed_station_hours": observed, "expected_station_hours": expected}
+            "observed_station_hours": observed, "expected_station_hours": expected,
+            "var_hours": var_hours}
+
+
+def _missing_variable_coverage(coverage: dict, min_var_coverage: dict[str, float]) -> list[str]:
+    expected = coverage.get("expected_station_hours", 0)
+    var_hours = coverage.get("var_hours") or {}
+    if not expected or not min_var_coverage:
+        return []
+    return [col for col, floor in min_var_coverage.items()
+            if var_hours.get(col, 0) / expected < floor]
 
 
 def day_metadata_path(path: Path) -> Path:
@@ -182,11 +210,13 @@ def stored_day_record(path: Path) -> dict:
 
 
 def finalize(state, now: datetime | None = None, root: Path = SCORED_DIR,
-             stations: list[dict] | None = None) -> list[str]:
+             stations: list[dict] | None = None,
+             min_var_coverage: dict[str, float] | None = None) -> list[str]:
     """Prepare eligible encrypted days, keeping ALL pending rows until origin confirms.
 
-    A day becomes eligible at end + 6h and waits for 80% coverage until end + 72h.
-    Only confirm_finalized, called after remote blob verification, may prune rows.
+    A day becomes eligible at end + 6h and waits for 80% coverage (plus per-variable
+    floors on the full network) until end + 72h. Only confirm_finalized, called after
+    remote blob verification, may prune rows.
     """
     from .store import scored_path, write_scored
     now = now or datetime.now(timezone.utc)
@@ -195,6 +225,8 @@ def finalize(state, now: datetime | None = None, root: Path = SCORED_DIR,
     station_ids = [s["station_id"] for s in (load_stations() if stations is None else stations)]
     if not station_ids:
         raise ValueError("Cannot finalize without an expected station network")
+    if min_var_coverage is None:
+        min_var_coverage = MIN_VAR_COVERAGE if len(station_ids) >= MIN_VAR_COVERAGE_STATIONS else {}
     records = meta.setdefault("days", {})
     prepared = []
     for day in days_ready(now, meta.get("first_fetch"), meta["finalized_days"]):
@@ -207,9 +239,12 @@ def finalize(state, now: datetime | None = None, root: Path = SCORED_DIR,
         coverage = observation_coverage(obs, day, station_ids)
         deadline = datetime.combine(day + timedelta(days=1 + FINALIZE_MAX_AGE_DAYS),
                                     datetime.min.time(), tzinfo=timezone.utc)
-        late = coverage["coverage"] < MIN_OBSERVATION_COVERAGE
+        missing_vars = _missing_variable_coverage(coverage, min_var_coverage)
+        late = coverage["coverage"] < MIN_OBSERVATION_COVERAGE or bool(missing_vars)
         record = {**coverage, "late_finalized": late and now >= deadline,
                   "expected_stations": station_ids}
+        if missing_vars:
+            record["missing_variables"] = missing_vars
         if late and now < deadline:
             records[key] = {**record, "status": "waiting"}
             continue

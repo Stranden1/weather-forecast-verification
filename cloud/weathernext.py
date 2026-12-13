@@ -13,7 +13,7 @@ import math
 import os
 from datetime import datetime, timedelta, timezone
 
-from .config import WN_SAMPLING, wanted_leads
+from .config import HORIZON_TOLERANCE, HORIZONS, WN_SAMPLING, wanted_leads
 from .timeutil import hours_between, iso, parse
 
 PREFIX = "projects/gcp-public-data-weathernext/assets/weathernext_3_0_0_"
@@ -63,6 +63,19 @@ class EarthEngineSource:
                    .filter(ee.Filter.eq("start_time", init))
                    .aggregate_array("forecast_hour").getInfo())
 
+    def hours_since(self, collection: str, oldest_init: str) -> dict[str, set[int]]:
+        """Fetch available (start_time, forecast_hour) pairs across a window in one RPC."""
+        ee = self.ee
+        pairs = (ee.ImageCollection(collection)
+                 .filter(ee.Filter.gte("start_time", oldest_init))
+                 .reduceColumns(ee.Reducer.toList(2), ["start_time", "forecast_hour"])
+                 .get("list").getInfo()) or []
+        out: dict[str, set[int]] = {}
+        for init, h in pairs:
+            if init is not None and h is not None:
+                out.setdefault(str(init), set()).add(int(h))
+        return out
+
     def sample(self, collection, bands, scale, init, hours, stations):
         ee = self.ee
         points = ee.FeatureCollection([
@@ -89,14 +102,27 @@ class EarthEngineSource:
                     + self.sample(collection, bands, scale, init, hours[mid:], stations))
 
 
-def latest_init(source, fetched: datetime, step: int, needed_max: int, lookback: int = 24) -> str | None:
+def synoptic_needed_max(fetched: datetime, init: str) -> int:
+    """Highest forecast hour needed from `init` to cover all verification horizons."""
+    max_lead = max(HORIZONS) + HORIZON_TOLERANCE
+    return min(SYNOPTIC_MAX, max(1, math.ceil(max_lead + hours_between(fetched, parse(init)))))
+
+
+def latest_init(source, fetched: datetime, step: int, needed_max, lookback: int = 24,
+                by_collection: dict[str, dict[str, set[int]]] | None = None) -> str | None:
     """Newest initialization whose needed hours are complete in every collection."""
     base = fetched.replace(minute=0, second=0, microsecond=0)
     base -= timedelta(hours=base.hour % step)
     collections = {f[0] for f in FIELDS.values()}
     for n in range(0, lookback, step):
         init = iso(base - timedelta(hours=n))
-        if all(set(range(1, needed_max + 1)) <= source.hours(c, init) for c in collections):
+        req = needed_max(init) if callable(needed_max) else needed_max
+        needed = set(range(1, req + 1))
+        if by_collection is not None:
+            ok = all(needed <= by_collection.get(c, {}).get(init, set()) for c in collections)
+        else:
+            ok = all(needed <= source.hours(c, init) for c in collections)
+        if ok:
             return init
     return None
 
@@ -124,8 +150,16 @@ def collect(stations: list[dict], fetched: datetime, source=None,
             batch_hours: int = 12) -> tuple[list[dict], list[str]]:
     errors: list[str] = []
     source = source or EarthEngineSource()
-    hourly = latest_init(source, fetched, 1, HOURLY_MAX, lookback=12)
-    synoptic = latest_init(source, fetched, 6, SYNOPTIC_MAX, lookback=36)
+    by_collection = None
+    if hasattr(source, "hours_since"):
+        oldest = iso(fetched.replace(minute=0, second=0, microsecond=0) - timedelta(hours=42))
+        try:
+            by_collection = {c: source.hours_since(c, oldest) for c in {f[0] for f in FIELDS.values()}}
+        except Exception:
+            by_collection = None
+    hourly = latest_init(source, fetched, 1, HOURLY_MAX, lookback=12, by_collection=by_collection)
+    synoptic = latest_init(source, fetched, 6, lambda init: synoptic_needed_max(fetched, init),
+                           lookback=36, by_collection=by_collection)
     if not synoptic:
         errors.append("WeatherNext: no complete synoptic run in the last 36 h")
     rows: dict[tuple[str, str], dict] = {}

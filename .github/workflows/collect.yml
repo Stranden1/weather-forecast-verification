@@ -35,8 +35,6 @@ jobs:
     timeout-minutes: 40
     env:
       WX_STATE_DIR: state
-      WX_STATE_KEY: ${{ secrets.WX_STATE_KEY }}
-      GH_TOKEN: ${{ github.token }}
       # Off unless the repo variable is set to 1 (DECISIONS.md, "WeatherNext terms").
       WX_PUBLISH_FORECAST_VALUES: ${{ vars.WX_PUBLISH_FORECAST_VALUES || '0' }}
     environment:
@@ -53,18 +51,24 @@ jobs:
           cache: pip
           cache-dependency-path: cloud/requirements-lock.txt
 
-      - run: pip install -r cloud/requirements-lock.txt
+      - run: pip install --no-deps -r cloud/requirements-lock.txt
 
       - name: Restore and validate working state (only a missing branch starts fresh)
+        env:
+          WX_STATE_KEY: ${{ secrets.WX_STATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python -m cloud.persistence restore
 
       - name: Gate (skip if the last complete collect is under 145 min old)
         id: due
+        env:
+          WX_STATE_KEY: ${{ secrets.WX_STATE_KEY }}
         run: python -m cloud.run due ${{ github.event_name == 'workflow_dispatch' && inputs.trigger == 'manual' && '--manual' || '' }}
 
-      - name: Collect, score, export
+      - name: Collect and score
         if: steps.due.outputs.run == 'true'
         env:
+          WX_STATE_KEY: ${{ secrets.WX_STATE_KEY }}
           MET_USER_AGENT: ${{ secrets.MET_USER_AGENT }}
           FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
           EARTH_ENGINE_PROJECT: ${{ secrets.EARTH_ENGINE_PROJECT }}
@@ -75,14 +79,19 @@ jobs:
           WX_YR_ARCHIVE_REPO: ${{ vars.WX_YR_ARCHIVE_REPO }}
           WX_YR_ARCHIVE_START_AT: ${{ vars.WX_YR_ARCHIVE_START_AT }}
           WX_YR_ARCHIVE_TOKEN: ${{ secrets.WX_YR_ARCHIVE_TOKEN }}
-        run: python -m cloud.run all
+        run: python -m cloud.run collect-score
 
       - name: Push encrypted history, confirm origin, then prune and push leased state
         if: steps.due.outputs.run == 'true'
+        env:
+          WX_STATE_KEY: ${{ secrets.WX_STATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python -m cloud.persistence publish
 
       - name: Rebuild page from confirmed history and state
         if: steps.due.outputs.run == 'true'
+        env:
+          WX_STATE_KEY: ${{ secrets.WX_STATE_KEY }}
         run: python -m cloud.run export
 
       - uses: actions/configure-pages@v6
@@ -107,4 +116,6 @@ jobs:
 
       - name: Report source failures after preserving data and publishing health
         if: steps.due.outputs.run == 'true'
+        env:
+          WX_STATE_KEY: ${{ secrets.WX_STATE_KEY }}
         run: python -m cloud.run check

@@ -1,16 +1,21 @@
 # Next steps
 
-_Open items only. Updated 2026-12-08. Completed work is in CHANGELOG.md._
+_Open items only. Updated 2026-12-13. Completed work is in CHANGELOG.md._
 
 ## Order of work
 
-Review parts A, B and C and the Pages deploy retry are live and running cleanly (since 29 Nov only 2 of ~488 runs failed). Ormen Lange (`SN76933`) was retired on 8 Dec (`active: 0`, 48 active stations); Ytterøyane Fyr (`SN57770`) recovered on 23 Nov and stays active.
+The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`) is complete, and **Stage 1 (Backend, Data Safety & CI Hardening)** is implemented and tested locally (ready to rebase onto `origin/main` and push).
 
-Next, the rest of `docs/reviews/REVIEW_2026-11_fable.md`, one part per session (owner decisions recorded in DECISIONS.md, 13 Nov):
-- Part C follow-ups (not started): translate the detailed cards, build the monthly text in the browser instead of exporting English prose, optional `public_note` per station in `config/stations.json`.
-- **Part D:** hit rates within 1 °C / 2 m/s in `summarize.stats()`, icon rows, dumbbell chart (steps 3–4).
-- Left from part B: whether the blend test (`bootstrap_gain`) should also use 4-day blocks (owner kept single days on 14 Nov; raise again only with a before/after table).
-- Left from part A, each needing its own small decision: finding 6 (history read and verified twice per run); finding 8's retired stations in `meta.json`, `allow_nan=False` on export (would stop the run before state is published), `WX_STATE_KEY` only on the Python steps, self-hosted fonts; one retry for a failed Yr station inside a run.
+Next stages from the December 2026 review (awaiting owner choices on details before coding):
+- **Stage 2 — Stats & Additive Exports:**
+  - Record pre-registered decisions in `DECISIONS.md` (with before/after table on `history/`): upgrade `bootstrap_gain` to 4-day circular blocks with dynamic per-resample best-model comparator; add pure 80% Interval Score on `(p10, p90)`; show `mae_zero` ("always dry") reference and optionally pre-register an event-based rain score for future days.
+  - Export Part D hit rates (`±1 °C`, `±2 m/s`), forecast run ages (`age_yr_h`, `age_wn_h`), 24 h Model Disagreement (`|Yr − WN|`) vs. error/bracketing, `verdict_since`, `48h→72h` synoptic cohort, and retired station metadata / friendly display names in `meta.json`.
+  - Vectorize `heights.adjusted_t()` and clean up pandas/NumPy deprecation warnings.
+- **Stage 3 — Two-Mode Bilingual Editorial Redesign:**
+  - Unify `#simple` + `#details` into one bilingual (`NO | EN`) visual system with a clean header mode switch (`Oversikt | Analyse` or `Kort fortalt | Bak tallene`), self-hosted fonts, fixed sticky-bar/Leaflet z-index (`#map { isolation: isolate }`), fixed mobile `#practical` table layout, chronological lead text, Part D hit rates, station dumbbell chart, forecast-age fairness bullet, and client-rendered bilingual monthly matrix.
+- **Stage 4 — Docs, Portfolio Polish & Post-Winter Benchmark:**
+  - Rewrite outdated root `SCORING.md` for the live cloud pipeline (archiving retired SQLite docs), add social preview metadata, add the 50/50 blend line to local `private_forecast/`, and optionally build a private key-independent backup copy of finalized scores.
+  - After the February winter rerun, add the 4-model (`Yr / WeatherNext / AIFS / IFS`) reference panel to Weather Nerd mode (accounting for run age and offshore elevation basis).
 
 All five REVIEW_2026-10-14 tasks are done (task 2's first archive windows checked 16 Oct: 49/49, closed manifests, 0 errors). Follow the one-page summary in PLAN_FORECAST_ARCHIVE.md, one task per session. Open owner reviews:
 

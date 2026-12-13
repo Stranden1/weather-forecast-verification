@@ -2,6 +2,7 @@
 
     python -m cloud.run collect    # Yr + WeatherNext + ECMWF snapshot, recent Frost obs
     python -m cloud.run score      # prepare finished days; no pruning before remote confirmation
+    python -m cloud.run collect-score  # collect then score (used before persistence publish)
     python -m cloud.run export     # rebuild site/data/*.json
     python -m cloud.run all        # all three, in order
     python -m cloud.run due [--manual]  # gate: run=true/false to $GITHUB_OUTPUT (health.due)
@@ -35,11 +36,12 @@ def collect(state: State) -> list[str]:
         archive_summary = {"enabled": True, "status": "error", "captured_stations": 0,
                            "closed_slots": 0, "incomplete_slots": 0, "errors": 1, "published": False}
     if archive and archive.sink:
-        rows, yr_err = yr.collect(stations, os.getenv("MET_USER_AGENT", ""), fetched,
-                                 raw_sink=archive.sink, archive_errors=archive_errors)
+        yr_rows, yr_err = yr.collect(stations, os.getenv("MET_USER_AGENT", ""), fetched,
+                                     raw_sink=archive.sink, archive_errors=archive_errors)
     else:
-        rows, yr_err = yr.collect(stations, os.getenv("MET_USER_AGENT", ""), fetched)
-    n_yr = state.add_pending(rows)
+        yr_rows, yr_err = yr.collect(stations, os.getenv("MET_USER_AGENT", ""), fetched)
+    n_yr = state.add_pending(yr_rows)
+    yr_stations = len({r["station"] for r in yr_rows})
     n_wn, wn_err = 0, []
     wn_enabled = os.getenv("WEATHERNEXT_ENABLED", "1") == "1"
     if wn_enabled:
@@ -56,14 +58,15 @@ def collect(state: State) -> list[str]:
             n_ec = state.add_pending(rows)
         except Exception as exc:
             ec_err = [f"ECMWF (Open-Meteo) failed: {exc}"]
+    fetch_start = (fetched - timedelta(days=OBS_FETCH_DAYS - 1)).replace(
+        hour=0, minute=0, second=0, microsecond=0)
     try:
-        fetch_start = (fetched - timedelta(days=OBS_FETCH_DAYS - 1)).replace(
-            hour=0, minute=0, second=0, microsecond=0)
         obs, frost_err = frost.collect(stations, fetch_start,
                                        fetched, os.getenv("FROST_CLIENT_ID", ""))
     except Exception as exc:
         obs, frost_err = [], [f"Frost failed: {exc}"]
-    n_obs = state.add_obs(obs)
+    replace_win = (iso(fetch_start), iso(fetched), {s["station_id"] for s in stations}) if (not frost_err and obs) else None
+    n_obs = state.add_obs(obs, replace_window=replace_win)
     if archive:
         archive.capture.errors.extend(archive_errors)
         archive_summary = archive.finish(now_utc())
@@ -71,7 +74,8 @@ def collect(state: State) -> list[str]:
     if archive_summary and archive_summary["errors"]:
         errors.append("Yr archive: capture/publication incomplete; see private slot manifests")
     # Per source, so one source's many errors can never hide another's.
-    sources = {"yr": health.source_summary("yr", n_yr, yr_err),
+    sources = {"yr": health.source_summary("yr", n_yr, yr_err,
+                                           stations=yr_stations, expected_stations=len(stations)),
                "wn": health.source_summary("wn", n_wn, wn_err, enabled=wn_enabled),
                "ecmwf": health.source_summary("ecmwf", n_ec, ec_err, enabled=ec_enabled),
                "frost": health.source_summary("frost", n_obs, frost_err)}
@@ -96,7 +100,7 @@ def collect(state: State) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["collect", "score", "export", "all", "check", "due"])
+    ap.add_argument("step", choices=["collect", "score", "collect-score", "export", "all", "check", "due"])
     ap.add_argument("--strict", action="store_true", help="exit 1 if any source reported errors")
     ap.add_argument("--manual", action="store_true", help="due: a manual run always collects")
     a = ap.parse_args(argv)
@@ -123,9 +127,9 @@ def main(argv=None) -> int:
                 f.write(f"run={'true' if go else 'false'}\n")
         return 0
     errors = []
-    if a.step in ("collect", "all"):
+    if a.step in ("collect", "collect-score", "all"):
         errors = collect(state)
-    if a.step in ("score", "all"):
+    if a.step in ("score", "collect-score", "all"):
         print("prepared days (pending retained until origin confirmation):", score.finalize(state) or "none ready")
     if a.step in ("export", "all"):
         summarize.build(load_scored())

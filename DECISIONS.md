@@ -823,3 +823,17 @@ Following the 29 Oct check-back rule, both stations were checked against all 93 
 - **Ytterøyane Fyr (`SN57770`):** silent 2–22 Nov (21 days), recovered on 23 Nov and reporting
   temperature and wind continuously through 6 Dec. Kept `"active": 1`.
 
+## Stage 1 backend, data safety and CI hardening — 2026-12-13 (owner approved)
+
+Following the three blind December 2026 reviews (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`):
+
+- **Publish before export (`collect.yml`, `cloud/run.py`):** `collect.yml` runs `python -m cloud.run collect-score` before `persistence publish` and `python -m cloud.run export` once *after* `publish`, so an export crash can never discard newly collected forecast snapshots. `allow_nan=False` is enabled on all exported JSON files (`summarize.py`, `health.py`).
+- **Scoped CI secrets & locked wheels (`collect.yml`, `tests.yml`):** `WX_STATE_KEY` and `GH_TOKEN` are scoped only to the Python steps that need them (removed from job-level `env`, so `pip install` never sees secrets). Both workflows install with `pip install --no-deps -r cloud/requirements-lock.txt`. `tests.yml` now watches `config/**` and `private_forecast/**`, runs `private_forecast/tests`, and checks `node --check site/app.js`.
+- **Per-variable early-finalization floor (`cloud/score.py`):** On the full network (≥20 stations), early finalization (`now < deadline`) requires overall ≥80% coverage *and* per-variable floors (`t ≥ 75%`, `w ≥ 60%`, `p ≥ 40%` of expected station-hours) so a lagging Frost `PRECIP` request waits up to the 72 h deadline instead of sealing 0% rain into immutable `history/`.
+- **Full-variable pairing priority (`cloud/score.py`):** `score_targets()` ranks `has_full` (both providers have `t`, `w`, and `p` inside `PRECIP_HORIZONS`) ahead of `has_both` (`t`-only), before `dist` and `fetched_at`, still 100% independent of observations and errors.
+- **Clean-window Frost QC revocation & conflict exclusion (`cloud/store.py`, `cloud/frost.py`):** On a zero-error non-empty Frost fetch, `State.add_obs()` replaces active-station observations inside `[fetch_start, fetched]` so MET QC downgrades clear bad spikes before finalization (partial fetches keep the additive fallback). `frost.parse_rows()` nullifies conflicting distinct values at the same `(station, time, element)` while keeping identical duplicates.
+- **Polite retries & bounded partial-outage gate (`cloud/yr.py`, `cloud/frost.py`, `cloud/health.py`):** `yr.fetch` (2 tries) and `frost.fetch` (3 tries, `requests.Session`) retry transient `429/5xx`/network errors. `health.due` allows up to `MAX_PARTIAL_RETRIES = 2` quick 30-min retries when Yr has errors with <90% station coverage or WeatherNext has partial errors, then falls back to the 145-min cadence.
+- **WeatherNext 2-RPC run discovery & `needed_max` (`cloud/weathernext.py`):** `EarthEngineSource.hours_since()` reads `(start_time, forecast_hour)` availability in one RPC per collection (2 RPCs total instead of ~18) and requires synoptic hours only through `ceil(max(HORIZONS) + HORIZON_TOLERANCE + age)` instead of unused days 11–15.
+- **Persistence & archive resilience (`cloud/persistence.py`, `cloud/archive.py`):** `persistence.publish()` skips `git push` to `main` when zero new history commits exist and retries once on a concurrent `main` push race. `archive.Capture` adopts an open slot's recorded station index if stations are retired/added mid-slot, while still failing closed on policy or station-coordinate changes.
+
+

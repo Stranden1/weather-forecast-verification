@@ -94,6 +94,7 @@ class Capture:
         if self.not_before.date() != start_day:
             raise ValueError("Archive start date and timestamp disagree")
         self.network = network(stations)
+        self.slot_network = self.network
         self.slot = active_slot(at, start_day)
         if self.slot and self.slot.start < self.not_before:
             self.slot = None
@@ -115,8 +116,15 @@ class Capture:
             if not path.exists():
                 write_object(path, {"schema_version": SCHEMA, "policy_version": POLICY_VERSION,
                                     **self.slot.record(), "stations": self.network})
-            elif read_object(path)["stations"] != self.network:
-                raise ValueError("Station network changed inside the archive slot")
+            else:
+                recorded = read_object(path)["stations"]
+                if recorded != self.network:
+                    by_id = {s["station_id"]: s for s in recorded}
+                    for s in self.network:
+                        if s["station_id"] in by_id and by_id[s["station_id"]] != s:
+                            raise ValueError("Station metadata changed inside the archive slot")
+                    # Adopt the open slot's recorded network if stations were retired or added mid-slot.
+                    self.slot_network = recorded
 
     def slot_path(self, slot: Slot) -> Path:
         return self.root / slot.directory
@@ -135,7 +143,10 @@ class Capture:
         if not self.slot:
             return
         sid = station["station_id"]
-        if sid not in {s["station_id"] for s in self.network}:
+        slot_ids = {s["station_id"] for s in self.slot_network}
+        if sid not in slot_ids:
+            if sid in {s["station_id"] for s in self.network}:
+                return  # newly added station joins on the next slot
             raise ValueError("Station outside archive network")
         started = datetime.fromisoformat(metadata["request_started_at"].replace("Z", "+00:00"))
         received = datetime.fromisoformat(metadata["response_received_at"].replace("Z", "+00:00"))
@@ -153,7 +164,7 @@ class Capture:
         obj = {"schema_version": SCHEMA, "policy_version": POLICY_VERSION,
                **self.slot.record(), "acquisition_id": self.id + "-" + sid,
                "collector_revision": self.revision, "job_id": self.job_id,
-               "collection_started_at": self.started, "station": next(s for s in self.network if s["station_id"] == sid),
+               "collection_started_at": self.started, "station": next(s for s in self.slot_network if s["station_id"] == sid),
                "request": {"endpoint": metadata["endpoint"],
                            "query": {k: metadata["query"][k] for k in ("lat", "lon")},
                            "request_started_at": metadata["request_started_at"],
@@ -182,7 +193,7 @@ class Capture:
 
     def finish(self, at: datetime) -> dict:
         if self.slot:
-            records, missing = self.inventory(self.slot, self.network)
+            records, missing = self.inventory(self.slot, self.slot_network)
             if missing:
                 self.errors.append(f"Yr archive: {len(missing)} station(s) missing in active slot")
             write_object(self.slot_path(self.slot) / "attempts" / (self.id + SUFFIX), {

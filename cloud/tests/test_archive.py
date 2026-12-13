@@ -180,12 +180,25 @@ class ArchiveTest(unittest.TestCase):
         with self.assertRaises(gzip.BadGzipFile):
             read_object(p)
 
-    def test_policy_and_network_changes_fail_closed(self):
-        self.capture()
+    def test_policy_and_metadata_changes_fail_closed_while_mid_slot_retirement_adopts_index(self):
+        c1 = self.capture()
+        c1.sink(STATIONS[0], BODY, metadata())
+        c1.sink(STATIONS[1], BODY, metadata())
         with self.assertRaises(ValueError):
             Capture(self.root, START - timedelta(days=1), STATIONS, NOW)
+        moved = [dict(STATIONS[0], latitude=61.0), STATIONS[1]]
         with self.assertRaises(ValueError):
-            Capture(self.root, START, STATIONS[:1], NOW)
+            Capture(self.root, START, moved, NOW)
+        # Retiring a station mid-slot adopts the open slot's recorded network without error.
+        c2 = Capture(self.root, START, STATIONS[:1], NOW)
+        summary = c2.finish(NOW)
+        self.assertEqual(summary["errors"], 0)
+        # Adding a station mid-slot skips it until the next slot without raising an error.
+        extra = {"station_id": "SN3", "latitude": 62.0, "longitude": 11.0, "elevation_m": 20.0}
+        c3 = Capture(self.root, START, STATIONS + [extra], NOW)
+        c3.sink(extra, BODY, metadata())
+        self.assertEqual(c3.errors, [])
+        self.assertEqual(c3.received, [])
 
     def test_no_capture_outside_windows_and_unknown_station_rejected(self):
         c = self.capture(NOW.replace(hour=14))

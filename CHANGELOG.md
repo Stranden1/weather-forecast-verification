@@ -1,5 +1,12 @@
 # Changelog
 
+## Retire Ormen Lange, December inversion check, and README refresh — 2026-12-08
+
+- Rebased local `main` onto `origin/main` (93 scored days through 6 Dec, 724,514 rows).
+- Checked silent stations: retired **Ormen Lange (`SN76933`)** (`"active": 0`, 51 missing days since 16 Oct; 48 active stations remain, history untouched); kept **Ytterøyane Fyr (`SN57770`)** active after its 23 Nov recovery.
+- Ran December winter-inversion check (`work/winter-inversion/analyze.py`, 83 days through 6 Dec): calm-night gain at `cell_above_100m` shrank to −0.10 °C (−0.05 °C in Nov–Dec) with warm bias +1.14 °C (+1.42 °C in Nov–Dec), worst at Grønliheia, Røros, and Karasjok. Kept height-adjusted line unchanged pending January rerun.
+- Rewrote `README.md` for visitors, updated handoffs, ran all 199 cloud tests, and pushed `7fc5cca..405ec82`.
+
 ## Push of the Pages deploy retry — 2026-11-29 (Claude)
 
 Owner approved. Between 23 and 28 Nov, 19 of 336 collect runs failed, all in the first

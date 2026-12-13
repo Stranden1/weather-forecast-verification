@@ -333,8 +333,9 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
     files = {}
 
     def dump(name, obj):
-        (out_dir / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")),
-                                    encoding="utf-8")
+        (out_dir / name).write_text(
+            json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":")),
+            encoding="utf-8")
         files[name] = True
 
     if scored.empty:
@@ -387,7 +388,7 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
     dump("events.json", index)
     for eid, r in replays.items():
         (out_dir / "events" / f"{eid}.json").write_text(
-            json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            json.dumps(r, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf-8")
 
     # Recent hourly series at the 24 h horizon for the "predicted vs actual" chart.
     start7 = (pd.Timestamp(end_day) - pd.Timedelta(days=6)).strftime("%Y-%m-%d") if end_day else ""
@@ -405,8 +406,8 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
         if publish_values:
             series["wn_p_p50"] = [_r(x, 2) if pd.notna(x) and ok else None
                                    for x, ok in zip(g.get("wn_p_p50", pd.Series(np.nan, index=g.index)), old_enough)]
-        (out_dir / "recent" / f"{sid}.json").write_text(json.dumps(series, separators=(",", ":")),
-                                                         encoding="utf-8")
+        (out_dir / "recent" / f"{sid}.json").write_text(
+            json.dumps(series, allow_nan=False, separators=(",", ":")), encoding="utf-8")
 
     # Latest hour with any measurement per station, so the page can flag stations that stopped reporting.
     obs_cols = [c for c in ("obs_t", "obs_w", "obs_p") if c in scored]

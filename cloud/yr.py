@@ -15,22 +15,38 @@ from .config import wanted_leads
 from .timeutil import hours_between, iso, now_utc, parse
 
 URL = "https://api.met.no/weatherapi/locationforecast/2.0/complete"
+RETRY_STATUS = (429, 500, 502, 503, 504)
+RETRY_ERRORS = (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError)
 
 
 def fetch(lat: float, lon: float, user_agent: str, session: requests.Session,
-          response_sink=None) -> dict:
+          response_sink=None, tries: int = 2, wait: float = 2.0) -> dict:
     if not user_agent or "example.com" in user_agent:
         raise ValueError("Set MET_USER_AGENT to an identifying app name and contact e-mail.")
     params = {"lat": round(lat, 4), "lon": round(lon, 4)}
-    started = now_utc() if response_sink else None
-    r = session.get(URL, params=params,
-                    headers={"User-Agent": user_agent}, timeout=30)
-    r.raise_for_status()
-    received = now_utc() if response_sink else None
-    payload = r.json()
-    if response_sink:
-        response_sink(r, params, started, received)
-    return payload
+    for attempt in range(tries):
+        last = attempt == tries - 1
+        started = now_utc() if response_sink else None
+        try:
+            r = session.get(URL, params=params,
+                            headers={"User-Agent": user_agent}, timeout=30)
+            if r.status_code not in RETRY_STATUS or last:
+                r.raise_for_status()
+                received = now_utc() if response_sink else None
+                try:
+                    payload = r.json()
+                except ValueError:
+                    if last:
+                        raise
+                else:
+                    if response_sink:
+                        response_sink(r, params, started, received)
+                    return payload
+        except RETRY_ERRORS:
+            if last:
+                raise
+        time.sleep(wait * (attempt + 1))
+    raise RuntimeError("Yr fetch exhausted retries")
 
 
 def in_window(lead: float) -> bool:

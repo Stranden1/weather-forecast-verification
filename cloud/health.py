@@ -28,16 +28,24 @@ MIN_GAP_MIN = 145
 # A run is complete only when every enabled forecast source delivered rows. Frost alone is
 # not enough: forecast snapshots missed now can never be collected later.
 FORECAST_SOURCES = ("yr", "wn")
+MIN_YR_STATION_SHARE = 0.90  # retry quickly if >10% of active Yr stations failed
+MAX_PARTIAL_RETRIES = 2      # cap consecutive quick partial retries so a broken endpoint can't loop
 FAIL_AFTER_RUNS = 2  # `cloud.run check` fails only when a source errs this many runs in a row
 # Earth Engine's answers when the caller may not read WeatherNext yet.
 NO_ACCESS = re.compile(r"does not have access|does not have required permission|"
                        r"PERMISSION_DENIED|not authorized", re.I)
 
 
-def source_summary(name: str, rows: int, errors: list[str], enabled: bool = True) -> dict:
+def source_summary(name: str, rows: int, errors: list[str], enabled: bool = True,
+                   stations: int | None = None, expected_stations: int | None = None) -> dict:
     """What run.collect stores per source (first error kept for the log only)."""
-    return {"rows": int(rows), "errors": len(errors), "error": errors[0][:300] if errors else None,
-            "enabled": enabled}
+    out = {"rows": int(rows), "errors": len(errors), "error": errors[0][:300] if errors else None,
+           "enabled": enabled}
+    if stations is not None:
+        out["stations"] = int(stations)
+    if expected_stations is not None:
+        out["expected_stations"] = int(expected_stations)
+    return out
 
 
 def _sources(run: dict) -> dict:
@@ -78,8 +86,26 @@ def missing_forecasts(run: dict) -> list[str]:
             if srcs.get(name, {}).get("enabled", True) and not srcs.get(name, {}).get("rows", 0)]
 
 
+def incomplete_forecasts(run: dict) -> list[str]:
+    """Enabled forecast sources that returned some rows but had material partial failures."""
+    srcs = _sources(run)
+    out = []
+    for name in FORECAST_SOURCES:
+        s = srcs.get(name, {})
+        if not s.get("enabled", True) or not s.get("rows", 0):
+            continue
+        if name == "yr":
+            expected = s.get("expected_stations")
+            got = s.get("stations")
+            if s.get("errors", 0) > 0 and expected and got is not None and (got / expected) < MIN_YR_STATION_SHARE:
+                out.append(name)
+        elif name == "wn" and s.get("errors", 0) > 0:
+            out.append(name)
+    return out
+
+
 def complete(run: dict) -> bool:
-    return not missing_forecasts(run)
+    return not missing_forecasts(run) and not incomplete_forecasts(run)
 
 
 def run_errors(run: dict) -> dict[str, int]:
@@ -150,6 +176,23 @@ def due(meta: dict, now: datetime | None = None, manual: bool = False) -> tuple[
         # Retry at the next tick: a 6-hour forecast outage would otherwise leave permanent holes.
         return True, f"last run had no rows from {', '.join(missing)}; retrying"
     age_min = (now - parse(last["fetched_at"])).total_seconds() / 60
+    partial = incomplete_forecasts(last)
+    if partial and 0 <= age_min < MIN_GAP_MIN:
+        # Allow up to MAX_PARTIAL_RETRIES quick 30-min retries for partial forecast outages
+        # (e.g. >10% Yr station failures or a missing WeatherNext synoptic/0p1deg chunk),
+        # then return to the normal 145-min cadence so a persistent fault cannot loop.
+        streak = 0
+        prev_t = parse(last["fetched_at"])
+        for r in reversed(runs):
+            rt = parse(r["fetched_at"])
+            if streak > 0 and (prev_t - rt).total_seconds() / 60 >= MIN_GAP_MIN:
+                break
+            if not incomplete_forecasts(r):
+                break
+            streak += 1
+            prev_t = rt
+        if streak <= MAX_PARTIAL_RETRIES:
+            return True, f"last run was incomplete for {', '.join(partial)}; retrying ({streak}/{MAX_PARTIAL_RETRIES})"
     if 0 <= age_min < MIN_GAP_MIN:
         return False, f"last complete run {age_min:.0f} min ago (< {MIN_GAP_MIN})"
     return True, f"last complete run {age_min:.0f} min ago"
@@ -159,5 +202,6 @@ def write(meta: dict, out_dir: Path = SITE_DATA_DIR, now: datetime | None = None
     h = build(meta, now)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "health.json").write_text(json.dumps(h, separators=(",", ":")), encoding="utf-8")
+    (out_dir / "health.json").write_text(
+        json.dumps(h, allow_nan=False, separators=(",", ":")), encoding="utf-8")
     return h

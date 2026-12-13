@@ -92,7 +92,7 @@ def _identity(repo: Path):
     git(repo, "config", "user.email", "weather-bot@users.noreply.github.com")
 
 
-def _commit_history(repo: Path):
+def _commit_history(repo: Path) -> bool:
     encrypt_history(repo / "history")  # also catches legacy day files arriving from origin
     git(repo, "add", "--", "history")
     staged = git(repo, "diff", "--cached", "--name-only").stdout.decode().splitlines()
@@ -100,6 +100,8 @@ def _commit_history(repo: Path):
         raise RuntimeError("Refusing to commit unrelated staged files")
     if staged:
         git(repo, "commit", "-m", "Store encrypted scored days")
+        return True
+    return False
 
 
 def confirmed_history(repo: Path, branch: str) -> dict[str, dict]:
@@ -161,7 +163,15 @@ def publish(repo: Path = ROOT, root: Path = STATE_DIR, branch: str = "main",
     git(repo, "fetch", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}")
     git(repo, "rebase", f"origin/{branch}")
     _commit_history(repo)
-    git(repo, "push", "origin", f"HEAD:refs/heads/{branch}")  # never force main
+    ahead = int(git(repo, "rev-list", "--count", f"origin/{branch}..HEAD").stdout.decode().strip() or "0")
+    if ahead > 0:
+        # Retry once on a concurrent push race to `main` so freshly collected forecasts aren't lost.
+        try:
+            git(repo, "push", "origin", f"HEAD:refs/heads/{branch}")  # never force main
+        except RuntimeError:
+            git(repo, "fetch", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}")
+            git(repo, "rebase", f"origin/{branch}")
+            git(repo, "push", "origin", f"HEAD:refs/heads/{branch}")
     confirmed = confirmed_history(repo, branch)
     if after_history:
         after_history()
