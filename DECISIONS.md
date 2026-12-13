@@ -836,4 +836,16 @@ Following the three blind December 2026 reviews (`docs/reviews/REVIEW_2026-12_{o
 - **WeatherNext 2-RPC run discovery & `needed_max` (`cloud/weathernext.py`):** `EarthEngineSource.hours_since()` reads `(start_time, forecast_hour)` availability in one RPC per collection (2 RPCs total instead of ~18) and requires synoptic hours only through `ceil(max(HORIZONS) + HORIZON_TOLERANCE + age)` instead of unused days 11–15.
 - **Persistence & archive resilience (`cloud/persistence.py`, `cloud/archive.py`):** `persistence.publish()` skips `git push` to `main` when zero new history commits exist and retries once on a concurrent `main` push race. `archive.Capture` adopts an open slot's recorded station index if stations are retired/added mid-slot, while still failing closed on policy or station-coordinate changes.
 
+## Stage 2 statistical upgrades and additive exports — 2026-12-13 (owner approved)
+
+All changes below are purely additive on `site/data/*.json` (existing webpage stays compatible) and never touch `history/`:
+
+- **Blend bootstrap (`cloud/summarize.py:bootstrap_gain`):** Upgraded from single-day IID resampling with a fixed full-sample `best` comparator to the same circular 4-day block bootstrap (`BLOCK_DAYS = 4`) using `np.minimum(a_yr, a_wn)` dynamically inside each resample. Checked before/after on all 99 days (5 Sep–12 Dec, 778,618 rows): every 6 h–72 h temperature blend (`+4.0%` to `+12.5%`) and 6 h–120 h wind blend (`+2.6%` to `+8.8%`) remains `"better"`; only 1 of 32 cells changed (`w 240h last30`: `[-0.002, +0.026]` → `[+0.001, +0.017]`).
+- **Part D hit rates (`HIT_LIMITS = {"t": 1.0, "w": 2.0}`):** Exported `hit_yr`, `hit_wn`, `hit_avg` in `leaderboard.json` and `hit_limits` in `meta.json` (13 Nov owner thresholds).
+- **Forecast age & always-dry reference:** Exported median model run age at fetch (`age_yr_h`, `age_wn_h`) and rain `mae_zero` in `leaderboard.json`, plus equal-age curve `by_age` and synoptic-hour cohort `synoptic` (`00/06/12/18 UTC`) in `views.json`.
+- **Pure 80% Interval Score (`summarize.interval_score`):** Exported proper Winkler/Interval Score on `(p10, p90)` alone alongside legacy `pinball` in `views.json → calibration`, removing the fabricated Yr `p50` proxy.
+- **24 h Model Disagreement (`DISAGREEMENT_EDGES = (1.0, 2.5)`):** Fixed pre-registered bins `< 1`, `1–2.5`, `≥ 2.5` (°C / m/s) exported retrospectively in `views.json → disagreement` with MAE and bracketing rate.
+- **Station presentation metadata (`meta.json`):** Added friendly `label`, `region`, `kind`, and `retired_stations` without altering `config/stations.json` coordinates or active IDs.
+
+
 

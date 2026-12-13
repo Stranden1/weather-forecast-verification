@@ -106,10 +106,11 @@ class StatsUnchanged(unittest.TestCase):
         with mock.patch.object(summarize, "BLOCK_DAYS", 1):
             old = stats(d, with_base=False)
         new = stats(d, with_base=False)
-        for key in ("n", "days", "mae_yr", "mae_wn", "diff", "avg_gain", "avg_gain_lo",
-                    "avg_gain_hi", "verdict_avg"):
+        for key in ("n", "days", "mae_yr", "mae_wn", "diff", "avg_gain"):
             self.assertEqual(old.get(key), new.get(key), key)
         self.assertNotEqual((old["ci_lo"], old["ci_hi"]), (new["ci_lo"], new["ci_hi"]))
+        self.assertNotEqual((old["avg_gain_lo"], old["avg_gain_hi"]),
+                            (new["avg_gain_lo"], new["avg_gain_hi"]))
 
 
 if __name__ == "__main__":

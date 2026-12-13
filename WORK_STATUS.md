@@ -1,23 +1,14 @@
 # Work status
 
-## Stage 1 backend, data safety and CI hardening — 2026-12-13
+## Stage 2 statistical upgrades and additive exports — 2026-12-13
 
-**Done (tested locally, ready to rebase & push once approved)**
-- Completed blind 3-model December 2026 review (`BRIEF_REVIEW_2026-12.md`, `docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`).
-- **Workflow & CI (`collect.yml`, `tests.yml`, `cloud/run.py`, `cloud/summarize.py`):**
-  - Split `collect-score` (before `publish`) from `export` (once, strictly after `publish`) and enabled `allow_nan=False` on all JSON exports.
-  - Scoped `WX_STATE_KEY` and `GH_TOKEN` to only the Python steps that need them; switched locked installs to `pip install --no-deps -r cloud/requirements-lock.txt`.
-  - Expanded `tests.yml` to watch `config/**` and `private_forecast/**`, run `private_forecast/tests`, and check `node --check site/app.js`.
-- **Data integrity (`cloud/score.py`, `cloud/store.py`, `cloud/frost.py`, `cloud/yr.py`):**
-  - Added per-variable early-finalization floors (`t ≥ 75%`, `w ≥ 60%`, `p ≥ 40%`) on the full network so a lagging Frost `PRECIP` response waits up to the 72 h deadline instead of sealing 0% rain.
-  - Added `has_full` run-pairing priority (both providers have `t`, `w`, and `p` inside `PRECIP_HORIZONS`) ahead of `has_both`.
-  - Added clean-window Frost QC revocation in `State.add_obs()` on zero-error fetches and conflict exclusion in `frost.parse_rows()`.
-  - Added polite retries on `429/5xx`/network errors in `yr.py` and `frost.py` (with `requests.Session`).
-- **Operational efficiency & resilience (`cloud/weathernext.py`, `cloud/health.py`, `cloud/persistence.py`, `cloud/archive.py`):**
-  - Replaced serial Earth Engine init polling with 2-RPC `hours_since()` plus dynamic `synoptic_needed_max()` (dropping unused day 11–15 requirements).
-  - Added bounded partial-outage fast retries (`MAX_PARTIAL_RETRIES = 2`) in `health.due()` with Yr station coverage counts.
-  - Skipped redundant `git push` to `main` in `persistence.publish()` when no new history commit exists, with a 1-retry fetch+rebase on concurrent `main` push races.
-  - Made `archive.Capture` adopt an open slot's station index if stations are retired/added mid-slot (still failing closed on policy or coordinate changes).
-- **Tests:** Added `cloud/tests/test_stage1_hardening.py`, workflow/config checks in `test_dependencies.py`, and mid-slot archive tests; all cloud tests, `private_forecast/tests`, and `node --check site/app.js` pass.
+**Done**
+- Upgraded `summarize.bootstrap_gain()` to circular 4-day block resampling (`BLOCK_DAYS = 4`) with dynamic per-resample `min(a_yr, a_wn)` comparator (verified before/after across all 99 days / 778,618 rows).
+- Added Part D hit rates (`hit_yr`, `hit_wn`, `hit_avg` at `±1 °C` / `±2 m/s`), median model run ages (`age_yr_h`, `age_wn_h`), and rain `mae_zero` ("always dry") to `leaderboard.json`.
+- Added pure 80% Interval (Winkler) Score on `(p10, p90)` to `views.json → calibration` alongside `pinball`.
+- Added `disagreement` (24 h `|Yr − WN|` bins `<1`, `1–2.5`, `≥2.5` with MAE and bracketing rate), `synoptic` (`00/06/12/18 UTC` cohort), and `by_age` (equal-age curve) to `views.json`.
+- Added `hit_limits`, `retired_stations`, and friendly `label`/`region`/`kind` station metadata to `meta.json`.
+- Vectorized `heights.adjusted_t()` and removed NumPy `generic` timedelta deprecation warnings in `score.py`, `summarize.py`, and `replay.py`.
+- Added `cloud/tests/test_stage2_exports.py`; all cloud tests, `private_forecast/tests`, `node --check site/app.js`, and a full 99-day real-history `allow_nan=False` export smoke test pass.
 
-**Remaining:** Rebase & push Stage 1 (plus the December review files) to `origin/main` when approved, then collect owner decisions for Stage 2 (stats/exports) and Stage 3 (two-mode bilingual webpage redesign).
+**Remaining:** Stage 3 (two-mode bilingual editorial webpage redesign consuming all Stage 2 exports) and Stage 4 (rewrite root `SCORING.md`, social preview, private-viewer blend line, post-winter 4-model panel).

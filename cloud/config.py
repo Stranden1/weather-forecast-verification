@@ -132,12 +132,16 @@ ATTRIBUTION = [
 ]
 
 
-def load_stations(path: Path = STATIONS_FILE) -> list[dict]:
+def load_all_stations(path: Path = STATIONS_FILE) -> list[dict]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    stations = [s for s in data["stations"] if s.get("active", 1)]
+    stations = [dict(s) for s in data["stations"]]
     for s in stations:
         s["station_id"] = str(s["station_id"]).upper()
     return stations
+
+
+def load_stations(path: Path = STATIONS_FILE) -> list[dict]:
+    return [s for s in load_all_stations(path) if s.get("active", 1)]
 
 
 def horizon_window(horizon: int) -> tuple[float, float]:

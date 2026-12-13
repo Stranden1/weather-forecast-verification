@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 1 backend, data safety and CI hardening — 2026-12-13
+
+- Completed blind 3-model December 2026 review (`BRIEF_REVIEW_2026-12.md`, `docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`).
+- Split `collect-score` (before `publish`) from `export` (once, strictly after `publish`) in `collect.yml`, enabled `allow_nan=False` on all JSON exports, scoped `WX_STATE_KEY`/`GH_TOKEN` per step, and expanded `tests.yml` (`config/**`, `private_forecast/tests`, `node --check site/app.js`).
+- Added per-variable early-finalization coverage floors (`score.py`), `has_full` pairing priority (`score.py`), clean-window Frost QC revocation (`store.py`), conflict exclusion and retries (`frost.py`, `yr.py`), 2-RPC WeatherNext `needed_max` discovery (`weathernext.py`), bounded partial-outage retries (`health.py`), no-op `main` push skip (`persistence.py`), and mid-slot archive index adoption (`archive.py`).
+- All 212 cloud tests, 8 private-viewer tests, JS syntax check, and real-history export smoke test passed; rebased and pushed `170504b..08da34e`.
+
 ## Retire Ormen Lange, December inversion check, and README refresh — 2026-12-08
 
 - Rebased local `main` onto `origin/main` (93 scored days through 6 Dec, 724,514 rows).

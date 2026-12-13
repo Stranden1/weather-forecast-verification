@@ -10,18 +10,18 @@ The pipeline runs unattended on GitHub Actions every ~2.5 hours (30-min external
 
 ## Current data and health (checked 12–13 Dec 2026)
 
-- **Coverage:** Live cloud history holds **98+ scored days** (5 Sep – 11 Dec 2026, **769,410+ rows**) with no gaps.
-- **Pipeline reliability:** All four sources (`yr`, `wn`, `ecmwf`, `frost`) and `yr_archive` are healthy; `health.json.failing` is empty. After the 29 Nov Pages deploy retry fix, almost all runs succeed cleanly.
+- **Coverage:** Live cloud history holds **99 scored days** (5 Sep – 12 Dec 2026, **778,618 rows**) with no gaps.
+- **Pipeline reliability:** All four sources (`yr`, `wn`, `ecmwf`, `frost`) and `yr_archive` are healthy; `health.json.failing` is empty. **Stage 1** (publish-before-export, `allow_nan=False`, scoped CI secrets, per-variable coverage floors, `has_full` pairing, Frost QC revocation/conflicts/retries, 2-RPC WeatherNext `needed_max`, bounded partial retries, no-op `main` push skip, expanded CI) is live (`08da34e`).
 - **Stations:** **48 active** stations (`config/stations.json`). **Ormen Lange (`SN76933`)** retired 8 Dec; **Ytterøyane Fyr (`SN57770`)** recovered 23 Nov and remains active; **Wisting (`SN20925`)** retired 12 Oct.
-- **Headline findings (98 days, 4-day block bootstrap):**
-  - **6 h:** Yr leads temperature (`0.98` vs `1.08 °C`), wind (`1.51` vs `1.58 m/s`), and rain (largely aided by Yr's ~0.6 h run freshness vs Google's ~7.6 h run age).
-  - **1–7 days temperature:** WeatherNext 3 leads from 1 to 7 days (`1.11` vs `1.16 °C` at 1 d all-time; `1.35` vs `1.46 °C` in the last 30 winter days, where Yr's warm bias rose to `+0.81 °C` vs WeatherNext `−0.29 °C`).
-  - **Blend:** A 50/50 Yr + WeatherNext average at 24 h (`0.983 °C` MAE) matches Yr alone at 6 h (`0.984 °C`), cutting error ~11% on temperature and ~9% on wind vs the better single model.
-- **Stage 1 hardening (13 Dec, local pending push):** Export moved strictly after `publish` with `allow_nan=False`; CI secrets scoped per step; per-variable finalization coverage floors, `has_full` pairing priority, clean-window Frost QC revocation, conflict exclusion, polite Yr/Frost retries, 2-RPC WeatherNext `needed_max` discovery, bounded partial-outage retries, no-op `main` push skip, mid-slot archive tolerance, and expanded `tests.yml` (cloud + private viewer + JS syntax).
+- **Headline findings (99 days, 4-day block bootstrap):**
+  - **6 h:** Yr leads temperature (`0.98` vs `1.08 °C`), wind (`1.51` vs `1.58 m/s`), and rain (Yr median run age `0.6 h` vs Google `7.3 h`; 6 h rain "always dry" `mae_zero` is `0.115` mm/h, tying Yr).
+  - **1–7 days temperature:** WeatherNext 3 leads from 1 to 7 days (`1.12` vs `1.17 °C` at 1 d all-time; hit rate within ±1 °C: Google `63.1%` vs Yr `61.7%`; Blend `66.5%`).
+  - **Blend & Disagreement (24 h):** 50/50 blend cuts error ~11% on temp (`0.99 °C`) and ~9% on wind (`1.47 m/s`, `74.8%` within ±2 m/s). When Yr and Google disagree by `≥ 2.5 °C` (10.9% of hours), single-model MAE triples (`2.42 / 2.63 °C`), truth lands between them **65.7%** of the time, and the blend cuts MAE to `1.78 °C`.
+- **Stage 2 exports (13 Dec):** Upgraded `bootstrap_gain` to 4-day circular blocks + dynamic `min(Yr, WN)`, added Part D hit rates, run ages, `mae_zero`, pure 80% Interval Score, `disagreement` / `synoptic` / `by_age` views, friendly station labels/regions/retired metadata, and vectorized `heights.adjusted_t()`.
 
 ## Next and operations
 
-- **Multi-model December 2026 review complete** (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`): Stage 1 implemented locally; Stage 2 (stats/exports: block-bootstrap blend fix, pure 80% interval score, Part D hit rates, forecast age, disagreement analysis) and Stage 3 (unified bilingual two-mode editorial webpage redesign) await owner choices.
+- **December 2026 review execution:** Stages 1 and 2 complete; **Stage 3** (unified bilingual two-mode editorial webpage redesign) and **Stage 4** (rewrite outdated `SCORING.md`, social preview, private-viewer blend line, post-winter 4-model panel) are next.
 - **Scheduled reviews:** Rerun winter-inversion analysis around 1 Jan (`work/winter-inversion/analyze.py`, owner decision after January); rerun four-product ECMWF comparison in February with winter data (and address offshore elevation basis).
 - **Operations:** Independent recovery test of `WX_STATE_KEY` + encrypted `history/` remains an owner action. External timer token (`cron-job.org` job 8590224) expires **26 Oct 2027**.
 

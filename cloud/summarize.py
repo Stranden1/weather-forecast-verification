@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,7 @@ import pandas as pd
 
 from .config import (ATTRIBUTION, HORIZONS, PRECIP_HORIZONS, PROVIDERS, PUBLISH_FORECAST_VALUES,
                      PUBLISH_MIN_AGE_H, WN_VALUE_ATTRIBUTION,
-                     SITE_DATA_DIR, VARIABLES, WET_THRESHOLD_MM, load_stations)
+                     SITE_DATA_DIR, VARIABLES, WET_THRESHOLD_MM, load_all_stations, load_stations)
 from .heights import adjusted_t, flags, load_heights
 
 MIN_DAYS_FOR_VERDICT = 7
@@ -21,6 +22,40 @@ BOOTSTRAP = 2000
 # block bootstrap). Fixed in advance from the autocorrelation, never tuned on the verdicts
 # (DECISIONS.md and SCORING.md, 13 Nov 2026). 1 gives the old single-day test.
 BLOCK_DAYS = 4
+# Part D plain-language hit-rate thresholds (DECISIONS.md, 13 Nov 2026).
+HIT_LIMITS = {"t": 1.0, "w": 2.0}
+# Fixed pre-registered bin edges for 24 h model disagreement |Yr - WeatherNext|.
+DISAGREEMENT_EDGES = {"t": (1.0, 2.5), "w": (1.0, 2.5)}
+_CITIES = {"SN18700", "SN50540", "SN68860", "SN90450"}
+_FRIENDLY_LABELS = {
+    "SN1120": "Enningdalen",
+    "SN120": "Flermoberget",
+    "SN12590": "Mjøsbrua (E6)",
+    "SN13760": "Valdresflye (Fv51)",
+    "SN25630": "Geilo",
+    "SN2970": "Øyermoen (E16)",
+    "SN33430": "Grønliheia (E134)",
+    "SN44610": "Kvitsøy",
+    "SN60980": "Giskebrua (Ålesund)",
+    "SN63420": "Sunndalsøra",
+    "SN70850": "Snåsa",
+    "SN76245": "Våg (Fv17)",
+    "SN80102": "Solvær",
+    "SN81790": "Saltfjellet (E6 Stødi)",
+    "SN86740": "Bø i Vesterålen",
+    "SN89940": "Dividalen",
+    "SN92895": "Langfjordbotn (E6)",
+    "SN94190": "Revsbotn",
+    "SN97251": "Karasjok",
+}
+_COUNTY_REGION = {
+    "OSLO": "Østlandet", "ØSTFOLD": "Østlandet", "INNLANDET": "Østlandet",
+    "BUSKERUD": "Østlandet", "TELEMARK": "Østlandet", "AKERSHUS": "Østlandet", "VESTFOLD": "Østlandet",
+    "AGDER": "Sørlandet",
+    "ROGALAND": "Vestlandet", "VESTLAND": "Vestlandet", "MØRE OG ROMSDAL": "Vestlandet",
+    "TRØNDELAG": "Trøndelag",
+    "NORDLAND": "Nord-Norge", "TROMS": "Nord-Norge", "FINNMARK": "Nord-Norge",
+}
 
 
 _TAG = re.compile(r"\s*\[SN\d+\]\s*$")
@@ -45,6 +80,32 @@ def display_name(raw):
         else:
             out.append(tok.title())
     return " ".join(out)
+
+
+def station_region(county: str | None, offshore: bool | None) -> str:
+    if offshore:
+        return "Havet"
+    return _COUNTY_REGION.get((county or "").strip().upper(), "Norge")
+
+
+def station_kind(sid: str, raw_name: str | None, offshore: bool | None) -> str:
+    if offshore:
+        return "offshore"
+    if sid in _CITIES:
+        return "city"
+    up = (raw_name or "").upper()
+    if "LUFTHAVN" in up:
+        return "airport"
+    if "FYR" in up:
+        return "lighthouse"
+    first = up.split(" ", 1)[0]
+    if _ROAD.fullmatch(first):
+        return "road"
+    return "station"
+
+
+def friendly_label(sid: str, raw_name: str | None) -> str:
+    return _FRIENDLY_LABELS.get(sid) or display_name(raw_name)
 
 
 def _r(x, n=3):
@@ -123,16 +184,31 @@ def bootstrap_diff(d: pd.DataFrame, seed: int = 1, block: int | None = None) -> 
     return float(np.percentile(diff, 2.5)), float(np.percentile(diff, 97.5))
 
 
-def bootstrap_gain(d: pd.DataFrame, best: str, seed: int = 1) -> tuple[float | None, float | None]:
-    """95% interval for 1 - MAE(average of both) / MAE(`best` service), resampling whole days."""
-    per_day = d.groupby("day").agg(a_avg=("e_avg", lambda s: s.abs().sum()),
-                                  a_best=(f"e_{best}", lambda s: s.abs().sum()))
+def bootstrap_gain(d: pd.DataFrame, best: str | None = None, seed: int = 1,
+                   block: int | None = None) -> tuple[float | None, float | None]:
+    """95% interval for 1 - MAE(average of both) / min(MAE(Yr), MAE(WN)), resampling day blocks.
+
+    Uses the same circular day-block bootstrap as `bootstrap_diff` and picks the better single
+    model dynamically inside each resample (avoiding post-selection optimism bias when Yr and
+    WeatherNext are close). `best` is accepted for caller compatibility but not fixed.
+    """
+    per_day = d.groupby("day").agg(
+        a_avg=("e_avg", lambda s: s.abs().sum()),
+        a_yr=("e_yr", lambda s: s.abs().sum()),
+        a_wn=("e_wn", lambda s: s.abs().sum()),
+    ).sort_index()
     k = len(per_day)
     if k < MIN_DAYS_FOR_VERDICT:
         return None, None
     rng = np.random.default_rng(seed)
-    idx = rng.integers(0, k, size=(BOOTSTRAP, k))
-    gain = 1 - per_day.a_avg.to_numpy()[idx].sum(1) / per_day.a_best.to_numpy()[idx].sum(1)
+    idx = block_indices(k, rng, block)
+    a_avg = per_day.a_avg.to_numpy()[idx].sum(1)
+    best_draw = np.minimum(per_day.a_yr.to_numpy()[idx].sum(1),
+                           per_day.a_wn.to_numpy()[idx].sum(1))
+    valid = best_draw > 0
+    if not valid.any():
+        return None, None
+    gain = 1 - a_avg[valid] / best_draw[valid]
     return float(np.percentile(gain, 2.5)), float(np.percentile(gain, 97.5))
 
 
@@ -146,8 +222,17 @@ def verdict(lo, hi) -> str:
     return "too_close"
 
 
+def _median_hours(later: pd.Series, earlier: pd.Series) -> float | None:
+    t1 = pd.to_datetime(later, utc=True, format="ISO8601", errors="coerce")
+    t0 = pd.to_datetime(earlier, utc=True, format="ISO8601", errors="coerce")
+    diff = (t1 - t0).dt.total_seconds() / 3600.0
+    diff = diff[diff.notna() & np.isfinite(diff) & (diff >= 0)]
+    return _r(diff.median(), 1) if len(diff) else None
+
+
 def stats(d: pd.DataFrame, with_ci: bool = True, with_base: bool = True,
-          median_ci: bool = False) -> dict:
+          median_ci: bool = False, hit_limit: float | None = None,
+          is_rain: bool = False) -> dict:
     """`median_ci` adds a diff and verdict for WeatherNext's median (rain headlines it)."""
     out = {"n": int(len(d)), "days": int(d.day.nunique()) if len(d) else 0}
     if not len(d):
@@ -156,13 +241,26 @@ def stats(d: pd.DataFrame, with_ci: bool = True, with_base: bool = True,
         if f"e_{p}" in d and d[f"e_{p}"].notna().any():
             out[f"mae_{p}"] = _r(d[f"e_{p}"].abs().mean())
             out[f"bias_{p}"] = _r(d[f"e_{p}"].mean())
+            if hit_limit is not None and p in ("yr", "wn", "avg"):
+                out[f"hit_{p}"] = _r((d[f"e_{p}"].abs() <= hit_limit).mean())
+    if hit_limit is not None:
+        out["hit_limit"] = hit_limit
+    if is_rain and "obs_p" in d and d["obs_p"].notna().any():
+        out["mae_zero"] = _r(d["obs_p"].abs().mean())
+    if "fetched_at" in d:
+        if "yr_issued" in d:
+            if (age := _median_hours(d["fetched_at"], d["yr_issued"])) is not None:
+                out["age_yr_h"] = age
+        if "wn_issued" in d:
+            if (age := _median_hours(d["fetched_at"], d["wn_issued"])) is not None:
+                out["age_wn_h"] = age
     out["diff"] = _r(out["mae_wn"] - out["mae_yr"])
     if "mae_avg" in out:  # share by which the average beats the better single service
         best = "yr" if d.e_yr.abs().mean() <= d.e_wn.abs().mean() else "wn"
         if d[f"e_{best}"].abs().mean() > 0:
             out["avg_gain"] = _r(1 - d.e_avg.abs().mean() / d[f"e_{best}"].abs().mean())
             if with_ci:  # better/worse than the better single service, with the same day-block test
-                lo, hi = bootstrap_gain(d, best)
+                lo, hi = bootstrap_gain(d)
                 out.update(avg_gain_lo=_r(lo), avg_gain_hi=_r(hi),
                            verdict_avg="not_enough_data" if lo is None
                            else "better" if lo > 0 else "worse" if hi < 0 else "too_close")
@@ -225,12 +323,25 @@ def pinball(obs: pd.Series, preds: list[pd.Series]) -> float:
     return float(np.mean(losses))
 
 
+def interval_score(obs: pd.Series, lo: pd.Series, hi: pd.Series, alpha: float = 0.2) -> float:
+    """Proper 80% Interval (Winkler) Score on (p10, p90) alone, without needing p50.
+
+    Lower is better: width + (2/alpha) * shortfall outside [lo, hi]. Separates range
+    sharpness and honesty cleanly from point-forecast MAE.
+    """
+    y = obs.to_numpy(float)
+    l = lo.to_numpy(float)
+    u = hi.to_numpy(float)
+    penalty = 2.0 / alpha
+    return float(np.mean((u - l) + penalty * np.maximum(l - y, 0.0) + penalty * np.maximum(y - u, 0.0)))
+
+
 def coverage(df: pd.DataFrame, var: str, h: int) -> dict:
     """How well each provider's 10th-90th range describes the uncertainty.
 
     `inside`: share of observations inside the range (ideal ~80%), per provider.
-    `q`: pinball score and mean p10-p90 width, on rows where BOTH providers have
-    all three quantiles, so the two are compared on the same forecasts.
+    `q`: interval score, legacy pinball score, and mean p10-p90 width, on rows where
+    BOTH providers have their ranges, so the two are compared on the same forecasts.
     """
     d = df[df.h == h]
     out = {}
@@ -249,7 +360,8 @@ def coverage(df: pd.DataFrame, var: str, h: int) -> dict:
         if m.sum():
             q = {"n": int(m.sum())}
             for p, cs in cols.items():
-                q[p] = {"pinball": _r(pinball(o[m], [num.loc[m, c] for c in cs])),
+                q[p] = {"interval_score": _r(interval_score(o[m], num.loc[m, cs[0]], num.loc[m, cs[2]])),
+                        "pinball": _r(pinball(o[m], [num.loc[m, c] for c in cs])),
                         "width": _r((num.loc[m, cs[2]] - num.loc[m, cs[0]]).mean())}
             out["q"] = q
     return out
@@ -325,11 +437,13 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
           now: pd.Timestamp | None = None) -> dict:
     out_dir = Path(out_dir)
     (out_dir / "recent").mkdir(parents=True, exist_ok=True)
+    stations_passed = stations is not None
     stations = stations or load_stations()
+    all_stations = stations if stations_passed else load_all_stations()
     heights = load_heights() if heights is None else heights
     station_flags = flags(heights)
     offshore = {sid for sid, h in heights.get("stations", {}).items() if h.get("offshore")}
-    elevation = {s["station_id"]: s.get("elevation_m") for s in stations}
+    elevation = {s["station_id"]: s.get("elevation_m") for s in all_stations}
     files = {}
 
     def dump(name, obj):
@@ -346,7 +460,7 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
         scored["wn_t_adj"] = adjusted_t(scored, heights)
     days = sorted(scored.target.astype(str).str[:10].unique())
     end_day = days[-1] if days else None
-    start30 = (pd.Timestamp(end_day) - pd.Timedelta(days=29)).strftime("%Y-%m-%d") if end_day else None
+    start30 = (date.fromisoformat(end_day) - timedelta(days=29)).isoformat() if end_day else None
     periods = {"all": {"start": days[0] if days else None, "end": end_day},
                "last30": {"start": start30, "end": end_day}}
     last30 = [day for day in days if day >= start30] if start30 else []
@@ -357,14 +471,16 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
     for var in VARIABLES:
         hs = PRECIP_HORIZONS if var == "p" else HORIZONS
         board[var] = {}
+        hit_lim = HIT_LIMITS.get(var)
         for h in hs:
             d = paired(scored[scored.h == h], var) if len(scored) else pd.DataFrame()
             if var == "p" and not d.empty and "e_wn50" in d:
                 d = d[d.e_wn50.notna()]  # one shared cohort for the median headline and its mean alternative
             if d.empty:
                 continue
-            board[var][str(h)] = {"all": stats(d, median_ci=var == "p"),
-                                  "last30": stats(d[d.day.isin(last30)], median_ci=var == "p")}
+            board[var][str(h)] = {"all": stats(d, median_ci=var == "p", hit_limit=hit_lim, is_rain=var == "p"),
+                                  "last30": stats(d[d.day.isin(last30)], median_ci=var == "p",
+                                                  hit_limit=hit_lim, is_rain=var == "p")}
 
     dump("leaderboard.json", board)
     for name in RETIRED_FILES:  # don't leave stale copies next to the live files
@@ -391,7 +507,7 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
             json.dumps(r, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf-8")
 
     # Recent hourly series at the 24 h horizon for the "predicted vs actual" chart.
-    start7 = (pd.Timestamp(end_day) - pd.Timedelta(days=6)).strftime("%Y-%m-%d") if end_day else ""
+    start7 = (date.fromisoformat(end_day) - timedelta(days=6)).isoformat() if end_day else ""
     recent = scored[(scored.h == 24) & (scored.target.astype(str).str[:10] >= start7)]
     for sid, g in recent.groupby("station"):
         g = g.sort_values("target")
@@ -414,22 +530,34 @@ def build(scored: pd.DataFrame, out_dir: Path = SITE_DATA_DIR, stations=None,
     measured = scored.dropna(subset=obs_cols, how="all") if obs_cols else scored.iloc[0:0]
     last_obs = measured.groupby("station").target.max().astype(str).to_dict() if len(measured) else {}
 
+    def station_entry(s: dict) -> dict:
+        sid = s["station_id"]
+        raw_name = s.get("name") or s.get("station_name")
+        is_off = heights.get("stations", {}).get(sid, {}).get("offshore")
+        return {
+            "id": sid, "name": display_name(raw_name), "label": friendly_label(sid, raw_name),
+            "lat": s["latitude"], "lon": s["longitude"], "elev": s.get("elevation_m"),
+            "offshore": is_off, "county": display_name(s.get("county")),
+            "region": station_region(s.get("county"), is_off),
+            "kind": station_kind(sid, raw_name, is_off),
+            "last_obs": last_obs.get(sid),
+            **({"flag": station_flags[sid]} if sid in station_flags else {}),
+        }
+
+    retired = [station_entry(s) for s in all_stations if not s.get("active", 1)]
     meta = {
         "generated_at": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
         "first_day": days[0] if days else None, "last_day": days[-1] if days else None,
         "days": len(days), "rows": int(len(scored)),
         "periods": periods, "view_metrics": {"t": "mean", "w": "mean", "p": "median"},
+        "hit_limits": HIT_LIMITS,
         "horizons": HORIZONS, "precip_horizons": PRECIP_HORIZONS,
         "variables": VARIABLES, "providers": PROVIDERS,
         "publish_forecast_values": publish_values, "min_days_for_verdict": MIN_DAYS_FOR_VERDICT,
         "attribution": ATTRIBUTION,
         "wn_value_attribution": WN_VALUE_ATTRIBUTION,  # shown next to every chart with WeatherNext values
-        "stations": [{"id": s["station_id"], "name": display_name(s.get("name") or s.get("station_name")),
-                      "lat": s["latitude"], "lon": s["longitude"], "elev": s.get("elevation_m"),
-                      "offshore": heights.get("stations", {}).get(s["station_id"], {}).get("offshore"),
-                      "county": display_name(s.get("county")), "last_obs": last_obs.get(s["station_id"]),
-                      **({"flag": station_flags[s["station_id"]]} if s["station_id"] in station_flags else {})}
-                     for s in stations],
+        "stations": [station_entry(s) for s in stations],
+        "retired_stations": retired,
     }
     dump("meta.json", meta)
     return files

@@ -4,17 +4,14 @@ _Open items only. Updated 2026-12-13. Completed work is in CHANGELOG.md._
 
 ## Order of work
 
-The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`) is complete, and **Stage 1 (Backend, Data Safety & CI Hardening)** is implemented and tested locally (ready to rebase onto `origin/main` and push).
+The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`) is complete; **Stage 1 (Backend, Data Safety & CI Hardening)** and **Stage 2 (Stats & Additive Exports)** are implemented, tested, and pushed.
 
-Next stages from the December 2026 review (awaiting owner choices on details before coding):
-- **Stage 2 — Stats & Additive Exports:**
-  - Record pre-registered decisions in `DECISIONS.md` (with before/after table on `history/`): upgrade `bootstrap_gain` to 4-day circular blocks with dynamic per-resample best-model comparator; add pure 80% Interval Score on `(p10, p90)`; show `mae_zero` ("always dry") reference and optionally pre-register an event-based rain score for future days.
-  - Export Part D hit rates (`±1 °C`, `±2 m/s`), forecast run ages (`age_yr_h`, `age_wn_h`), 24 h Model Disagreement (`|Yr − WN|`) vs. error/bracketing, `verdict_since`, `48h→72h` synoptic cohort, and retired station metadata / friendly display names in `meta.json`.
-  - Vectorize `heights.adjusted_t()` and clean up pandas/NumPy deprecation warnings.
+Next stages from the December 2026 review:
 - **Stage 3 — Two-Mode Bilingual Editorial Redesign:**
-  - Unify `#simple` + `#details` into one bilingual (`NO | EN`) visual system with a clean header mode switch (`Oversikt | Analyse` or `Kort fortalt | Bak tallene`), self-hosted fonts, fixed sticky-bar/Leaflet z-index (`#map { isolation: isolate }`), fixed mobile `#practical` table layout, chronological lead text, Part D hit rates, station dumbbell chart, forecast-age fairness bullet, and client-rendered bilingual monthly matrix.
+  - Unify `#simple` + `#details` into one bilingual (`NO | EN`) visual system with a clean header mode switch (`Oversikt | Analyse` or `Kort fortalt | Bak tallene`), self-hosted fonts, fixed sticky-bar/Leaflet z-index (`#map { isolation: isolate }`), fixed mobile `#practical` table layout, chronological lead text, Part D hit rates, disagreement & blend guidance, station dumbbell chart, forecast-age fairness bullet, equal-age & synoptic toggles, pure 80% interval score, and client-rendered bilingual monthly matrix.
 - **Stage 4 — Docs, Portfolio Polish & Post-Winter Benchmark:**
   - Rewrite outdated root `SCORING.md` for the live cloud pipeline (archiving retired SQLite docs), add social preview metadata, add the 50/50 blend line to local `private_forecast/`, and optionally build a private key-independent backup copy of finalized scores.
+  - Pre-register an event-based rain headline score in `DECISIONS.md` (e.g. starting 1 Jan 2027) if desired.
   - After the February winter rerun, add the 4-model (`Yr / WeatherNext / AIFS / IFS`) reference panel to Weather Nerd mode (accounting for run age and offshore elevation basis).
 
 All five REVIEW_2026-10-14 tasks are done (task 2's first archive windows checked 16 Oct: 49/49, closed manifests, 0 errors). Follow the one-page summary in PLAN_FORECAST_ARCHIVE.md, one task per session. Open owner reviews:

@@ -60,10 +60,16 @@ def adjusted_t(df: pd.DataFrame, heights: dict, column: str = "wn_t") -> pd.Seri
     Standard lapse rate, no fitted parameters. Rows without a known height
     difference (offshore, unknown) keep the published value, so no station is lost.
     """
-    sampling = df["wn_sampling"] if "wn_sampling" in df else pd.Series(np.nan, index=df.index)
-    sampling = sampling.where(sampling.notna(), WN_SAMPLING_OLD)
-    dz = pd.Series([height_diff(s, m, heights) for s, m in zip(df["station"], sampling)],
-                   index=df.index, dtype=float).fillna(0.0)
+    st_map = heights.get("stations", {})
+    if not len(df) or not st_map:
+        return pd.to_numeric(df[column], errors="coerce")
+    dz_bil = {sid: d for sid in st_map if (d := height_diff(sid, WN_SAMPLING, heights)) is not None}
+    dz_old = {sid: d for sid in st_map if (d := height_diff(sid, WN_SAMPLING_OLD, heights)) is not None}
+    is_bil = (df["wn_sampling"].eq(WN_SAMPLING) if "wn_sampling" in df
+              else pd.Series(False, index=df.index))
+    dz = np.where(is_bil,
+                  df["station"].map(dz_bil).fillna(0.0).to_numpy(dtype=float),
+                  df["station"].map(dz_old).fillna(0.0).to_numpy(dtype=float))
     return pd.to_numeric(df[column], errors="coerce") + LAPSE_C_PER_KM / 1000 * dz
 
 

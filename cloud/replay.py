@@ -6,6 +6,8 @@ station/target across horizons shows how each service revised its forecast.
 """
 from __future__ import annotations
 
+from datetime import timedelta
+
 import numpy as np
 import pandas as pd
 
@@ -156,7 +158,7 @@ def _observations(scored: pd.DataFrame) -> pd.DataFrame:
 
 def rain_day(target: pd.Series) -> pd.Series:
     """UTC day of the rainfall interval: an end at midnight belongs to the previous day."""
-    return (pd.to_datetime(target, utc=True) - pd.Timedelta(hours=1)).dt.strftime("%Y-%m-%d")
+    return (pd.to_datetime(target, utc=True) - timedelta(hours=1)).dt.strftime("%Y-%m-%d")
 
 
 def find_events(scored: pd.DataFrame, offshore: set[str] = frozenset()) -> list[dict]:
