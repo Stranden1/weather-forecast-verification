@@ -1,6 +1,6 @@
 # Project status
 
-_Updated 2026-12-13. Current state only; history is in CHANGELOG.md._
+_Updated 2026-12-14. Current state only; history is in CHANGELOG.md._
 
 ## Summary
 
@@ -21,7 +21,7 @@ The pipeline runs unattended on GitHub Actions every ~2.5 hours (30-min external
 
 ## Next and operations
 
-- **December 2026 review execution:** Stages 1 and 2 complete; **Stage 3** (unified bilingual two-mode editorial webpage redesign) and **Stage 4** (rewrite outdated `SCORING.md`, social preview, private-viewer blend line, post-winter 4-model panel) are next.
+- **December review.** Stages 1 and 2 are live. Stage 3 and the six Astra fixes passed local checks and await review before publication. Stage 4 covers scoring docs, social previews, the private blend and the post-winter comparison.
 - **Scheduled reviews:** Rerun winter-inversion analysis around 1 Jan (`work/winter-inversion/analyze.py`, owner decision after January); rerun four-product ECMWF comparison in February with winter data (and address offshore elevation basis).
 - **Operations:** Independent recovery test of `WX_STATE_KEY` + encrypted `history/` remains an owner action. External timer token (`cron-job.org` job 8590224) expires **26 Oct 2027**.
 

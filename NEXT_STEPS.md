@@ -1,14 +1,13 @@
 # Next steps
 
-_Open items only. Updated 2026-12-13. Completed work is in CHANGELOG.md._
+_Open items only. Updated 2026-12-14. Completed work is in CHANGELOG.md._
 
 ## Order of work
 
 The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`) is complete; **Stage 1 (Backend, Data Safety & CI Hardening)** and **Stage 2 (Stats & Additive Exports)** are implemented, tested, and pushed.
 
 Next stages from the December 2026 review:
-- **Stage 3 — Two-Mode Bilingual Editorial Redesign:**
-  - Unify `#simple` + `#details` into one bilingual (`NO | EN`) visual system with a clean header mode switch (`Oversikt | Analyse` or `Kort fortalt | Bak tallene`), self-hosted fonts, fixed sticky-bar/Leaflet z-index (`#map { isolation: isolate }`), fixed mobile `#practical` table layout, chronological lead text, Part D hit rates, disagreement & blend guidance, station dumbbell chart, forecast-age fairness bullet, equal-age & synoptic toggles, pure 80% interval score, and client-rendered bilingual monthly matrix.
+- **Stage 3** — Review the local bilingual scorecard and shared links before committing or publishing. Check the remote changes before integrating.
 - **Stage 4 — Docs, Portfolio Polish & Post-Winter Benchmark:**
   - Rewrite outdated root `SCORING.md` for the live cloud pipeline (archiving retired SQLite docs), add social preview metadata, add the 50/50 blend line to local `private_forecast/`, and optionally build a private key-independent backup copy of finalized scores.
   - Pre-register an event-based rain headline score in `DECISIONS.md` (e.g. starting 1 Jan 2027) if desired.

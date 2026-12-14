@@ -1,276 +1,378 @@
 <!doctype html>
-<html lang="nb">
+<html lang="nb" data-mode="oversikt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yr mot Google</title>
-<meta name="description" content="Hvem treffer best på været i Norge: Yr eller Googles KI-modell WeatherNext? Sjekket hver dag mot det værstasjonene faktisk målte.">
+<meta name="description" content="Hvem treffer best på været i Norge: Yr eller Googles KI-modell WeatherNext? Sjekket hver dag mot målinger fra 48 norske værstasjoner.">
 <script>
 (() => {
-  let saved;
-  try { saved = localStorage.getItem("wx-theme"); } catch {}
-  document.documentElement.dataset.theme = saved === "light" || saved === "dark"
-    ? saved : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const q = new URLSearchParams(location.search);
+  let theme, mode, lang;
+  try {
+    theme = localStorage.getItem("wx-theme");
+    mode = localStorage.getItem("wx-mode");
+    lang = localStorage.getItem("wx-lang");
+  } catch {}
+  const root = document.documentElement;
+  root.dataset.theme = theme === "light" || theme === "dark"
+    ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const qView = (q.get("view") || q.get("mode") || q.get("modus") || q.get("visning") || "").toLowerCase();
+  const isAnalyse = ["analyse", "analysis", "detailed", "detaljert", "nerd"].includes(qView)
+    || (!qView && mode === "analyse");
+  root.dataset.mode = isAnalyse ? "analyse" : "oversikt";
+  const qLang = q.get("lang");
+  root.lang = qLang === "en" || qLang === "nb" ? qLang : (lang === "en" ? "en" : "nb");
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fonts/source-sans-3-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip">Hopp til sammenligningen</a>
-<header class="wrap hero">
+
+<header class="site-header wrap">
   <div class="masthead">
-    <div class="masthead-brand">
-      <svg class="weather-mark" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="20" r="10"/><path d="M26 3v4M9 9l3 3M43 9l-3 3M4 20h5M43 20h5M6 33h40M12 40h28M20 47h12"/></svg>
-      <div><h1 id="title" data-i18n="title">Yr mot Google</h1><p class="tagline" data-i18n="tagline">Hvem treffer best på været i Norge?</p></div>
-    </div>
-    <div class="toolbar">
-      <div class="seg lang-seg" id="lang-seg" role="group" aria-label="Språk / Language">
-        <button type="button" data-v="nb" lang="nb" aria-pressed="true">NO</button><button type="button" data-v="en" lang="en" aria-pressed="false">EN</button>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="14" r="6.5"/>
+        <path d="M18 3v2.8M8.5 6.8l2 2M27.5 6.8l-2 2M4 14h3.2M28.8 14H32M4 23.5h28M8.5 28.5h19M13.5 33.5h9"/>
+      </svg>
+      <div class="brand-text">
+        <h1 id="site-title" data-i18n="title">Yr mot Google</h1>
+        <p class="subtitle" id="site-subtitle" data-i18n="tagline">Hvem varsler været best i Norge?</p>
       </div>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bytt til mørkt tema">Mørkt</button>
+    </div>
+
+    <div class="header-controls">
+      <div class="mode-switch" id="mode-switch" role="radiogroup" aria-label="Visningsmodus">
+        <button type="button" role="radio" data-mode="oversikt" aria-checked="true" data-i18n="modeOversikt">Oversikt</button>
+        <button type="button" role="radio" data-mode="analyse" aria-checked="false" data-i18n="modeAnalyse">Analyse</button>
+      </div>
+      <div class="util-controls">
+        <div class="lang-switch" id="lang-seg" role="group" aria-label="Språk / Language">
+          <button type="button" data-v="nb" lang="nb" aria-pressed="true">NO</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" data-v="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bytt til mørkt tema">Mørkt</button>
+      </div>
     </div>
   </div>
-  <p class="lede" id="intro"></p>
-  <p class="status" id="status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="status-text">…</span></p>
-  <p class="stations-line" id="stations-line" hidden></p>
+
+  <div class="context-bar">
+    <div class="status-stack">
+      <p class="status-line" id="status" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">…</span>
+      </p>
+      <p class="stations-line" id="stations-line" hidden></p>
+    </div>
+    <div class="seg period-switch" id="period-switch" role="group" aria-label="Tidsperiode">
+      <button type="button" data-period="last30" aria-pressed="false" data-i18n="period30">Siste 30 dager</button>
+      <button type="button" data-period="all" aria-pressed="true" data-i18n="periodAll">Hele perioden</button>
+    </div>
+  </div>
 </header>
 
 <main class="wrap" id="main">
-  <div class="simple" id="simple">
-  <section class="card s-card" id="s-verdicts" aria-labelledby="s-verdicts-h">
-    <p class="section-kicker" id="s-verdicts-h" data-i18n="verdictsKicker">Kort fortalt</p>
-    <div class="s-story" id="s-story"></div>
-    <div class="table-scroll"><table class="verdict-table" id="verdict-table"></table></div>
-    <p class="verdict-key" id="verdict-key"></p>
-    <p class="verdict-detail" id="verdict-detail" aria-live="polite"></p>
-  </section>
+  <!-- MODE A: OVERSIKT (Everyday editorial view) -->
+  <div class="mode-panel" id="mode-oversikt">
+    <section class="ed-section ed-hero" id="ov-verdicts" aria-labelledby="ov-lead-h">
+      <h2 class="sr-only" id="ov-lead-h" data-i18n="ovLeadHeading">Hvem treffer best?</h2>
+      <p class="intro-meta" id="ov-intro"></p>
+      <div class="editorial-lead" id="ov-story"></div>
 
-  <section class="card s-card" id="s-actual" aria-labelledby="s-actual-h">
-    <div class="card-head">
-      <div><p class="section-kicker" id="s-actual-h" data-i18n="actualKicker">Varsel mot virkelighet</p>
-        <p class="sub" id="s-actual-sub"></p></div>
-      <label class="pick"><span data-i18n="place">Sted</span> <select id="s-station"></select></label>
-    </div>
-    <div class="seg s-var" id="s-actual-var" role="group"></div>
-    <div class="chart s-chart"><canvas id="s-actual-chart"></canvas></div>
-    <p class="s-sentence" id="s-actual-text"></p>
-    <div id="s-actual-notice"></div>
-  </section>
-
-  <section class="card s-card" id="s-calendar" aria-labelledby="s-calendar-h">
-    <div class="card-head">
-      <div><p class="section-kicker" id="s-calendar-h" data-i18n="calendarKicker">Dag for dag</p>
-        <p class="sub" id="s-calendar-sub"></p></div>
-    </div>
-    <div class="seg s-var" id="s-calendar-var" role="group"></div>
-    <div class="calendar" id="calendar"></div>
-    <p class="calendar-key" id="calendar-key"></p>
-    <p class="s-sentence" id="calendar-count"></p>
-    <p class="muted s-note" id="calendar-note"></p>
-  </section>
-
-  <p class="card s-card tip" id="s-blend" hidden></p>
-
-  <section class="card s-card" id="s-frost" aria-labelledby="s-frost-h" hidden>
-    <p class="section-kicker" id="s-frost-h" data-i18n="frostKicker">Kuldegrader</p>
-    <h2 class="s-question" data-i18n="frostQuestion">Fanget varselet at det ble frost?</h2>
-    <div class="icon-rows" id="frost-rows"></div>
-    <p class="s-sentence" id="frost-false"></p>
-    <p class="muted s-note" id="frost-note"></p>
-  </section>
-
-  <section class="card s-card" id="s-fair" aria-labelledby="s-fair-h">
-    <p class="section-kicker" id="s-fair-h" data-i18n="fairKicker">Er dette rettferdig?</p>
-    <ul class="fair-list" id="fair-list"></ul>
-  </section>
-
-  <button class="details-toggle" id="details-toggle" type="button" aria-expanded="false" aria-controls="details"></button>
-  </div>
-
-  <div class="details" id="details" lang="en" hidden>
-  <p class="details-lang" id="details-lang" lang="nb" hidden>De detaljerte tallene er foreløpig bare på engelsk.</p>
-  <div class="edition-line"><p class="lede">Two forecasts. The weather has the final say.</p><p class="fresh" id="fresh">Loading…</p></div>
-  <details class="health-box" id="health-box"><summary class="health" id="health" role="status" hidden></summary><p id="health-detail" class="muted"></p></details>
-  <div class="controls" role="group" aria-label="Filters">
-    <div class="seg" id="var-seg" role="group" aria-label="Weather variable"></div>
-    <div class="seg" id="period-seg" role="group" aria-label="Period">
-      <button data-v="all" aria-pressed="true">All time</button>
-      <button data-v="last30" aria-pressed="false">Last 30 days</button>
-    </div>
-  </div>
-
-  <section class="head-to-head" aria-label="One-day forecast comparison">
-  <p class="comparison-kicker" id="comparison-kicker">The one-day comparison</p>
-  <p class="scope muted" id="scope"></p>
-  <h2 class="answer" id="answer" aria-live="polite"></h2>
-  <p class="comparison-context" id="comparison-context"></p>
-  <section class="tiles" id="tiles" aria-live="polite"></section>
-  <p class="blend-finding" id="blend-finding" hidden></p>
-  <details class="score-details"><summary>Scores &amp; comparison details</summary><div id="score-detail-body"></div></details>
-  </section>
-
-  <nav class="section-nav" aria-label="Scorecard sections">
-    <a href="#practical">Events</a><a href="#horizons">Horizons</a><a href="#more-analysis">More analysis</a>
-  </nav>
-
-  <section class="card" id="station-section">
-    <div class="card-head">
-      <div><p class="section-kicker">Across the station network</p><h2>Where the errors differ</h2>
-        <p class="sub">Explore the local differences, from the coast to the mountains.</p></div>
-    </div>
-    <div class="map-tools"><label class="pick inline">Station <select id="station-pick" aria-label="Choose any station"></select></label>
-      <label class="pick">Forecast made <select id="map-h"></select> ahead</label></div>
-    <p class="map-pattern" id="map-pattern" hidden></p>
-    <div class="map-grid">
-      <div class="map-atlas"><div id="map" role="region" aria-label="Station map" aria-describedby="map-key map-note"></div>
-        <p class="map-key" id="map-key"><span><i class="map-marker map-marker-yr" aria-hidden="true"></i> Lower Yr error</span><span><i class="map-marker map-marker-wn" aria-hidden="true"></i> Lower WeatherNext error</span><span><i class="map-marker map-marker-equal" aria-hidden="true"></i> Equal error</span><span><i class="map-marker map-marker-missing" aria-hidden="true"></i> No paired data</span></p>
-        <p class="chart-note muted" id="map-note">Zoom in to separate nearby stations: use +/−, scroll or pinch. Colours show measured average error differences, not statistical winner verdicts. An outer ring marks no recent measurements in the scored history.</p>
+      <div class="verdict-ribbon-wrap">
+        <table class="verdict-table" id="verdict-table"></table>
       </div>
-      <div id="station-panel" class="station-panel" aria-live="polite"><p class="muted">Select a station on the map.</p></div>
-    </div>
-  </section>
+      <div class="verdict-footer">
+        <p class="verdict-key" id="verdict-key"></p>
+        <p class="verdict-tap muted" id="verdict-tap" data-i18n="keyTap">Trykk på en rute for å se tallene.</p>
+      </div>
+      <div class="verdict-detail" id="verdict-detail" aria-live="polite" hidden></div>
 
-  <section class="card" id="practical">
-    <div class="card-head"><div><p class="section-kicker">Weather that matters</p><h2 id="practical-heading">Does it catch the weather that matters?</h2>
-      <p class="sub" id="practical-sub"></p></div>
-      <label class="pick">Forecast made <select id="event-h"></select> ahead</label>
-    </div>
-    <label class="pick inline">Stations <select id="event-region"><option value="all">All stations</option><option value="land">Land</option><option value="offshore">Offshore</option></select></label>
-    <div id="practical-body"></div>
-  </section>
+      <div class="guidance-block" id="ov-guidance"></div>
+    </section>
 
-  <section class="card" id="horizons">
-    <div class="card-head">
-      <div><p class="section-kicker">Looking ahead</p><h2>Who is closer, by how far ahead</h2>
-        <p class="sub" id="horizon-sub"></p></div>
-      <div class="seg" id="horizon-view" role="group" aria-label="Chart view"></div>
-    </div>
-    <div class="chart-legend" id="horizon-legend"></div>
-    <div class="chart"><canvas id="horizon-chart" aria-label="Forecast error by how far ahead"></canvas></div>
-    <p class="muted chart-note" id="horizon-note"></p>
-    <details class="table-view"><summary>Show as table</summary><div id="horizon-table"></div></details>
-  </section>
+    <section class="ed-section" id="ov-hits" aria-labelledby="ov-hits-h">
+      <div class="section-head">
+        <h2 id="ov-hits-h" data-i18n="hitsHeading">Hvor ofte treffer de?</h2>
+        <p class="section-sub" id="ov-hits-sub"></p>
+      </div>
+      <div class="hits-grid" id="ov-hits-body"></div>
 
+      <div class="practical-strip" id="ov-practical">
+        <div class="strip-head">
+          <h3 id="ov-prac-h" data-i18n="pracStripHeading">Når været krysser en grense</h3>
+          <div class="seg seg-sm" id="ov-prac-var" role="group"></div>
+        </div>
+        <div id="ov-prac-body"></div>
+      </div>
+    </section>
 
+    <section class="ed-section" id="ov-local" aria-labelledby="ov-local-h">
+      <div class="section-head section-head-split">
+        <div>
+          <h2 id="ov-local-h" data-i18n="localHeading">Hvordan gikk det der du bor?</h2>
+          <p class="section-sub" id="ov-local-sub"></p>
+        </div>
+        <div class="place-controls">
+          <label class="pick">
+            <span id="ov-place-label" data-i18n="place">Sted</span>
+            <select id="ov-station"></select>
+          </label>
+          <button type="button" class="btn-subtle" id="ov-geo" data-i18n="nearestMe">Nærmest meg</button>
+        </div>
+      </div>
+      <div class="local-toolbar">
+        <div class="seg seg-sm" id="ov-local-var" role="group"></div>
+        <span class="geo-msg muted" id="ov-geo-msg" aria-live="polite"></span>
+      </div>
+      <div class="local-summary" id="ov-local-summary"></div>
+      <div class="surface-frame chart-frame" id="ov-local-frame">
+        <div class="chart local-chart"><canvas id="ov-local-chart"></canvas></div>
+        <footer class="figure-credit" id="ov-local-notice"></footer>
+      </div>
+    </section>
 
+    <section class="ed-section" id="ov-calendar" aria-labelledby="ov-cal-h">
+      <div class="section-head section-head-split">
+        <div>
+          <h2 id="ov-cal-h" data-i18n="calendarHeading">Dag for dag</h2>
+          <p class="section-sub" id="ov-cal-sub"></p>
+        </div>
+        <div class="seg seg-sm" id="ov-cal-var" role="group"></div>
+      </div>
+      <div class="calendar" id="calendar"></div>
+      <div class="week-picker" id="week-picker" hidden>
+        <div class="week-nav">
+          <button type="button" class="btn-subtle" id="week-prev" data-i18n="weekPrev">Forrige uke</button>
+          <span id="week-range"></span>
+          <button type="button" class="btn-subtle" id="week-next" data-i18n="weekNext">Neste uke</button>
+        </div>
+        <div class="week-days" id="week-days" role="group" aria-labelledby="week-range"></div>
+        <p id="day-caption" aria-live="polite"></p>
+      </div>
+      <p class="calendar-key" id="calendar-key"></p>
+      <p class="cal-summary" id="calendar-count"></p>
+      <p class="fine-note muted" id="calendar-note"></p>
+    </section>
 
-  <section class="card" id="replays" hidden>
-    <div class="card-head">
-      <div><p class="section-kicker">Notable days</p><h2>Storm replays</h2>
-        <p class="sub">What each service said 7 days, 5 days ... 6 hours before a notable day, next to what was measured.
-          Heavy rain is a day with at least 20 mm, strong wind at least 15 m/s at a land station
-          (at the offshore platforms that is an ordinary day), a cold snap at most −5 °C. In winter those bars are met
-          almost every day, so only the three most extreme days of each kind in each month are listed.</p></div>
-      <label class="pick">Event <select id="replay-pick"></select></label>
-    </div>
-    <div id="replay-body"></div>
-  </section>
-
-
-  <details class="more-analysis" id="more-analysis">
-    <summary>More analysis: trends, bias, forecast changes and uncertainty</summary>
-  <section class="card" id="steady" hidden>
-    <p class="section-kicker">Between forecast runs</p><h2>How steady are the forecasts?</h2>
-    <p class="sub">Take one hour at one station. How much did each service's forecast for it change between
-      being made, say, 2 days ahead and 1 day ahead? Smaller changes mean a steadier forecast.</p>
-    <p class="steady-flip" id="steady-flip"></p>
-    <div class="chart steady-chart"><canvas id="steady-chart" aria-label="How much forecasts changed between horizons"></canvas></div>
-    <p class="muted chart-note" id="steady-note"></p>
-    <details class="table-view"><summary>Show as table</summary><div id="steady-table"></div></details>
-  </section>
-  <section class="card" id="bias" hidden>
-    <div class="card-head">
-      <div><p class="section-kicker">Direction of error</p><h2>Which way do they miss?</h2>
-        <p class="sub" id="bias-sub"></p></div>
-      <label class="pick">Forecast made <select id="bias-h"></select> ahead</label>
-    </div>
-    <p class="bias-lead" id="bias-lead"></p>
-    <div class="chart bias-chart"><canvas id="bias-chart" aria-label="Average signed error by time of day"></canvas></div>
-    <p class="muted chart-note" id="bias-note"></p>
-    <details class="table-view"><summary>Show as table</summary><div id="bias-table"></div></details>
-  </section>
-  <section class="card" id="trend">
-    <div class="card-head">
-      <div><p class="section-kicker">The daily record</p><h2>Over time</h2>
-        <p class="sub">Daily average error, with a 7-calendar-day average when at least 3 days have data. Gaps stay visible.</p></div>
-      <label class="pick">Forecast made <select id="trend-h"></select> ahead</label>
-    </div>
-    <div class="chart"><canvas id="trend-chart" aria-label="Daily error over time"></canvas></div>
-    <details class="table-view"><summary>Show daily values as a table</summary><div id="trend-table"></div></details>
-  </section>
-  <section class="card" id="patterns-section">
-    <p class="section-kicker">Weather and terrain</p><h2>Patterns to watch</h2>
-    <p class="sub">How the error changes with the weather and the terrain, for forecasts made
-      <span id="pat-h-label"></span> ahead.</p>
-    <label class="pick inline">Forecast made <select id="pat-h"></select> ahead</label>
-    <div id="patterns"></div>
-    <div class="two">
-      <div id="calibration"></div>
-      <div id="rain"></div>
-    </div>
-  </section>
-  </details>
-
-  <details class="card monthly" id="monthly"><summary id="summary-h">Month by month</summary>
-  <section class="summary" id="summary" aria-label="Monthly summaries" hidden>
-    <div id="summary-now"></div>
-    <details id="summary-earlier"><summary>Earlier months</summary><div id="summary-list"></div></details>
-    <p class="muted summary-note">A service is only named ahead where the 95% test below says so, and not before
-      7 days of data in the month. Rain compares WeatherNext's average and its median with Yr.</p>
-  </section>
-  </details>
-
-  <details class="card about" id="about"><summary>How to read this fairly and data attribution</summary>
-    <ul>
-      <li><b>Same moment, same head start.</b> Both forecasts are saved in the same run. "24 h ahead" means
-        what you could have seen on Yr and WeatherNext 24 hours before the weather happened.</li>
-      <li><b>Yr has a home advantage.</b> For the first 2–3 days, Yr's forecasts are corrected using
-        measurements from Norwegian weather stations, including many of these ones. WeatherNext 3 also trains its
-        temperature output against station observations, which differs from Yr's local forecast corrections.
-        This compares the products people receive, rather than isolating the underlying models.</li>
-      <li><b>WeatherNext averages many possible outcomes.</b> For temperature and wind we score its average,
-        which smooths out extremes and tends to lower the average error. Its median, almost identical so far, is in the
-        score details and the table. For rain we lead with the median because averaging many scenarios spreads light drizzle across nearly every hour.</li>
-      <li><b>Reading the station map.</b> Colours show observed error differences, not statistically tested station winners.
-        The lists show stations with at least 7 paired days and at least 10% smaller error; a grey ring marks missing measurements in finalized history.</li>
-      <li><b>"Too close to call"</b> means the 95% uncertainty range of the difference still includes zero.
-        Days are the unit: errors from nearby stations on the same day are not independent.</li>
-      <li><b>"Same as yesterday" sets the bar.</b> This naive guess predicts the value measured at the same time of day
-        on the latest day already known when the forecast was made: yesterday for forecasts up to 1 day ahead,
-        2 days back for 2 days ahead, and so on. A useful forecast should beat it, and both do by a wide margin.</li>
-      <li><b>What about ECMWF?</b> Over 29 autumn days (27 Sep–25 Oct) we also scored ECMWF's IFS and AIFS
-        forecasts, via Open-Meteo, for temperature and wind 6 hours to 2 days ahead. Across the network both were behind
-        Yr and WeatherNext, and AIFS beat IFS. Run age favours Yr: when the forecasts were saved, Yr's latest update
-        was usually under an hour old, ECMWF's 9–10 hours. A one-off check, not updated automatically; ECMWF is
-        not part of the average shown above.</li>
-      <li><b>Station measurements vs forecast grids.</b> A forecast describes an area; a station measures one spot.
-        Both models face the same challenge.</li>
-      <li><b>Past scores keep retired stations.</b> The active collection count above can be smaller than the historical
-        scoring network. Earlier station measurements and forecasts stay in the record.</li>
-      <li><b>Grid height.</b> WeatherNext's temperature is for the average terrain height of its ~5 km grid area,
-        not the station's height. In steep terrain the area can be a few hundred metres higher than a station
-        in a fjord or valley, so WeatherNext reads colder there (about 0.65 °C per 100 m). Stations where this matters are
-        marked in the station details. The "height-adjusted" values are our own estimate, a standard
-        correction to each station's height, and is not Google's product; the published values stay the main score
-        and every station is kept. On 26 Sep we also switched to reading WeatherNext exactly as Google does
-        (interpolated between grid points); earlier days sometimes used a neighbouring grid point.</li>
-    </ul>
-    <p class="attrib" id="attrib"></p>
-  </details>
+    <section class="ed-section fair-panel" id="ov-fair" aria-labelledby="ov-fair-h">
+      <h2 id="ov-fair-h" data-i18n="fairHeading">Er denne sammenligningen rettferdig?</h2>
+      <ul class="fair-list" id="fair-list"></ul>
+      <p class="chance-note" id="chance-note"></p>
+      <div class="fair-actions">
+        <button type="button" class="mode-jump" id="go-analyse" data-i18n="goAnalyse">Utforsk kart, horisontkurver, modelluenighet og alle tabeller i Analyse →</button>
+      </div>
+    </section>
   </div>
 
-  <details class="card s-sources" id="s-sources"><summary data-i18n="sourcesTitle">Kilder og vilkår</summary>
-    <p data-i18n="sourcesLead">Tallene bygger på varsler og målinger fra MET Norway (Yr og Frost) og varsler fra Google (WeatherNext). Vilkårene krever at disse merknadene står ordrett på engelsk:</p>
-    <p class="attrib" id="s-attrib" lang="en"></p>
-  </details>
+  <!-- MODE B: ANALYSE (Technical verification view) -->
+  <div class="mode-panel" id="mode-analyse" hidden>
+    <div class="analyse-bar" id="analyse-bar" role="region" aria-label="Analysevalg">
+      <div class="analyse-controls">
+        <div class="seg" id="var-seg" role="group"></div>
+        <div class="seg" id="an-period-seg" role="group">
+          <button type="button" data-period="last30" aria-pressed="false" data-i18n="period30">Siste 30 dager</button>
+          <button type="button" data-period="all" aria-pressed="true" data-i18n="periodAll">Hele perioden</button>
+        </div>
+        <label class="pick pick-compact">
+          <span id="an-h-label" data-i18n="focusHorizon">Horisont</span>
+          <select id="an-h"></select>
+        </label>
+      </div>
+      <p class="cohort-meta muted" id="an-scope"></p>
+    </div>
+
+    <section class="ed-section an-top" id="an-scoreboard" aria-labelledby="an-score-h">
+      <div class="section-head">
+        <h2 id="an-score-h"></h2>
+        <p class="section-sub" id="an-score-sub"></p>
+      </div>
+      <div class="kpi-strip" id="kpi-strip" aria-live="polite"></div>
+      <details class="table-drawer" id="all-horizons-drawer" open>
+        <summary id="all-horizons-sum" data-i18n="allHorizonsSummary">Alle tidshorisonter i tabell</summary>
+        <div id="horizon-table"></div>
+      </details>
+    </section>
+
+    <section class="ed-section" id="horizons" aria-labelledby="an-hor-h">
+      <div class="section-head section-head-split">
+        <div>
+          <h2 id="an-hor-h" data-i18n="horizonHeading">Feil etter hvor langt fram varselet gjelder</h2>
+          <p class="section-sub" id="horizon-sub"></p>
+        </div>
+        <div class="chart-switches">
+          <div class="seg seg-sm" id="horizon-view" role="group"></div>
+          <div class="seg seg-sm" id="horizon-cohort" role="group"></div>
+        </div>
+      </div>
+      <div class="chart-legend" id="horizon-legend"></div>
+      <div class="surface-frame chart-frame">
+        <div class="chart"><canvas id="horizon-chart"></canvas></div>
+      </div>
+      <p class="fine-note muted" id="horizon-note"></p>
+      <div id="age-counts" hidden></div>
+    </section>
+
+    <section class="ed-section" id="station-section" aria-labelledby="an-st-h">
+      <div class="section-head section-head-split">
+        <div>
+          <h2 id="an-st-h" data-i18n="stationsHeading">Forskjeller mellom målestasjonene</h2>
+          <p class="section-sub" id="an-st-sub"></p>
+        </div>
+        <div class="station-filters">
+          <label class="pick pick-compact">
+            <span id="st-pick-label" data-i18n="stationLabel">Stasjon</span>
+            <select id="station-pick"></select>
+          </label>
+          <div class="seg seg-sm" id="st-group-seg" role="group"></div>
+          <div class="seg seg-sm" id="st-adj-seg" role="group" hidden></div>
+        </div>
+      </div>
+      <p class="map-pattern" id="map-pattern" hidden></p>
+      <div class="atlas-grid">
+        <div class="map-atlas">
+          <div id="map" role="region" aria-describedby="map-key map-note"></div>
+          <p class="map-key" id="map-key"></p>
+          <p class="fine-note muted" id="map-note"></p>
+        </div>
+        <div class="station-side surface-frame" id="station-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="an-diagnostics" aria-labelledby="an-diag-h">
+      <div class="section-head">
+        <h2 id="an-diag-h" data-i18n="diagHeading">Modelluenighet, snitt og usikkerhetsintervaller</h2>
+        <p class="section-sub" id="an-diag-sub"></p>
+      </div>
+      <div class="two-col">
+        <div id="disagreement-box"></div>
+        <div id="calibration-box"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="an-regimes" aria-labelledby="an-reg-h">
+      <div class="section-head">
+        <h2 id="an-reg-h" data-i18n="regimesHeading">Systematisk skjevhet, værtyper og utvikling over tid</h2>
+        <p class="section-sub" id="an-reg-sub"></p>
+      </div>
+      <div class="two-col">
+        <div id="bias-box">
+          <h3 id="bias-h3" data-i18n="biasHeading">Hvilken vei bommer de gjennom døgnet?</h3>
+          <p class="fine-note muted" id="bias-sub"></p>
+          <p class="bias-lead" id="bias-lead"></p>
+          <div class="surface-frame chart-frame">
+            <div class="chart bias-chart"><canvas id="bias-chart"></canvas></div>
+          </div>
+          <p class="fine-note muted" id="bias-note"></p>
+          <details class="table-drawer">
+            <summary data-i18n="showTable">Vis som tabell</summary>
+            <div id="bias-table"></div>
+          </details>
+        </div>
+        <div id="patterns-box">
+          <h3 id="patterns-h3" data-i18n="patternsHeading">Værforhold, nedbørfase og terreng</h3>
+          <p class="fine-note muted" id="patterns-sub"></p>
+          <div id="patterns"></div>
+        </div>
+      </div>
+
+      <div class="trend-block" id="trend">
+        <div class="strip-head">
+          <div>
+            <h3 id="trend-h3" data-i18n="trendHeading">Daglig feil over tid</h3>
+            <p class="fine-note muted" id="trend-sub" data-i18n="trendSub">Daglig snittfeil og 7-dagers glidende snitt (minst 3 dager med data). Hull i dataserien vises som brudd.</p>
+          </div>
+        </div>
+        <div class="surface-frame chart-frame">
+          <div class="chart trend-chart"><canvas id="trend-chart"></canvas></div>
+        </div>
+        <details class="table-drawer">
+          <summary data-i18n="showDailyTable">Vis daglige verdier i tabell</summary>
+          <div id="trend-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="ed-section" id="practical" aria-labelledby="practical-heading">
+      <div class="section-head section-head-split">
+        <div>
+          <h2 id="practical-heading"></h2>
+          <p class="section-sub" id="practical-sub"></p>
+        </div>
+        <label class="pick pick-compact">
+          <span id="ev-reg-label" data-i18n="stationsFilter">Stasjoner</span>
+          <select id="event-region"></select>
+        </label>
+      </div>
+      <div id="practical-body"></div>
+    </section>
+
+    <section class="ed-section" id="steady" aria-labelledby="steady-h">
+      <div class="section-head">
+        <h2 id="steady-h" data-i18n="steadyHeading">Hvor stabile er varslene fra kjøring til kjøring?</h2>
+        <p class="section-sub" id="steady-sub" data-i18n="steadySub">Hvor mye hvert varsel for samme time og stasjon endret seg fra én tidshorisont til den neste. Mindre endring betyr et mer stabilt varsel — ikke nødvendigvis mer treffsikkert.</p>
+      </div>
+      <p class="steady-flip" id="steady-flip"></p>
+      <div class="surface-frame chart-frame">
+        <div class="chart steady-chart"><canvas id="steady-chart"></canvas></div>
+      </div>
+      <p class="fine-note muted" id="steady-note"></p>
+      <details class="table-drawer">
+        <summary data-i18n="showTable">Vis som tabell</summary>
+        <div id="steady-table"></div>
+      </details>
+    </section>
+
+    <section class="ed-section" id="replays" aria-labelledby="replays-h" hidden>
+      <div class="section-head section-head-split">
+        <div>
+          <h2 id="replays-h" data-i18n="replaysHeading">Utvalgte uværs- og kuldedøgn</h2>
+          <p class="section-sub" id="replays-sub"></p>
+        </div>
+        <label class="pick pick-compact">
+          <span id="replay-label" data-i18n="eventLabel">Hendelse</span>
+          <select id="replay-pick"></select>
+        </label>
+      </div>
+      <div id="replay-body"></div>
+    </section>
+
+    <section class="ed-section" id="monthly" aria-labelledby="monthly-h">
+      <div class="section-head">
+        <h2 id="monthly-h" data-i18n="monthlyHeading">Måned for måned</h2>
+        <p class="section-sub" id="monthly-sub"></p>
+      </div>
+      <div id="monthly-body"></div>
+    </section>
+
+    <section class="ed-section" id="about" aria-labelledby="methods-h">
+      <h2 id="methods-h" data-i18n="methodsHeading">Metode, rettferdighet og drift</h2>
+      <div class="health-panel" id="health-panel"></div>
+      <ul class="methods-list" id="methods-list"></ul>
+    </section>
+  </div>
+
+  <!-- SHARED SOURCES & LEGAL ATTRIBUTION -->
+  <section class="sources-section" aria-labelledby="sources-title">
+    <details class="sources-drawer" id="sources-drawer">
+      <summary id="sources-title" data-i18n="sourcesTitle">Kilder, lisenser og vilkår</summary>
+      <p class="sources-lead" id="sources-lead" data-i18n="sourcesLead">Tallene bygger på varsler og målinger fra MET Norway (Yr og Frost) og varsler fra Google (WeatherNext 3). Vilkårene krever at disse merknadene står ordrett på engelsk:</p>
+      <div class="attrib" id="attrib" lang="en"></div>
+    </details>
+  </section>
 </main>
 
 <footer class="wrap foot">
-  <span><a href="https://github.com/Stranden1/weather-forecast-verification" data-i18n="openSource">Åpen kildekode</a> · <span data-i18n="footerUpdated">oppdateres automatisk omtrent hver 2,5 time</span></span>
+  <div class="foot-inner">
+    <span><a href="https://github.com/Stranden1/weather-forecast-verification" data-i18n="openSource">Åpen kildekode på GitHub</a> · <span data-i18n="footerUpdated">oppdateres automatisk omtrent hver 2,5 time</span></span>
+    <button type="button" class="link-btn" id="foot-mode-toggle"></button>
+  </div>
 </footer>
 
 <script src="vendor/chart.umd.js"></script>

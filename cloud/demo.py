@@ -37,7 +37,11 @@ def fake_scored(days=45, seed=3):
                     ow = max(0, rng.gamma(2, 1.8))
                     rain = rng.random() < 0.15
                     op = rng.gamma(1.2, 1.0) if rain else 0.0
+                    fetched = t - timedelta(hours=h)
                     row = dict(target=t.strftime("%Y-%m-%dT%H:%M:%SZ"), station=s["station_id"], h=h, lead_h=h,
+                               fetched_at=fetched.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                               yr_issued=(fetched - timedelta(minutes=36)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                               wn_issued=(fetched - timedelta(hours=7, minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                obs_t=obs, yr_t=y, yr_t_p10=y - 1.3 * e_yr, yr_t_p90=y + 1.3 * e_yr,
                                wn_t=w, wn_t_p50=w + rng.normal(0, .2), wn_t_p10=w - 1.1 * e_wn, wn_t_p90=w + 1.1 * e_wn,
                                obs_w=ow, yr_w=max(0, ow + rng.normal(0.3, 1 + h / 150)),
