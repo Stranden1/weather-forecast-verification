@@ -7,7 +7,7 @@ _Open items only. Updated 2026-12-21. Completed work is in CHANGELOG.md._
 The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`) is complete; **Stage 1 (Backend, Data Safety & CI Hardening)** and **Stage 2 (Stats & Additive Exports)** are implemented, tested, and pushed. Stage 3 (webpage) is live since 14 Dec.
 
 Next stages from the December 2026 review:
-- **Winter test 2027 (1 Jan – 31 Mar):** the rules are approved and fixed in `DECISIONS.md`; do not change them. Write the evaluation script, then run it once in early April when 31 Mar is scored.
+- **Winter test 2027 (1 Jan – 31 Mar):** the rules are approved and fixed in `DECISIONS.md`; do not change them. In early April, when 31 Mar is scored, pull and run `python -m cloud.winter_test --env-file .env` once and report all six results. If Yr or WeatherNext changes model version, note the date in `DECISIONS.md` and add `--split DAY`.
 - **Stage 4 — Docs, Portfolio Polish & Post-Winter Benchmark:**
   - Rewrite outdated root `SCORING.md` for the live cloud pipeline (archiving retired SQLite docs), add social preview metadata, add the 50/50 blend line to local `private_forecast/`, and optionally build a private key-independent backup copy of finalized scores.
   - After the February winter rerun, add the 4-model (`Yr / WeatherNext / AIFS / IFS`) reference panel to Weather Nerd mode (accounting for run age and offshore elevation basis).

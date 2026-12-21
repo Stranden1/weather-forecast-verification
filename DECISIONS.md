@@ -927,3 +927,26 @@ Google (0.123 each). Test 5 therefore scores wet or dry hours, where always fore
 - **Consequences:** a finding that is not confirmed loses its place in the front-page summary, or is
   reworded to say so. The front-page rain row switches from hourly amount to the test 5 result,
   whoever it favours; rain amount stays under Analyse.
+
+### Script and clarifications — 2026-12-21, before the test period
+
+`cloud/winter_test.py` carries out the rules above, with all constants and the station list fixed in
+the file. It refuses to run the real test until 31 Mar 2027 is scored, and its trial mode refuses
+days from 1 Jan 2027 on. Writing it settled three details; no rule changed:
+
+- **Test 5:** if neither rain score is clear, the result is "too close to call". "A trade-off" is for
+  one clear score, or two that disagree.
+- **Test 6:** the days are all days with paired temperature rows, also those without a large gap.
+- **Interval:** the 0.5th and 99.5th percentiles of the resamples. Verdicts use unrounded values.
+
+Trial on the autumn days (targets 5 Sep – 20 Dec 2026, 95 paired days, the 48 fixed stations). These
+days are already known and do not count towards the test:
+
+| # | Value | 99% interval | Result under these rules |
+|---|---|---|---|
+| 1 | Average 12.1% better | 9.7 to 14.2% | confirmed |
+| 2 | Average 8.6% better | 7.1 to 9.6% | confirmed |
+| 3 | Google − Yr +0.034 °C | −0.022 to +0.089 | too close to call |
+| 4 | Google − Yr +0.138 m/s | +0.074 to +0.201 | Yr |
+| 5 | Google − Yr: ETS −0.008, Peirce +0.101 | −0.019 to +0.004, +0.080 to +0.128 | a trade-off |
+| 6 | 64.7% between | 61.2 to 68.6% | confirmed |

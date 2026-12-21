@@ -1,10 +1,11 @@
 # Work status
 
-## Winter test 2027 rules approved — 2026-12-21
+## Winter test 2027 evaluation script — 2026-12-21
 
-**Done (committed and pushed)**
-- Recorded the owner-approved "Winter test 2027: rules fixed in advance" in `DECISIONS.md`: six 24 h tests on target days 1 Jan – 31 Mar 2027 (blend temperature/wind, land temperature/wind, wet-hour rain score, large temperature gaps).
-- Confirmed Stage 3 is live: deployed `app.js` matches `main`, both views load without console errors, all sources healthy (107 scored days through 20 Dec).
-- No code, page, workflow or `history/` changes.
+**Done**
+- Added `cloud/winter_test.py`, which carries out the approved rules in `DECISIONS.md`, and `cloud/tests/test_winter_test.py` (17 tests).
+- Checked against the live export of 21 Dec: with the page's stations, row counts, blend gains, gap share and rain counts are identical.
+- Trial run on 5 Sep – 20 Dec 2026 recorded in `DECISIONS.md` with three clarifications; no rule changed.
+- No collection, scoring, page, workflow or `history/` changes.
 
-**Remaining:** Write the evaluation script (99% intervals, ETS/Peirce); it is needed by early April. Do not change the rules during the test.
+**Remaining:** Push before 1 Jan 2027. In early April, once 31 Mar is scored: `git pull`, then `python -m cloud.winter_test --env-file .env`, and report all six results.
