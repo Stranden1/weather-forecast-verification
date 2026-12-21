@@ -847,5 +847,83 @@ All changes below are purely additive on `site/data/*.json` (existing webpage st
 - **24 h Model Disagreement (`DISAGREEMENT_EDGES = (1.0, 2.5)`):** Fixed pre-registered bins `< 1`, `1–2.5`, `≥ 2.5` (°C / m/s) exported retrospectively in `views.json → disagreement` with MAE and bracketing rate.
 - **Station presentation metadata (`meta.json`):** Added friendly `label`, `region`, `kind`, and `retired_stations` without altering `config/stations.json` coordinates or active IDs.
 
+## Winter test 2027: rules fixed in advance — 2026-12-21 (owner approved)
 
+**Status:** approved by the owner on 2026-12-21 and pushed to GitHub before the test period starts
+(**1 Jan 2027 00:00 UTC**), so the public history shows the rules came before the data.
 
+**Why:** the 24 h findings on the page were found and measured on the same days (5 Sep 2026 onward).
+This test checks them on days nobody has seen. The Stage 2 disagreement bins were fixed in advance,
+but their published results are retrospective; this is their first test on new data.
+
+### Common rules
+
+- **Days:** UTC target days 1 Jan – 31 Mar 2027 (90 days). No earlier day counts.
+- **Horizon:** 24 h only, with the existing pairing (`cloud/score.py`, same fetch, ±3 h).
+- **Rows:** hours where the observation and both forecasts exist. Hours are pooled, as on the page.
+- **Stations:** the 48 stations active on 31 Dec 2026. Stations added later do not count. A retired
+  station keeps the rows it has. "Land" means not marked offshore (36 stations).
+- **Forecasts:** Yr as published. WeatherNext mean for temperature and wind, median for rain. The
+  height-adjusted line is not part of the test, whatever is decided about it in January.
+- **Uncertainty:** circular 4-day block bootstrap over days (`block_indices`), 10,000 resamples,
+  seed 1, **99%** intervals. With six tests, 99% each keeps the chance of any false "confirmed"
+  result to about 6% or less; 95% each could let it reach about 30%.
+- **Minimum data:** a test needs at least 75 target days with paired rows. Otherwise its result is
+  "not enough data"; the period is not extended.
+
+### The six tests
+
+| # | Question | Measure | Confirmed when the whole 99% interval is |
+|---|---|---|---|
+| 1 | Does the Yr + Google average beat both on temperature? | `bootstrap_gain`, all stations | above 0 |
+| 2 | Does it beat both on wind? | `bootstrap_gain`, all stations | above 0 |
+| 3 | Who is closer on temperature on land? | MAE(Google) − MAE(Yr), land | above 0: Yr; below 0: Google |
+| 4 | Who is closer on wind on land? | MAE(Google) − MAE(Yr), land | above 0: Yr; below 0: Google |
+| 5 | Who is better at saying whether it will rain? | ETS and Peirce score, see below | on the same side of 0 for both scores |
+| 6 | When temperatures differ by ≥ 2.5 °C, is the truth usually between them? | Share of those hours with the observation between the two forecasts (ends included), all stations | above 50% |
+
+- The average is always 50/50. No weights, thresholds or bins are tuned.
+- If an interval includes the limit, the result is "too close to call". If it lies wholly on the
+  wrong side in tests 1, 2 or 6, the result is "contradicted".
+- Tests 3 and 4 use land because offshore stations supply about a quarter of the rows and can decide
+  the all-station result. All-station and offshore figures are reported beside them, without a verdict.
+
+### Rain (test 5)
+
+Hourly rain MAE rewards dry forecasts: at 24 h, always forecasting 0 mm (0.113) beats both Yr and
+Google (0.123 each). Test 5 therefore scores wet or dry hours, where always forecasting dry gets 0.
+
+- **Wet hour:** more than 0.1 mm, for the observation and the forecast alike (`WET_THRESHOLD_MM`).
+- With H = hits, M = misses, F = false alarms, C = correct dry hours, N = all hours:
+  - **ETS** = (H − R) / (H + M + F − R), where R = (H + M)(H + F) / N.
+  - **Peirce** = H / (H + M) − F / (F + C).
+- Each resample adds up the daily H, M, F and C, then takes the score difference, Google − Yr.
+- **A winner needs both scores.** If only one is clear, or they disagree, the result is "a trade-off"
+  and the page gives each service's caught hours and false alarms instead of a winner.
+- **Reason, stated openly:** the choice of score is known to matter. On the 95 days so far ETS
+  slightly favours Yr and Peirce favours Google, so choosing one now would nearly choose the winner.
+
+### What is already known (24 h, all days through 20 Dec 2026)
+
+| # | Result so far |
+|---|---|
+| 1 | Average 11.9% better than the better single service (95% interval 10.0 to 13.7%) |
+| 2 | Average 8.7% better (7.5 to 9.4%) |
+| 3 | Yr 1.315, Google 1.348 °C; not tested |
+| 4 | Yr 1.606, Google 1.744 m/s; not tested |
+| 5 | ETS: Yr 0.342, Google 0.333. Peirce: Yr 0.602, Google 0.703. Caught: 70% / 86%. False alarms: 51% / 56%. 30 stations, all on land |
+| 6 | 64.7% between them, in the 11.7% of hours with a gap of at least 2.5 °C |
+
+### During and after the test
+
+- The page keeps updating as usual. Interim figures may be looked at, but no test result is announced
+  or acted on before 31 Mar is scored, and the rules do not change because of them.
+- **Fixing a bug:** allowed if it applies to both services alike. Record it here with before and after
+  figures, and never rewrite `history/`.
+- **A provider changes its model:** the test continues. Record the date and also show the results
+  before and after it, without separate verdicts.
+- Run the evaluation once, in early April, and report all six results, including any that contradict
+  the page. Everything else (other horizons, single months, stations) is labelled exploratory.
+- **Consequences:** a finding that is not confirmed loses its place in the front-page summary, or is
+  reworded to say so. The front-page rain row switches from hourly amount to the test 5 result,
+  whoever it favours; rain amount stays under Analyse.

@@ -1,16 +1,15 @@
 # Next steps
 
-_Open items only. Updated 2026-12-14. Completed work is in CHANGELOG.md._
+_Open items only. Updated 2026-12-21. Completed work is in CHANGELOG.md._
 
 ## Order of work
 
-The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`) is complete; **Stage 1 (Backend, Data Safety & CI Hardening)** and **Stage 2 (Stats & Additive Exports)** are implemented, tested, and pushed.
+The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,gpt,gemini}.md`) is complete; **Stage 1 (Backend, Data Safety & CI Hardening)** and **Stage 2 (Stats & Additive Exports)** are implemented, tested, and pushed. Stage 3 (webpage) is live since 14 Dec.
 
 Next stages from the December 2026 review:
-- **Stage 3** — Review the local bilingual scorecard and shared links before committing or publishing. Check the remote changes before integrating.
+- **Winter test 2027 (1 Jan – 31 Mar):** the rules are approved and fixed in `DECISIONS.md`; do not change them. Write the evaluation script, then run it once in early April when 31 Mar is scored.
 - **Stage 4 — Docs, Portfolio Polish & Post-Winter Benchmark:**
   - Rewrite outdated root `SCORING.md` for the live cloud pipeline (archiving retired SQLite docs), add social preview metadata, add the 50/50 blend line to local `private_forecast/`, and optionally build a private key-independent backup copy of finalized scores.
-  - Pre-register an event-based rain headline score in `DECISIONS.md` (e.g. starting 1 Jan 2027) if desired.
   - After the February winter rerun, add the 4-model (`Yr / WeatherNext / AIFS / IFS`) reference panel to Weather Nerd mode (accounting for run age and offshore elevation basis).
 
 All five REVIEW_2026-10-14 tasks are done (task 2's first archive windows checked 16 Oct: 49/49, closed manifests, 0 errors). Follow the one-page summary in PLAN_FORECAST_ARCHIVE.md, one task per session. Open owner reviews:
