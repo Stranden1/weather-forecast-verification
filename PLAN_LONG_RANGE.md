@@ -1,7 +1,8 @@
 # Plan: visual long-range forecast, scored against "normal"
 
-_Proposal written 2026-12-26 by Claude. **Not approved. Nothing is built.** This file is the only change on
-its branch. If the owner approves it, record the decisions in `DECISIONS.md` and update `NEXT_STEPS.md`._
+_Written 2026-12-26 by Claude. The owner approved building stage 1 the same day, following the recommendations
+below. **Stage 1 is built and tested on `claude/long-range-storage`, but not merged and not switched on.**
+Stages 2–5 are not started._
 
 ## Kort på norsk
 
@@ -11,7 +12,7 @@ its branch. If the owner approves it, record the decisions in `DECISIONS.md` and
   normalen.
 - **Først:** lagre varslene hver dag. Uten lagring kan vi ikke måle treffsikkerheten senere.
 - **Trygt:** egen jobb og egen side. Vintertesten, `history/` og dagens innsamling røres ikke.
-- **Du må bestemme:** fem spørsmål nederst, hvert med en anbefaling.
+- **Status:** lagringen er bygget, men ikke slått på. Se «Switching it on».
 
 ## Goal
 
@@ -95,15 +96,32 @@ Draft only. Fix the final rules in `DECISIONS.md` **before** the first score is 
 - **No verdict before 52 target weeks.** Early figures may be shown from 26 weeks, labelled as preliminary.
 - Observations can be fetched from Frost afterwards. Only the forecasts must be saved now.
 
-## Technical outline
+## Technical outline (stage 1, built)
 
-- **New files only:** `cloud/longrange.py`, its tests, and `.github/workflows/longrange.yml`.
-- **Once a day**, with one later retry. The first complete response per source and UTC day is kept and never
-  replaced. A missing day is recorded as missing.
-- Store the untouched response, fetch time and the source's run or update time.
-- Encrypt with `WX_STATE_KEY` and reuse the write-once method from `cloud/archive.py`.
-- Follow MET's terms: identify the client, cache, spread the 48 requests, stay far below 20 per second.
-- Off by default behind a repository variable, like the Yr archive was.
+- **New files only:** `cloud/longrange.py`, `cloud/tests/test_longrange.py` and `.github/workflows/longrange.yml`.
+- **Once a day**, at 05:41 UTC, with retries at 09:41 and 14:41 UTC. GitHub may start them late. A retry fetches
+  only what is missing; saved forecasts are never fetched again or replaced.
+- MET: one untouched response per station. EC46: one untouched response for all stations, with all 51 members of
+  daily mean temperature and the weekly means and deviations.
+- EC46 is requested by name. Without that, Open-Meteo filled the last day with the monthly SEAS5 model.
+- Each file records the request, its times and, for EC46, which model run Open-Meteo reported before and after.
+- The next day's run writes how the day ended: complete, partial or missing, for each source.
+- Encrypted with `WX_STATE_KEY`, using the write-once method from `cloud/archive.py`.
+
+**Changed from the proposal: a separate branch.** The files go to `forecast/longrange/v1/` on a branch called
+`longrange` in the private archive, not to `main`. The Yr archive pushes to `main` several times a day. If both used
+`main`, one push could make the other fail, and that Yr forecast would be lost.
+
+### Switching it on
+
+Needs the owner's OK. No new secrets are needed: it uses the Yr archive's repository, token and key.
+
+1. Merge the branch to `main`. GitHub only runs scheduled workflows from there. The job is still skipped.
+2. Set the repository variable `WX_LONGRANGE_ENABLED` to `1`.
+3. Start "Save long-range forecasts" once by hand and check that both sources report 48/48 stations.
+4. After 7 days, check that every day is recorded as complete.
+
+The first run fixes the start date. Later days without data are recorded as missing, also if it was switched off.
 
 ### What it must not touch
 
@@ -117,7 +135,7 @@ Draft only. Fix the final rules in `DECISIONS.md` **before** the first score is 
 
 Each stage needs the owner's OK before the next one starts.
 
-- [ ] **1. Save forecasts.** Build, test on a branch, then enable. Check after 7 days that every day is complete.
+- [ ] **1. Save forecasts.** Built and tested on a branch 26 Dec. Remaining: merge, switch on, check after 7 days.
 - [ ] **2. Normals.** Count stations with long enough Frost series and build the normals. Read-only.
 - [ ] **3. Page prototype.** Built from saved forecasts, shown only to the owner.
 - [ ] **4. Publish.** A separate page with one link from the front page. This is the first stage that touches
@@ -133,15 +151,15 @@ Only stage 1 is urgent: every day without saving is a day that can never be scor
 | Readers take it as a precise forecast | Ranges, "no clear signal", no symbols after day 10 |
 | It turns out no better than the normal | Publish that; it is a real finding |
 | MET or Open-Meteo changes or stops the service | Keep raw responses and record the date; show the page without that part |
-| The private archive grows too large | About 0.2 GB/year on top of the Yr archive; review the size after six months |
+| The private archive grows too large | About 0.12 GB/year on top of the Yr archive; review the size after six months |
 | It takes time from the winter test script | That script is due in early April and comes first if they compete |
 
-## Questions for the owner
+## Owner decisions — 26 Dec 2026
 
-1. **Start saving in January?** Recommended: yes. It is small, separate and cannot be done afterwards.
-2. **Where?** Recommended: the existing private `yr-archive` repo, in its own folder `forecast/longrange/v1/`.
-   The alternative is a new private repo.
-3. **EC46 rain as well as temperature?** Recommended: temperature only at first. It roughly halves the EC46 size,
-   and rain weeks ahead is the weakest part. MET's rain chance is saved either way.
-4. **Public or private page?** Recommended: private prototype first, then public if you like it.
-5. **Anything beyond six weeks?** Recommended: not in the first version.
+The owner chose to build stage 1 and follow the recommendations:
+
+1. **Start saving in January:** yes, once it is switched on.
+2. **Where:** the existing private `yr-archive` repo, in its own folder and on its own branch.
+3. **EC46:** temperature only at first. MET's rain chance is saved, because its whole response is kept.
+4. **Page:** private prototype first.
+5. **Beyond six weeks:** not in the first version.

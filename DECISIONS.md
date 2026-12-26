@@ -927,3 +927,15 @@ Google (0.123 each). Test 5 therefore scores wet or dry hours, where always fore
 - **Consequences:** a finding that is not confirmed loses its place in the front-page summary, or is
   reworded to say so. The front-page rain row switches from hourly amount to the test 5 result,
   whoever it favours; rain amount stays under Analyse.
+
+## Long-range forecast storage — 2026-12-26 (owner approved building it, off by default)
+
+- Save MET's 21-day forecast and ECMWF EC46 (temperature) daily for the active stations, so they can be scored
+  against the normal later. Plan, stages and scoring draft: `PLAN_LONG_RANGE.md`.
+- Separate from everything else: own workflow, no use of State, `history/`, scoring or the page. It is not part of
+  the winter test 2027 and must not affect it.
+- Stored encrypted and write-once in the private archive repo, on its own `longrange` branch, so it can never make
+  a Yr archive push to `main` fail.
+- WeatherNext is never part of the long-range page: it stops at 15 days and its future values stay private.
+- Scoring rules must be written here before the first score is calculated.
+- Merging and setting `WX_LONGRANGE_ENABLED=1` need a separate owner OK. The page is a private prototype first.

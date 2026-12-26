@@ -1,6 +1,6 @@
 # Next steps
 
-_Open items only. Updated 2026-12-21. Completed work is in CHANGELOG.md._
+_Open items only. Updated 2026-12-26. Completed work is in CHANGELOG.md._
 
 ## Order of work
 
@@ -8,6 +8,7 @@ The blind three-model December 2026 review (`docs/reviews/REVIEW_2026-12_{opus,g
 
 Next stages from the December 2026 review:
 - **Winter test 2027 (1 Jan – 31 Mar):** the rules are approved and fixed in `DECISIONS.md`; do not change them. Write the evaluation script, then run it once in early April when 31 Mar is scored.
+- **Long-range forecast, stage 1 (`PLAN_LONG_RANGE.md`):** built on `claude/long-range-storage`, off by default. Owner: OK to merge and switch on. Then check 48/48 stations on the first run and complete days after a week. Unsaved days cannot be scored later. The winter test script comes first if they compete.
 - **Stage 4 — Docs, Portfolio Polish & Post-Winter Benchmark:**
   - Rewrite outdated root `SCORING.md` for the live cloud pipeline (archiving retired SQLite docs), add social preview metadata, add the 50/50 blend line to local `private_forecast/`, and optionally build a private key-independent backup copy of finalized scores.
   - After the February winter rerun, add the 4-model (`Yr / WeatherNext / AIFS / IFS`) reference panel to Weather Nerd mode (accounting for run age and offshore elevation basis).

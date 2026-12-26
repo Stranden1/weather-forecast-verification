@@ -1,10 +1,13 @@
 # Work status
 
-## Winter test 2027 rules approved — 2026-12-21
+## Long-range forecast storage built, not switched on — 2026-12-26
 
-**Done (committed and pushed)**
-- Recorded the owner-approved "Winter test 2027: rules fixed in advance" in `DECISIONS.md`: six 24 h tests on target days 1 Jan – 31 Mar 2027 (blend temperature/wind, land temperature/wind, wet-hour rain score, large temperature gaps).
-- Confirmed Stage 3 is live: deployed `app.js` matches `main`, both views load without console errors, all sources healthy (107 scored days through 20 Dec).
-- No code, page, workflow or `history/` changes.
+**Done (on branch `claude/long-range-storage`, not merged)**
+- Added `cloud/longrange.py` and `.github/workflows/longrange.yml`: a daily encrypted copy of MET's 21-day forecast and ECMWF EC46 for the active stations, on a separate branch of the private archive repo.
+- Added 25 tests. All 248 cloud tests, 8 private-viewer tests and the JS syntax check pass on GitHub (run 51991168655).
+- Wrote `PLAN_LONG_RANGE.md` and recorded the owner's decisions in `DECISIONS.md`.
+- No existing code, page, workflow or `history/` file was changed.
 
-**Remaining:** Write the evaluation script (99% intervals, ETS/Peirce); it is needed by early April. Do not change the rules during the test.
+**Not tested:** a real run. The public APIs were checked with the same requests, but nothing has been written to the private archive.
+
+**Remaining:** Owner OK to merge and set `WX_LONGRANGE_ENABLED=1`, then one manual run and a check after 7 days. The winter test evaluation script is still needed by early April.
