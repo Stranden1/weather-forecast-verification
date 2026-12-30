@@ -1,6 +1,6 @@
 # Next steps
 
-_Open items only. Updated 2026-12-21. Completed work is in CHANGELOG.md._
+_Open items only. Updated 2026-12-30. Completed work is in CHANGELOG.md._
 
 ## Order of work
 
@@ -15,7 +15,7 @@ Next stages from the December 2026 review:
 All five REVIEW_2026-10-14 tasks are done (task 2's first archive windows checked 16 Oct: 49/49, closed manifests, 0 errors). Follow the one-page summary in PLAN_FORECAST_ARCHIVE.md, one task per session. Open owner reviews:
 
 - **ECMWF note (live since 26 Oct):** static and dated (docs/findings/FINDINGS_FOUR_PRODUCT_2026-10-26.md). Rerun `work/four-product-2026-10-26/analyze.py` once winter data exist (about February) and revise or remove the note if the ranking changes (DECISIONS.md, 26 Oct). The blend stays Yr + WeatherNext only; no offshore wording change before winter data.
-- **Height-adjusted line (owner decision due):** the January rerun is done (`docs/findings/FINDINGS_WINTER_INVERSION_2026-12-30.md`, days through 29 Dec). The adjustment gives nothing on calm nights in December and is worse at Røros, Grønliheia and Karasjok at all hours (+0.23 °C since 23 Oct), but clearly helps at the other nine high-cell stations. Recommended: keep the line and add a note at those three stations. Then update the page's `inversionNote`, which still cites the December check (83 days). Feb and Mar reruns stay planned (`work/winter-inversion/analyze.py`, `periods.py`).
+- **Height-adjusted line:** settled 30 Dec (`DECISIONS.md`): the line stays, with a note at Røros, Grønliheia and Karasjok. Rerun `work/winter-inversion/analyze.py`, `periods.py` and `roros.py` (Røros' cell is 70 m above, so the 100 m group excludes it) in February and March; if the result changes, update `flagDzWarm`, `inversionNote` and `ADJ_FAILS_IDS` in `site/app.js`.
 - `docs/findings/FINDINGS_PRESSURE_PILOT_2026-10-15.md`: a fair pressure comparison needs an ECMWF ensemble-mean series.
 - Yr archive: occasionally confirm each day has am/pm folders with 48 active stations and a manifest, and that `health.json.yr_archive.errors` is 0. A missed window shows as a partial/missing manifest.
 

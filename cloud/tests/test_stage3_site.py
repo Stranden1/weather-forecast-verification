@@ -84,6 +84,16 @@ console.log(JSON.stringify({ count: nb.length, onlyNb, onlyEn, badType, missingI
         self.assertEqual(out["badType"], [])
         self.assertEqual(out["missingI18n"], [])
 
+    def test_height_adjustment_note_covers_the_three_named_stations(self):
+        import json
+        ids = re.findall(r'"(SN\d+)"', re.search(r"const ADJ_FAILS_IDS = \[([^\]]*)\]", self.js).group(1))
+        self.assertEqual(sorted(ids), ["SN10380", "SN33430", "SN97251"])
+        from cloud import heights
+        flags = heights.flags(json.loads((ROOT / "config" / "wn_heights.json").read_text(encoding="utf-8")))
+        for sid in ids:  # the note only shows where Google's cell is flagged as higher
+            self.assertGreater(flags[sid]["dz"], 0)
+        self.assertEqual(self.js.count("flagDzWarm: ("), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

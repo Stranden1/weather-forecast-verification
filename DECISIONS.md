@@ -950,3 +950,17 @@ days are already known and do not count towards the test:
 | 4 | Google − Yr +0.138 m/s | +0.074 to +0.201 | Yr |
 | 5 | Google − Yr: ETS −0.008, Peirce +0.101 | −0.019 to +0.004, +0.080 to +0.128 | a trade-off |
 | 6 | 64.7% between | 61.2 to 68.6% | confirmed |
+
+## Height-adjusted line stays, with a note at three stations — 2026-12-30 (owner)
+
+This settles the choice left open on 23 Oct ("Winter readiness"). Evidence:
+`docs/findings/FINDINGS_WINTER_INVERSION_2026-12-30.md`.
+
+- **The line stays as it is:** a fixed 6.5 °C/km for all land stations, "our estimate", nothing fitted
+  to our data. No published figure changes.
+- **Røros, Grønliheia (E134) and Karasjok get a note** in place of the usual height text: Google is
+  already too warm there and the adjustment made the average error larger (23 Oct – 29 Dec 2026).
+  The list is `ADJ_FAILS_IDS` in `site/app.js`. It changes text only and never a score.
+- **Rejected:** leaving the three unadjusted (hand-picked exceptions), and switching the adjustment
+  off on calm nights (it still helps at the other nine stations).
+- There is still no "Calm nights" row on the page. The February and March reruns may change the note.

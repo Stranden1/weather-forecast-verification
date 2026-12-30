@@ -22,7 +22,7 @@ The pipeline runs unattended on GitHub Actions every ~2.5 hours (30-min external
 ## Next and operations
 
 - **December review.** Stages 1–3 are live (Stage 3 since 14 Dec). Rules for a January–March 2027 winter test are approved in `DECISIONS.md`; `cloud/winter_test.py` evaluates it in early April. Stage 4 covers scoring docs, social previews, the private blend and the post-winter comparison.
-- **Scheduled reviews:** The winter calm-night rerun is done (`docs/findings/FINDINGS_WINTER_INVERSION_2026-12-30.md`); the owner's decision on the height-adjusted line is due; rerun four-product ECMWF comparison in February with winter data (and address offshore elevation basis).
+- **Scheduled reviews:** The winter calm-night rerun is done (`docs/findings/FINDINGS_WINTER_INVERSION_2026-12-30.md`); the height-adjusted line stays, with a note at three stations (`DECISIONS.md`, 30 Dec); repeat in February and March; rerun four-product ECMWF comparison in February with winter data (and address offshore elevation basis).
 - **Operations:** Independent recovery of `history/` with the owner's separate `WX_STATE_KEY` copy passed on 2026-12-30 (116 days). External timer token (`cron-job.org` job 8590224) expires **26 Oct 2027**.
 
 `NEXT_STEPS.md` holds open work; `WORK_STATUS.md` holds the latest checkpoint.

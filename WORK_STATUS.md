@@ -1,9 +1,12 @@
 # Work status
 
-## Winter calm-night rerun — 2026-12-30
+## Height-adjustment note at three stations — 2026-12-30
 
 **Done**
-- Reran `work/winter-inversion/analyze.py` on days through 29 Dec 2026 and added `periods.py` (by period and station, 4-day blocks). Findings: `docs/findings/FINDINGS_WINTER_INVERSION_2026-12-30.md`.
-- No page, scoring, collection or `history/` changes.
+- The owner kept the height-adjusted line and approved a note (`DECISIONS.md`, 30 Dec). Røros, Grønliheia and Karasjok now say, in Norwegian and English, that the adjustment does not help there. This replaces the text that implied Google is too cold at those stations.
+- The winter note under Patterns now gives the 30 Dec result instead of the early December check.
+- Corrected the 30 Dec findings: the "three stations" figures had left out Røros (cell now 70 m above, limit 100 m). Measured alone, Røros is also worse with the adjustment: +0.11 °C [+0.05, +0.17]. All three together: +0.19 °C.
+- Text only: no scoring, data, collection or `history/` changes.
+- 241 cloud tests and 8 private-forecast tests pass, plus `node --check`. Checked locally in the browser in both views and both languages, with no console errors. `tests/scorecard_ui_test.cjs` was not run.
 
-**Remaining:** The owner chooses between the three options in the findings (recommended: keep the line, add a note at Røros, Grønliheia and Karasjok). Then update the page text and record the decision in `DECISIONS.md`.
+**Remaining:** Push after the owner's OK, then check the live page.

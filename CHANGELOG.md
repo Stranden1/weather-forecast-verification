@@ -1,5 +1,13 @@
 # Changelog
 
+## Winter calm-night rerun — 2026-12-30
+
+**Done**
+- Reran `work/winter-inversion/analyze.py` on days through 29 Dec 2026 and added `periods.py` (by period and station, 4-day blocks). Findings: `docs/findings/FINDINGS_WINTER_INVERSION_2026-12-30.md`.
+- No page, scoring, collection or `history/` changes.
+
+**Remaining:** Nothing; the owner chose the note the same day (see `DECISIONS.md`).
+
 ## Backup recovery test — 2026-12-30
 
 **Done**

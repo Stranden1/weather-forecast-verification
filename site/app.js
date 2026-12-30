@@ -13,6 +13,9 @@
   const EQUAL_GAP = 0.05;
   const DUMBBELL_TOP = 14;
   const MIN_AGE_POINTS = 100; // Display only. Keep smaller samples in the counts table.
+  // Røros, Grønliheia, Karasjok: Google is already too warm, so the height adjustment makes it worse
+  // (docs/findings/FINDINGS_WINTER_INVERSION_2026-12-30.md). Text only; the figures are unchanged.
+  const ADJ_FAILS_IDS = ["SN10380", "SN33430", "SN97251"];
   const CITY_IDS = ["SN18700", "SN50540", "SN68860", "SN90450"];
   const REGION_ORDER = ["Østlandet", "Sørlandet", "Vestlandet", "Trøndelag", "Nord-Norge", "Havet", "Norge"];
   const RIBBON_H = [6, 24, 48, 120, 168, 240];
@@ -209,6 +212,8 @@
       chartAria7d: name => `Målt og varslet siste 7 dager ved ${name}`,
       flagDz: (dz, dir, exp, cdir) =>
         `Googles 5 km-rute ligger i snitt ${dz} m ${dir} enn måleren her, noe som alene trekker varselet rundt ${exp} °C ${cdir} uten høydekorreksjon.`,
+      flagDzWarm: (dz, exp) =>
+        `Googles 5 km-rute ligger i snitt ${dz} m høyere enn måleren her, så høydekorreksjonen legger til rundt ${exp} °C. Her hjelper det ikke: Google er allerede for varm i snitt, trolig fordi kald luft samler seg ved bakken. Korreksjonen ga større snittfeil fra 23. oktober til 29. desember 2026.`,
       higher: "høyere",
       lower: "lavere",
       colder: "kaldere",
@@ -430,7 +435,7 @@
         "Hills (200–600 m)": "Åser og daler (200–600 moh.)",
         "Mountain (≥ 600 m)": "Fjell (≥ 600 moh.)",
       },
-      inversionNote: "Vintermerknad (desember-sjekk, 83 dager): På stille vinternetter (< 2 m/s) samler kaldluft seg i dalbunnen slik at lufta i høyden faktisk er varmere enn ved stasjonen. Da krymper gevinsten av fast 6,5 °C/km høydekorreksjon til nær null.",
+      inversionNote: "Vintermerknad (sjekk til og med 29. desember 2026): Ved stasjoner som ligger minst 100 m lavere enn Googles rute, ga høydekorreksjonen ingen gevinst på stille netter (< 2 m/s) i desember. Over alle timer kuttet den fortsatt feilen med rundt 0,5 °C. Ved Røros, Grønliheia og Karasjok er Google allerede for varm, og der gjør korreksjonen feilen større.",
       snowGaugeNote: "Nedbørfase anslås fra målt 2 m-temperatur. I vind fanger målere mindre snø enn det som faktisk faller, så snøtimer kan få varslene til å se for våte ut.",
       trendHeading: "Daglig feil over tid",
       trendSub: "Daglig snittfeil (prikker) og 7-dagers glidende snitt (linje, krever minst 3 dager). Hull vises som brudd.",
@@ -648,6 +653,8 @@
       chartAria7d: name => `Measured and forecast values over the last 7 days at ${name}`,
       flagDz: (dz, dir, exp, cdir) =>
         `Google's ~5 km grid cell averages ${dz} m ${dir} than this station, making its raw temperature about ${exp} °C ${cdir} from elevation alone.`,
+      flagDzWarm: (dz, exp) =>
+        `Google's ~5 km grid cell averages ${dz} m higher than this station, so the height adjustment adds about ${exp} °C. That does not help here: Google is already too warm on average, probably because cold air settles near the ground. The adjustment gave a larger average error from 23 October to 29 December 2026.`,
       higher: "higher",
       lower: "lower",
       colder: "colder",
@@ -869,7 +876,7 @@
         "Hills (200–600 m)": "Hills & valleys (200–600 m)",
         "Mountain (≥ 600 m)": "Mountain (≥ 600 m)",
       },
-      inversionNote: "Winter note (December check, 83 days): On calm winter nights (< 2 m/s), cold air pools in valley bottoms so air aloft is warmer than at the station, shrinking the gain from a fixed 6.5 °C/km lapse adjustment to near zero.",
+      inversionNote: "Winter note (checked through 29 December 2026): At stations at least 100 m below Google's grid cell, the height adjustment gave no gain on calm nights (< 2 m/s) in December. Over all hours it still cut the error by about 0.5 °C. At Røros, Grønliheia and Karasjok, Google is already too warm and the adjustment makes the error larger.",
       snowGaugeNote: "Precipitation phase is estimated from observed 2 m temperature. In wind, gauges catch less snow than falls, which can make snow-hour forecasts appear too wet.",
       trendHeading: "Daily error over time",
       trendSub: "Daily mean absolute error (dots) and 7-calendar-day rolling average (line, min 3 days). Missing dates remain visible as breaks.",
@@ -1617,7 +1624,9 @@
     if (v !== "t" || !station?.flag) return "";
     const f = station.flag;
     const parts = [];
-    if (f.dz != null && f.expected != null) {
+    if (f.dz > 0 && f.expected != null && ADJ_FAILS_IDS.includes(station.id)) {
+      parts.push(t("flagDzWarm", int(f.dz), num(Math.abs(f.expected), 1)));
+    } else if (f.dz != null && f.expected != null) {
       parts.push(t(
         "flagDz",
         int(Math.abs(f.dz)),
