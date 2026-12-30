@@ -23,6 +23,6 @@ The pipeline runs unattended on GitHub Actions every ~2.5 hours (30-min external
 
 - **December review.** Stages 1–3 are live (Stage 3 since 14 Dec). Rules for a January–March 2027 winter test are approved in `DECISIONS.md`; `cloud/winter_test.py` evaluates it in early April. Stage 4 covers scoring docs, social previews, the private blend and the post-winter comparison.
 - **Scheduled reviews:** Rerun winter-inversion analysis around 1 Jan (`work/winter-inversion/analyze.py`, owner decision after January); rerun four-product ECMWF comparison in February with winter data (and address offshore elevation basis).
-- **Operations:** Independent recovery test of `WX_STATE_KEY` + encrypted `history/` remains an owner action. External timer token (`cron-job.org` job 8590224) expires **26 Oct 2027**.
+- **Operations:** Independent recovery of `history/` with the owner's separate `WX_STATE_KEY` copy passed on 2026-12-30 (116 days). External timer token (`cron-job.org` job 8590224) expires **26 Oct 2027**.
 
 `NEXT_STEPS.md` holds open work; `WORK_STATUS.md` holds the latest checkpoint.
