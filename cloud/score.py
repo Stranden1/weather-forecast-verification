@@ -210,13 +210,22 @@ def stored_day_record(path: Path) -> dict:
     return {"coverage": None, "late_finalized": None, "legacy": True, "sha256": digest}
 
 
+def frost_fetch_failed(meta: dict) -> bool:
+    """True when the latest collect got errors or no rows from Frost (the answer key)."""
+    runs = meta.get("runs") or []
+    frost = (runs[-1].get("sources") or {}).get("frost") if runs else None
+    return bool(frost) and bool(frost.get("errors") or not frost.get("rows"))
+
+
 def finalize(state, now: datetime | None = None, root: Path = SCORED_DIR,
              stations: list[dict] | None = None,
              min_var_coverage: dict[str, float] | None = None) -> list[str]:
     """Prepare eligible encrypted days, keeping ALL pending rows until origin confirms.
 
     A day becomes eligible at end + 6h and waits for 80% coverage (plus per-variable
-    floors on the full network) until end + 72h. Only confirm_finalized, called after
+    floors on the full network) until end + 72h. It also waits, up to the same deadline,
+    while the latest Frost fetch failed: day files are immutable, so readings that arrive
+    after an outage could never be added. Only confirm_finalized, called after
     remote blob verification, may prune rows.
     """
     from .store import scored_path, write_scored
@@ -229,6 +238,7 @@ def finalize(state, now: datetime | None = None, root: Path = SCORED_DIR,
     if min_var_coverage is None:
         min_var_coverage = MIN_VAR_COVERAGE if len(station_ids) >= MIN_VAR_COVERAGE_STATIONS else {}
     records = meta.setdefault("days", {})
+    frost_failed = frost_fetch_failed(meta)
     prepared = []
     for day in days_ready(now, meta.get("first_fetch"), meta["finalized_days"]):
         key = day.isoformat()
@@ -241,11 +251,13 @@ def finalize(state, now: datetime | None = None, root: Path = SCORED_DIR,
         deadline = datetime.combine(day + timedelta(days=1 + FINALIZE_MAX_AGE_DAYS),
                                     datetime.min.time(), tzinfo=timezone.utc)
         missing_vars = _missing_variable_coverage(coverage, min_var_coverage)
-        late = coverage["coverage"] < MIN_OBSERVATION_COVERAGE or bool(missing_vars)
+        late = coverage["coverage"] < MIN_OBSERVATION_COVERAGE or bool(missing_vars) or frost_failed
         record = {**coverage, "late_finalized": late and now >= deadline,
                   "expected_stations": station_ids}
         if missing_vars:
             record["missing_variables"] = missing_vars
+        if frost_failed:
+            record["frost_failed"] = True
         if late and now < deadline:
             records[key] = {**record, "status": "waiting"}
             continue

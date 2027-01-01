@@ -85,6 +85,37 @@ class FinalizationTest(unittest.TestCase):
         self.assertEqual(score.stored_day_record(scored_path(DAY, self.root)), record)
         self.assertEqual(len(self.st.pending()), 1)
 
+    def frost_run(self, rows, errors):
+        meta = self.st.meta()
+        meta.setdefault("runs", []).append({"sources": {"frost": {"rows": rows, "errors": errors}}})
+        self.st.save_meta(meta)
+
+    def test_frost_outage_holds_a_covered_day_until_frost_recovers(self):
+        # 1 Jan 2027: 31 Dec had 87% coverage and was sealed during an outage, so late readings were lost.
+        self.st.add_obs(observations(count=21))
+        for rows, errors in ((0, 4), (2000, 1), (0, 0)):  # down, partly down, empty answer
+            self.frost_run(rows, errors)
+            self.assertEqual(self.prepare(), [])
+            self.assertFalse(scored_path(DAY, self.root).exists())
+            record = self.st.meta()["days"][str(DAY)]
+            self.assertEqual((record["status"], record["frost_failed"]), ("waiting", True))
+        self.st.add_obs(observations())
+        self.frost_run(5000, 0)
+        self.assertEqual(self.prepare(), [str(DAY)])
+        record = score.stored_day_record(scored_path(DAY, self.root))
+        self.assertEqual(record["coverage"], 1)
+        self.assertFalse(record["late_finalized"])
+        self.assertNotIn("frost_failed", record)
+
+    def test_frost_outage_past_the_deadline_still_writes_the_day(self):
+        self.st.add_obs(observations())
+        self.frost_run(0, 4)
+        deadline = datetime(2026, 10, 6, tzinfo=UTC)
+        self.assertEqual(self.prepare(deadline - timedelta(seconds=1)), [])
+        self.assertIn(str(DAY), self.prepare(deadline))
+        record = score.stored_day_record(scored_path(DAY, self.root))
+        self.assertTrue(record["late_finalized"] and record["frost_failed"])
+
     def test_empty_day_at_deadline_is_written_but_not_pruned(self):
         self.prepare(datetime(2026, 10, 6, tzinfo=UTC))
         self.assertTrue(scored_path(DAY, self.root).exists())

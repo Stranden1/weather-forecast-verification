@@ -964,3 +964,15 @@ This settles the choice left open on 23 Oct ("Winter readiness"). Evidence:
 - **Rejected:** leaving the three unadjusted (hand-picked exceptions), and switching the adjustment
   off on calm nights (it still helps at the other nine stations).
 - There is still no "Calm nights" row on the page. The February and March reruns may change the note.
+
+## Scoring waits while Frost is down — 2027-01-01 (owner approved)
+
+- **Rule:** if the latest collect got errors or no rows from Frost, no day is sealed until a later
+  collect gets a clean answer. The existing limit still applies: day-end +72 h, then the day is written with
+  what exists, marked `late_finalized` and `frost_failed`. Coverage floors are unchanged.
+- **Why:** day files are immutable. Frost was down 05:07–10:07 UTC on 1 Jan, and 31 Dec was sealed at
+  07:37 with 1,007 of 1,152 station-hours (87.4%). After recovery 1,029 existed (89.3%), so 22 were lost
+  for good. The other missing readings never arrived; the outage did not cause them.
+- **31 Dec is left as it is** (history is never rewritten). It is outside the winter test.
+- **Winter test:** no rule, station list, period or pairing changes. The fix only decides when a day is
+  sealed, and was made before any test day was scored.

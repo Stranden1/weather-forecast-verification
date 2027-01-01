@@ -1,12 +1,10 @@
 # Work status
 
-## Height-adjustment note at three stations — 2026-12-30
+## Scoring waits while Frost is down — 2027-01-01
 
 **Done**
-- The owner kept the height-adjusted line and approved a note (`DECISIONS.md`, 30 Dec). Røros, Grønliheia and Karasjok now say, in Norwegian and English, that the adjustment does not help there. This replaces the text that implied Google is too cold at those stations.
-- The winter note under Patterns now gives the 30 Dec result instead of the early December check.
-- Corrected the 30 Dec findings: the "three stations" figures had left out Røros (cell now 70 m above, limit 100 m). Measured alone, Røros is also worse with the adjustment: +0.11 °C [+0.05, +0.17]. All three together: +0.19 °C.
-- Text only: no scoring, data, collection or `history/` changes.
-- 241 cloud tests and 8 private-forecast tests pass, plus `node --check`. Checked locally in the browser in both views and both languages, with no console errors. `tests/scorecard_ui_test.cjs` was not run.
+- `cloud/score.py`: `finalize()` holds finished days while the latest Frost fetch failed, until the existing 72 h limit (`DECISIONS.md`, 1 Jan).
+- Two new tests in `cloud/tests/test_finalization.py`; all 243 cloud tests pass. A replay of the 1 Jan outage on a copy of the real saved state holds 31 Dec at 07:37 UTC and seals it at 12:37 with 89.3% coverage.
+- No `history/` changes. 31 Dec stays as scored (87.4%).
 
-**Remaining:** Push after the owner's OK, then check the live page.
+**Remaining:** Not pushed, so GitHub still runs the old code. Also unpushed: the station notes, the calm-night rerun and the recovery-test record (30 Dec). Merge `origin/main` (daily data commits) first, then push after the owner's OK and check the next run and the live page.
